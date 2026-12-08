@@ -524,8 +524,14 @@ def act_chains(g, t, L):
         g.text(960, 206, "the 256-bit digest, cut into 64 digits of 4 bits", 21, DIM, aB)
         a_nib = ramp(t, L(9) + 1.0, L(9) + 1.6) * aB
         if a_nib > 0:
-            g.frame(x0 - 4, y0 - 4, 4 * cell + 6, 56, YELLOW, 1.4, a_nib * 0.85, 5)
-            g.text(x0, 330, "4 bits → one digit", 19, YELLOW, a_nib)
+            g.frame(x0 - 3, y0 - 3, cell + 2, 54, YELLOW, 1.6, a_nib * 0.9, 4)
+            bits = format(digits[0], "04b")
+            bx0 = x0 + (cell - 2) / 2 - 2 * 18
+            for k, bit in enumerate(bits):
+                g.rect(bx0 + k * 18, 312, 15, 24, mix(BG, PURPLE, 0.22), a_nib, 3)
+                g.text(bx0 + k * 18 + 7, 329, bit, 15, PURPLE, a_nib, "center")
+            g.arrow(x0 + (cell - 2) / 2, 308, x0 + (cell - 2) / 2, 292, YELLOW, 1.2, 7, a_nib)
+            g.text(x0 + (cell - 2) / 2, 370, "4 bits = one digit", 18, YELLOW, a_nib, "center")
 
         # the sum bar: 960 units, split into message digits and checksum
         bx, bw, by = 300, 1200, 430
