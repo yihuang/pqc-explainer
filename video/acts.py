@@ -368,6 +368,30 @@ def act_lamport(g, t, L):
 # ============================================================================
 # V — CHAINS
 # ============================================================================
+
+def _sum_digits():
+    """64 illustrative digits summing to 656, with digit 17 = 9."""
+    global _DIGITS
+    if _DIGITS is not None:
+        return _DIGITS
+    rng = random.Random(11)
+    d = [max(0, min(15, int(round(rng.gauss(10.2, 3.4))))) for _ in range(64)]
+    d[17] = 9
+    s = sum(d)
+    k = 0
+    while s != 656 and k < 20000:
+        j = rng.randrange(64)
+        step = 1 if s < 656 else -1
+        if j != 17 and 0 <= d[j] + step <= 15:
+            d[j] += step
+            s += step
+        k += 1
+    _DIGITS = d
+    return d
+
+
+_DIGITS = None
+
 def act_chains(g, t, L):
     end = L.end()
     N = 16
@@ -485,51 +509,86 @@ def act_chains(g, t, L):
         g.text(1120, 584, "+ 3 checksum values", 18, FAINT, aGrid)
         g.text(1120, 618, "= 2 144 B", 22, DIM, aGrid)
 
-    # ---------------- B. checksum ----------------------------------------
+    # ---------------- B. digest -> digits -> checksum -------------------
     aB = ramp(t, L(9) - 0.4, L(9) + 0.4) * (1 - ramp(t, L(14) - 1.4, L(14) - 0.5))
     if aB > 0.01:
-        a_tick = aB * (1 - ramp(t, L(12) - 0.4, L(12) + 0.4))
-        for i in range(64):
-            xx = 220 + i * 11.6
-            col = YELLOW if i >= 61 else PURPLE
-            g.rect(xx, 640, 7, 14 + 7 * (0.5 + 0.5 * math.sin(i)), mix(BG, col, .7), a_tick, 3)
-        S.label(g, 220, 606, "64 message digits", DIM, 17, a_tick)
-        S.label(g, 980, 606, "3 checksum digits", YELLOW, 17, a_tick)
-        for i in range(3):
-            g.rect(980 + i * 64, 630, 52, 56, mix(BG, YELLOW, 0.14), a_tick, 6)
-            g.frame(980 + i * 64, 630, 52, 56, YELLOW, 1.6, a_tick, 6)
-            g.text(1006 + i * 64, 670, ["1", "3", "0"][i], 26, YELLOW, a_tick, "center")
+        digits = _sum_digits()
+        x0, cell, y0 = 256, 22, 240
+        for i, dv in enumerate(digits):
+            st = ramp(t, L(9) + 0.10 + i * 0.010, L(9) + 0.45 + i * 0.010) * aB
+            g.rect(x0 + i * cell, y0, cell - 2, 48, mix(BG, PURPLE, 0.10), st, 3)
+            shown = dv
+            if i == 17 and t > L(12) + 0.6:
+                shown = 10
+            g.text(x0 + i * cell + (cell - 2) / 2, y0 + 32, "%X" % shown, 17, PURPLE, st, "center")
+        g.text(960, 206, "the 256-bit digest, cut into 64 digits of 4 bits", 21, DIM, aB)
+        a_nib = ramp(t, L(9) + 1.0, L(9) + 1.6) * aB
+        if a_nib > 0:
+            g.frame(x0 - 4, y0 - 4, 4 * cell + 6, 56, YELLOW, 1.4, a_nib * 0.85, 5)
+            g.text(x0, 330, "4 bits → one digit", 19, YELLOW, a_nib)
 
-        a_id = ramp(t, L(10) + 0.2, L(10) + 1.0) * aB
-        if a_id > 0:
-            g.text(960, 220, "Σ d  +  c  =  960", 46, SOFT, a_id, "center")
-            g.text(960, 278, "64 digits × 15", 22, DIM, a_id, "center")
-            g.text(960, 870, "the checksum is whatever makes the sum constant", 24, DIM, a_id, "center")
+        # the sum bar: 960 units, split into message digits and checksum
+        bx, bw, by = 300, 1200, 430
+        chg = ramp(t, L(12) + 0.3, L(12) + 0.9)
+        sd = 656 + chg
+        frac = sd / 960.0
+        a_bar = ramp(t, L(10) - 0.2, L(10) + 0.5) * aB
+        if a_bar > 0:
+            f1 = ramp(t, L(10) + 0.2, L(10) + 1.2)
+            g.rect(bx, by, bw * frac * f1, 54, mix(BG, PURPLE, 0.25), a_bar, 5)
+            g.frame(bx, by, bw * frac * f1 + 2, 54, PURPLE, 1.2, a_bar * 0.8, 5)
+            g.text(bx + bw * frac * f1 / 2, by - 20, "Σd = %d" % (656 + int(chg) if chg > 0.5 else 656),
+                   24, PURPLE, a_bar, "center")
+            g.text(bx, by + 86, "message digits", 18, DIM, a_bar)
 
-        a_d = ramp(t, L(11) + 0.2, L(11) + 0.9) * aB
+        a_c = ramp(t, L(11) - 0.2, L(11) + 0.5) * aB
+        if a_c > 0:
+            f2 = ramp(t, L(11) + 0.2, L(11) + 1.2)
+            cw = bw * (1 - frac)
+            g.rect(bx + bw * frac, by, cw * f2, 54, mix(BG, YELLOW, 0.18), a_c, 5)
+            g.frame(bx + bw * frac - 2, by, cw * f2 + 2, 54, YELLOW, 1.2, a_c, 5)
+            g.text(bx + bw * frac + cw / 2, by - 20,
+                   ("c = 303 = 0x12F" if chg > 0.5 else "c = 304 = 0x130"),
+                   22, YELLOW, a_c, "center")
+            g.text(bx + bw * frac + cw / 2, by + 86, "checksum", 18, DIM, a_c)
+
+        # live counters
+        a_s = ramp(t, L(10) + 1.2, L(10) + 1.8) * aB
+        if a_s > 0:
+            g.text(960, 140, "Σd + c = 960", 40, SOFT, a_s, "center")
+        a_flash = ramp(t, L(12) + 0.6, L(12) + 0.9) * (1 - ramp(t, L(14) - 1.0, L(14) - 0.3))
+        if a_flash > 0.01:
+            g.glow(bx + bw * frac, by + 27, 90, YELLOW, 0.20 * a_flash)
+            g.text(bx + bw * frac + 40, by - 20, "−1", 26, RED, a_flash, "center")
+
+        # the digit that grows
+        a_d = ramp(t, L(12) - 0.2, L(12) + 0.4) * aB
         if a_d > 0:
-            g.text(220, 340, "digit 9 → 10", 30, GREEN, a_d)
-            g.line(220, 362, 400, 362, GREEN, 2, a_d)
-            g.text(220, 410, "+1", 26, GREEN, a_d)
-            g.text(220, 520, "checksum must lose 1", 28, RED, a_d)
-            g.text(220, 566, "some digit has to go down", 21, mute(RED), a_d)
+            g.frame(x0 + 17 * cell - 3, y0 - 3, cell + 4, 54, YELLOW, 2, a_d, 4)
+            g.text(x0 + 17 * cell + 14, 330, "9 → A   (+1)", 21, YELLOW, a_d)
 
-        a_x = ramp(t, L(12) - 0.2, L(12) + 0.6) * aB
+        # checksum in hex, and the borrow
+        a_x = ramp(t, L(12) + 0.1, L(12) + 0.7) * aB
         if a_x > 0:
-            digits = ["1", "3", "0"] if t < L(12) + 2.8 else ["1", "2", "F"]
+            hs = ["1", "3", "0"] if chg < 0.5 else ["1", "2", "F"]
             for i in range(3):
-                g.rect(1060 + i * 150, 360, 116, 124, mix(BG, TEXT, 0.05), a_x, 8)
-                g.frame(1060 + i * 150, 360, 116, 124, FAINT, 1.4, a_x, 8)
-                g.text(1118 + i * 150, 450, digits[i], 58, SOFT, a_x, "center")
-            g.text(1290, 320, "checksum in hex", 22, DIM, a_x, "center")
+                hx = 1140 + i * 115
+                g.rect(hx, 560, 100, 112, mix(BG, TEXT, 0.05), a_x, 7)
+                g.frame(hx, 560, 100, 112, FAINT, 1.3, a_x, 7)
+                g.text(hx + 50, 640, hs[i], 52, SOFT, a_x, "center")
 
         a_v = ramp(t, L(13) + 0.2, L(13) + 1.0) * aB
         if a_v > 0:
-            g.text(1415, 530, "0 → F", 28, GREEN, a_v, "center")
-            g.text(1415, 568, "more hashing", 17, GREEN, a_v, "center")
-            g.text(1275, 530, "3 → 2", 28, RED, a_v, "center")
-            g.text(1275, 568, "needs a preimage", 17, RED, a_v, "center")
-            S.cross(g, 1275, 606, 12, RED, a_v, 4)
+            g.arrow(1305, 524, 1305, 548, RED, 2, 10, a_v)
+            g.text(1305, 706, "3 → 2", 24, RED, a_v, "center")
+            g.text(1305, 738, "needs a preimage", 16, RED, a_v, "center")
+            g.arrow(1420, 548, 1420, 524, GREEN, 2, 10, a_v)
+            g.text(1420, 706, "0 → F", 24, GREEN, a_v, "center")
+            g.text(1420, 738, "more hashing", 16, GREEN, a_v, "center")
+
+        a_id = ramp(t, L(10) + 1.4, L(10) + 2.0) * aB
+        if a_id > 0:
+            g.text(960, 900, "the checksum is whatever makes the sum constant", 22, DIM, a_id)
 
     # ---------------- C. verdict -----------------------------------------
     aC = ramp(t, L(14) - 0.6, L(14) + 0.3)
