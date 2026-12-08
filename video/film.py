@@ -32,6 +32,7 @@ REG = {
     "trees": A.act_trees,
     "state": A.act_state,
     "hypertree": A.act_hypertree,
+    "fors": A.act_fors,
     "signature": A.act_signature,
     "bill": A.act_bill,
     "close": A.act_close,

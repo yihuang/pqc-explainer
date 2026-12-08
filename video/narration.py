@@ -158,14 +158,29 @@ ACTS = [
         ],
     },
     {
-        "id": "signature",
+        "id": "fors",
         "num": "IX",
+        "title": "FORS",
+        "lines": [
+            "Layer zero can only sign sixteen bytes. But the message can be any length. "
+            "So the message has to be compressed to sixteen bytes first.",
+            "Hash the message. Two hundred fifty-six bits. Sixty-four hexadecimal digits.",
+            "Take the first one hundred sixty-eight bits, and cut them into fourteen chunks of twelve.",
+            "Twelve bits is an index from zero to four thousand ninety-five. "
+            "Each chunk gets its own tree, with that many leaves.",
+            "Read the twelve bits as twelve left-or-right choices. That walks you to one leaf. "
+            "Open that leaf, and the twelve sibling hashes on the way up.",
+            "Fourteen chunks, fourteen paths. The fourteen roots hash into sixteen bytes. This is F. "
+            "And F is what layer zero signs.",
+            "This is FORS. It is few-time, not one-time. Sign again, and you open more leaves. "
+            "The parameters allow a few signatures, not many.",
+        ],
+    },
+    {
+        "id": "signature",
+        "num": "X",
         "title": "THE SIGNATURE",
         "lines": [
-            "At the bottom, the message also has to be compressed to sixteen bytes. That is FORS.",
-            "Split the message digest into fourteen chunks of twelve bits. "
-            "Each chunk picks one leaf in its own small tree.",
-            "Open one path per tree. The fourteen roots hash into sixteen bytes. Call it F.",
             "Now layer zero signs F. Its signature, plus a nine-node path, produces R zero.",
             "Layer one signs R zero. Its signature, plus a path, produces R one. "
             "And so on, seven times, up to the public key.",
@@ -181,7 +196,7 @@ ACTS = [
     },
     {
         "id": "bill",
-        "num": "X",
+        "num": "XI",
         "title": "THE BILL",
         "lines": [
             "The price is size and time. Seven thousand eight hundred fifty-six bytes, against sixty-four.",
@@ -197,7 +212,7 @@ ACTS = [
     },
     {
         "id": "close",
-        "num": "XI",
+        "num": "XII",
         "title": "CLOSE",
         "lines": [
             "Look at what we built. A secret, hashed. Many secrets, chained. "

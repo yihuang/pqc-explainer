@@ -4,7 +4,7 @@ An English, 3blue1brown-style film about **hash-based signatures** — built fro
 hash function alone, following one construction from Lamport (1979) to
 SLH-DSA (FIPS 205, 2024).
 
-- `out/hash-based-signatures.mp4` — 1920×1080, 30 fps, 10:25, H.264 + AAC
+- `out/hash-based-signatures.mp4` — 1920×1080, 30 fps, 11:02, H.264 + AAC
 - `out/script.md` — narration with timestamps
 - `out/poster.png` — 120 s frame
 - `web/index.html` — **web edition**: same film, live subtitles, chapters,
@@ -22,9 +22,10 @@ SLH-DSA (FIPS 205, 2024).
 | VI | Trees | Merkle root = 32 B public key; auth path 3×32 B; h = 10 → 1 024 signatures, 2.5 KB |
 | VII | State | index reuse after clone/restore → one-time key signs twice |
 | VIII | Hypertree | PRF(seed, address); why one 2⁶³ tree is impossible; 512-leaf trees; each layer certifies the root below |
-| IX | The Signature | FORS (14 × 12-bit chunks) → F; 7 rungs of WOTS + 9 nodes = 704 B each; verify upward; 7 856 B |
-| X | The Bill | 7 856 vs 64 B, hash-only assumption, Grover 2²⁵⁶ → 2¹²⁸ |
-| XI | Close | secret → chain → tree → stack; signature = a path from message to public root |
+| IX | FORS | why 16 bytes, digest → 168 bits → 14 × 12-bit chunks, each 12-bit chunk = 12 left/right choices to one leaf, leaf + 12 siblings, 14 roots → F; few-time |
+| X | The Signature | 7 rungs of WOTS + 9 nodes = 704 B each; verify upward; 7 856 B |
+| XI | The Bill | 7 856 vs 64 B, hash-only assumption, Grover 2²⁵⁶ → 2¹²⁸ |
+| XII | Close | secret → chain → tree → stack; signature = a path from message to public root |
 
 ## Rebuild
 
