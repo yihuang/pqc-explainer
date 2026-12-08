@@ -379,9 +379,11 @@ def act_chains(g, t, L):
 
     # ---------------- A. the chain ---------------------------------------
     aA = 1 - ramp(t, L(9) - 1.0, L(9) - 0.2)
-    if aA > 0.01:
+    aBig = clamp((1 - ramp(t, L(5) - 0.45, L(5) + 0.25)) + ramp(t, L(7) - 0.9, L(7) - 0.15))
+    aChain = aA * aBig
+    if aChain > 0.01:
         # empty slots first: the chain is a row of positions, not yet values
-        a_slots = ramp(t, L(1) - 0.1, L(1) + 0.4) * aA
+        a_slots = ramp(t, L(1) - 0.1, L(1) + 0.4) * aChain
         for i in range(N):
             g.rect(cx(i) - cw / 2, y - cw / 2, cw, cw, mix(BG, DIM, 0.04), a_slots, 8)
             g.frame(cx(i) - cw / 2, y - cw / 2, cw, cw, FAINT, 1.0, a_slots * 0.6, 8)
@@ -394,25 +396,25 @@ def act_chains(g, t, L):
             col = ORANGE if i == 0 else (BLUE if i == N - 1 else PURPLE)
             hot = 1.0 if i == built - 1 and built < N and t < L(3) + 0.4 else 0.0
             g.rect(cx(i) - cw / 2, y - cw / 2, cw, cw,
-                   mix(mix(BG, col, 0.10), YELLOW, 0.35 * hot), aA, 8)
+                   mix(mix(BG, col, 0.10), YELLOW, 0.35 * hot), aChain, 8)
             g.frame(cx(i) - cw / 2, y - cw / 2, cw, cw,
-                    mix(col, YELLOW, hot), 1.5 + hot, aA, 8)
+                    mix(col, YELLOW, hot), 1.5 + hot, aChain, 8)
             g.text(cx(i), y + 8, value_label(vals[i]), 24,
-                   mix(col, YELLOW, hot), aA, "center")
+                   mix(col, YELLOW, hot), aChain, "center")
         # the h that produced each step, kept as a trace along the top
         for i in range(1, built):
             hx = (cx(i - 1) + cx(i)) / 2
             active = 1.0 if i == built - 1 and t < L(3) + 0.4 else 0.0
-            g.circle(hx, y - 66, 12, mix(BG, PURPLE, 0.25), aA * (0.30 + 0.55 * active))
-            g.ring(hx, y - 66, 12, mix(PURPLE, YELLOW, active), 1.4, aA * (0.55 + 0.45 * active))
-            g.text(hx, y - 62, "h", 15, mix(PURPLE, YELLOW, active), aA * (0.8 + 0.2 * active), "center")
-            g.line(hx, y - 52, hx, y - cw / 2 + 2, PURPLE, 1.0, aA * 0.35)
+            g.circle(hx, y - 66, 12, mix(BG, PURPLE, 0.25), aChain * (0.30 + 0.55 * active))
+            g.ring(hx, y - 66, 12, mix(PURPLE, YELLOW, active), 1.4, aChain * (0.55 + 0.45 * active))
+            g.text(hx, y - 62, "h", 15, mix(PURPLE, YELLOW, active), aChain * (0.8 + 0.2 * active), "center")
+            g.line(hx, y - 52, hx, y - cw / 2 + 2, PURPLE, 1.0, aChain * 0.35)
         if 0 < bp < 1:
             g.text(960, y - 150, "same h, applied again", 22, PURPLE,
-                   aA * (0.7 + 0.3 * math.sin(t * 6)))
-            g.text(960, y - 112, "15 applications  ·  16 values", 18, FAINT, aA * 0.8)
+                   aChain * (0.7 + 0.3 * math.sin(t * 6)))
+            g.text(960, y - 112, "15 applications  ·  16 values", 18, FAINT, aChain * 0.8)
 
-        a_lab = ramp(t, L(3), L(3) + .6) * aA
+        a_lab = ramp(t, L(3), L(3) + .6) * aChain
         g.text(cx(0), y - 108, "secret", 21, ORANGE, a_lab, "center")
         g.text(cx(N - 1), y - 108, "public key", 21, BLUE, a_lab, "center")
         if a_lab > 0:
@@ -420,7 +422,7 @@ def act_chains(g, t, L):
                    a_lab * (1 - ramp(t, L(4) - 0.2, L(4) + 0.3)), "center")
 
         # sign digit 9
-        a9 = ramp(t, L(4) - 0.1, L(4) + 0.5) * aA
+        a9 = ramp(t, L(4) - 0.1, L(4) + 0.5) * aChain
         if a9 > 0:
             g.glow(cx(9), y, 70, YELLOW, 0.16 * a9)
             g.frame(cx(9) - cw / 2 - 4, y - cw / 2 - 4, cw + 8, cw + 8, YELLOW, 2.2, a9, 9)
@@ -442,7 +444,7 @@ def act_chains(g, t, L):
             g.text(960, y - 300, "six hashes to the end", 22, GREEN, a9 * 0.9, "center")
 
         # leaking forward
-        a_red = ramp(t, L(7) - 0.1, L(7) + 0.6) * aA
+        a_red = ramp(t, L(7) - 0.1, L(7) + 0.6) * aChain
         if a_red > 0:
             for i in range(10, N):
                 g.rect(cx(i) - cw / 2, y - cw / 2, cw, cw, mix(BG, RED, 0.18), a_red, 8)
@@ -450,11 +452,38 @@ def act_chains(g, t, L):
             g.text((cx(10) + cx(15)) / 2, y + 112, "anyone can compute these", 20, RED, a_red, "center")
             for i in range(10, 13):
                 g.arrow(cx(i) + 10, y - 10, cx(i + 1) - 10, y - 10, RED, 1.6, 8, a_red * 0.7)
-            g.text(cx(12), y - 108, "forged at 12", 20, RED, ramp(t, L(8), L(8) + .5) * aA, "center")
+            g.text(cx(12), y - 108, "forged at 12", 20, RED, ramp(t, L(8), L(8) + .5) * aChain, "center")
 
-        a_c = ramp(t, L(5) + 0.2, L(5) + 1.0) * aA
-        if a_c > 0:
-            g.text(960, 800, "64 chains  ·  2 144 B signature  ·  35 values", 26, SOFT, a_c, "center")
+
+
+    # ---------------- A2. one chain becomes sixty-four ---------------------
+    aGrid = ramp(t, L(5) - 0.2, L(5) + 0.5) * (1 - ramp(t, L(7) - 0.9, L(7) - 0.2)) * aA
+    if aGrid > 0.01:
+        gx0, gy0 = 360, 300
+        for r in range(8):
+            for c in range(8):
+                idx = r * 8 + c
+                st = ramp(t, L(5) + 0.10 + idx * 0.012, L(5) + 0.45 + idx * 0.012) * aGrid
+                if st <= 0.01:
+                    continue
+                bx = gx0 + c * 82
+                by = gy0 + r * 50
+                for k in range(16):
+                    g.circle(bx + k * 4.6, by, 1.7, PURPLE, 0.32 * st)
+                d = (idx * 5 + 3) % 16
+                g.circle(bx + d * 4.6, by, 3.4, YELLOW, st)
+        g.text(gx0, 250, "one value per chain", 22, DIM, aGrid)
+
+        a6 = ramp(t, L(6) - 0.2, L(6) + 0.5) * aGrid
+        if a6 > 0.01:
+            g.frame(gx0 - 12, gy0 - 16, 16 * 4.6 + 24, 32, YELLOW, 1.3, a6 * 0.8, 6)
+            g.text(1120, 446, "16 stops  ·  0 ⋯ F", 19, YELLOW, a6)
+
+        g.text(1120, 350, "× 64", 46, YELLOW, aGrid)
+        g.text(1120, 480, "64 × 32 B", 24, SOFT, aGrid)
+        g.text(1120, 522, "= 2 048 B", 27, BLUE, aGrid)
+        g.text(1120, 584, "+ 3 checksum values", 18, FAINT, aGrid)
+        g.text(1120, 618, "= 2 144 B", 22, DIM, aGrid)
 
     # ---------------- B. checksum ----------------------------------------
     aB = ramp(t, L(9) - 0.4, L(9) + 0.4) * (1 - ramp(t, L(14) - 1.4, L(14) - 0.5))
