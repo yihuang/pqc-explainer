@@ -1,0 +1,61 @@
+<div class="eyebrow">附录</div>
+<h1>术语表：<em>每个词只用一个意思</em></h1>
+
+<p class="lede">这套材料最容易让人卡住的，不是数学，是<b>一个词指两样东西</b>。"公钥"既可能是一片叶子的公钥，也可能是方案的公钥；"根"既可能是树的根，也可能是 FORS 的根；"链"既可能是哈希链，也可能是区块链。这一页把它们钉死。</p>
+
+<p>读正文时如果某句话读不通，先回这里对一下——大概率是我在同一段里换了指代。</p>
+
+<h2 data-n="A">哈希与链</h2>
+
+<div class="tw">
+<table>
+<caption>第二、三、四章的主角</caption>
+<thead><tr><th style="width:130px">术语</th><th>本文的唯一含义</th><th style="width:230px">别和它混</th></tr></thead>
+<tbody>
+<tr><td><b>哈希链</b></td><td>一个值反复哈希得到的链条。链上的"位置"就是一个 0–15 的数字</td><td class="hi">区块链。本文第三、四章单独说"链"时，一律指哈希链</td></tr>
+<tr><td><b>链终点</b></td><td>一条 WOTS⁺ 链哈希满 15 次后的值。67 个链终点合起来是<b>叶子公钥</b></td><td class="hi">不是"根"。链终点和树根是两个层级的产物</td></tr>
+<tr><td><b>叶子公钥</b></td><td>一片叶子上那 67 个链终点，2 144 字节。每片叶子一把</td><td class="hi">不是方案公钥</td></tr>
+<tr><td><b>方案公钥</b></td><td>整棵树（或整棵超树）的根 + 公开种子。XMSS 64 B，SLH-DSA-128s 32 B</td><td class="hi">不是叶子公钥。全世界只记住这一个</td></tr>
+<tr><td><b>根</b></td><td>Merkle 树逐层哈希收敛出的那一个值；超树的<b>顶层根</b>是方案公钥的一半</td><td>FORS 也有自己的"根"（14 个树根再哈希前的中间值），会写明「FORS 的根」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 data-n="B">SLH-DSA 的零件</h2>
+
+<div class="tw">
+<table>
+<caption>第六章的主角</caption>
+<thead><tr><th style="width:130px">术语</th><th>本文的唯一含义</th><th style="width:230px">别和它混</th></tr></thead>
+<tbody>
+<tr><td><b>超树</b></td><td><span class="mono">d</span> 层普通的 Merkle 树，靠 WOTS⁺ 签名一级一级串起来（<b>不是</b>树套树）</td><td class="hi">"一棵大树"。它不是一棵：底层就有 2⁶³ 片叶，上面再叠 d−1 层认证树</td></tr>
+<tr><td><b>FORS 公钥</b></td><td>FORS 的 14 个树根再哈希出的 <b>16 字节</b>值；每个底层地址一套</td><td class="hi">不是最终公钥。它只是超树第 0 层要签的那条"消息"</td></tr>
+<tr><td><b>索引 / idx</b></td><td>决定"用哪片叶子"的那个数。XMSS 里是签名者维护的计数器；SLH-DSA 里是从 <span class="mono">md</span> 切出的 63 位</td><td>两者的意义完全不同——这正是有状态与无状态的分界</td></tr>
+<tr><td><b>md</b></td><td><span class="mono">H(R ‖ PK.seed ‖ PK.root ‖ M)</span>。一次签名要用的所有索引都从它切出来</td><td class="hi">不是 <span class="mono">H(M)</span>。少了 <span class="mono">R</span>，索引就可被预谋</td></tr>
+<tr><td><b>R</b></td><td>每次签名新抽的 <span class="mono">n</span> 字节随机数，写进签名</td><td>不是公钥的一部分，也不是种子</td></tr>
+<tr><td><b>一次性 / 少次</b></td><td>一次性 = 只用一次（WOTS⁺）；少次 = 允许少量重复（FORS）</td><td class="hi">别把 FORS 说成一次性——它的参数 <span class="mono">k, a</span> 就是按"允许多少次"选的</td></tr>
+<tr><td><b>状态</b></td><td>签名者必须维护的"下一个索引"</td><td>不是程序的运行状态、不是 nonce 计数器</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 data-n="C">贯穿全篇的</h2>
+
+<div class="tw">
+<table>
+<caption>每一章都用到</caption>
+<thead><tr><th style="width:130px">术语</th><th>本文的唯一含义</th><th style="width:230px">别和它混</th></tr></thead>
+<tbody>
+<tr><td><b>密钥</b></td><td>锁的概念本身：私钥 / 公钥 / 一次性密钥</td><td>不是"秘密值"。本文不用"钥匙"这个词（早期草稿用过，已统一为密钥）</td></tr>
+<tr><td><b>秘密值</b></td><td>被密钥锁住的那串字节</td><td>不是密钥</td></tr>
+<tr><td><b>n</b></td><td>哈希输出的字节数。128 位安全 <span class="mono">n = 16</span>，256 位 <span class="mono">n = 32</span></td><td>不是安全位数</td></tr>
+<tr><td><b>len</b></td><td>WOTS⁺ 的链数：<span class="mono">n=16→35，n=24→51，n=32→67</span></td><td>不是叶子数</td></tr>
+<tr><td><b>h / d / h′</b></td><td>总高度、层数、每层的树高。<span class="mono">h = d × h′</span></td><td>不要把 <span class="mono">h</span> 和 <span class="mono">h′</span> 混着说"树高"</td></tr>
+<tr><td><b>"验证"</b></td><td>从签名重算、最后与<b>一个锚点</b>比对。锚点只有一个：树的根</td><td class="hi">不是"逐条比对"。整条流水线只比较一次（见第五章图 5.2）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note key"><span class="t">一条自查规则</span>
+<p>凡是句子里的"它/这个/那个"可能指两个东西时，把名词补全再读一遍。这套材料里最容易出错的三个补全：<b>叶子公钥 vs 方案公钥</b>、<b>哈希链 vs 区块链</b>、<b>树的根 vs 链终点</b>。</p>
+</div>

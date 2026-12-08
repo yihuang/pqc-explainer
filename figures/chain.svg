@@ -1,0 +1,83 @@
+<svg id="f-chain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 318" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-chain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="318" fill="#0e131c"/>
+
+  <text x="28" y="34" font-size="12" fill="#7c8da3">一条链 = 同一个值反复哈希 15 次。<tspan fill="#dde6f2">于是"链上的位置"就成了一个 0–15 的数字。</tspan></text>
+
+  <!-- 格子之间的连接 -->
+  <g stroke="#2e4054" stroke-width="1">
+    <line x1="82" y1="98" x2="90" y2="98"/><line x1="144" y1="98" x2="152" y2="98"/>
+    <line x1="206" y1="98" x2="214" y2="98"/><line x1="268" y1="98" x2="276" y2="98"/>
+    <line x1="330" y1="98" x2="338" y2="98"/><line x1="392" y1="98" x2="400" y2="98"/>
+    <line x1="454" y1="98" x2="462" y2="98"/><line x1="516" y1="98" x2="524" y2="98"/>
+    <line x1="578" y1="98" x2="586" y2="98"/><line x1="640" y1="98" x2="648" y2="98"/>
+    <line x1="702" y1="98" x2="710" y2="98"/><line x1="764" y1="98" x2="772" y2="98"/>
+    <line x1="826" y1="98" x2="834" y2="98"/><line x1="888" y1="98" x2="896" y2="98"/>
+    <line x1="950" y1="98" x2="958" y2="98"/>
+  </g>
+
+  <!-- 16 个格子 -->
+  <g fill="#151d29" stroke="#2e4054">
+    <rect x="28"  y="76" width="54" height="44" rx="6"/><rect x="90"  y="76" width="54" height="44" rx="6"/>
+    <rect x="152" y="76" width="54" height="44" rx="6"/><rect x="214" y="76" width="54" height="44" rx="6"/>
+    <rect x="276" y="76" width="54" height="44" rx="6"/><rect x="338" y="76" width="54" height="44" rx="6"/>
+    <rect x="400" y="76" width="54" height="44" rx="6"/><rect x="462" y="76" width="54" height="44" rx="6"/>
+    <rect x="524" y="76" width="54" height="44" rx="6"/><rect x="586" y="76" width="54" height="44" rx="6"/>
+    <rect x="648" y="76" width="54" height="44" rx="6"/><rect x="710" y="76" width="54" height="44" rx="6"/>
+    <rect x="772" y="76" width="54" height="44" rx="6"/><rect x="834" y="76" width="54" height="44" rx="6"/>
+    <rect x="896" y="76" width="54" height="44" rx="6"/><rect x="958" y="76" width="54" height="44" rx="6"/>
+  </g>
+  <g font-size="9.5" fill="#3d4d61" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="55" y="136">0</text><text x="117" y="136">1</text><text x="179" y="136">2</text><text x="241" y="136">3</text>
+    <text x="303" y="136">4</text><text x="365" y="136">5</text><text x="427" y="136">6</text><text x="489" y="136">7</text>
+    <text x="551" y="136">8</text><text x="613" y="136">9</text><text x="675" y="136">10</text><text x="737" y="136">11</text>
+    <text x="799" y="136">12</text><text x="861" y="136">13</text><text x="923" y="136">14</text><text x="985" y="136">15</text>
+  </g>
+  <text x="520" y="58" font-size="10.5" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">每往右一格 = 多做一次哈希 H</text>
+
+  <!-- 第 2 步：起点与终点 -->
+  <g data-at="2">
+    <rect x="28" y="76" width="54" height="44" rx="6" fill="rgba(240,172,95,.14)" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="55" y="103" font-size="10" fill="#F0AC5F" text-anchor="middle">sk</text>
+    <rect x="958" y="76" width="54" height="44" rx="6" fill="rgba(88,196,221,.14)" stroke="#58C4DD" stroke-width="1.6"/>
+    <text x="985" y="103" font-size="10" fill="#58C4DD" text-anchor="middle">pk</text>
+    <text x="28" y="160" font-size="11" fill="#F0AC5F">起点</text>
+    <text x="1012" y="160" font-size="11" fill="#58C4DD" text-anchor="end">终点 = 公钥</text>
+  </g>
+
+  <!-- 第 3 步：签数字 9 -->
+  <g data-at="3">
+    <rect x="586" y="76" width="54" height="44" rx="6" fill="rgba(255,216,102,.16)" stroke="#FFD866" stroke-width="2"/>
+    <text x="613" y="103" font-size="13" fill="#FFD866" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">9</text>
+    <text x="613" y="160" font-size="11" fill="#FFD866" text-anchor="middle">要签的数字 d = 9</text>
+    <text x="613" y="184" font-size="10.5" fill="#FFD866" text-anchor="middle">交出第 9 格的值（秘密再哈希 9 次）</text>
+    
+  </g>
+
+  <!-- 第 3 步：右边全可算 -->
+  <g data-at="4">
+    <g fill="rgba(252,98,85,.10)" stroke="#FC6255" stroke-dasharray="3 3">
+      <rect x="648" y="76" width="54" height="44" rx="6"/><rect x="710" y="76" width="54" height="44" rx="6"/>
+      <rect x="772" y="76" width="54" height="44" rx="6"/><rect x="834" y="76" width="54" height="44" rx="6"/>
+      <rect x="896" y="76" width="54" height="44" rx="6"/><rect x="958" y="76" width="54" height="44" rx="6"/>
+    </g>
+    <text x="808" y="208" font-size="11" fill="#FC6255" text-anchor="middle">右边这 6 格从此任何人都能算出来</text>
+  </g>
+
+  <!-- 第 5 步：验证 -->
+  <g data-at="5">
+    <line x1="648" y1="234" x2="950" y2="234" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-chain)"/>
+    <text x="799" y="228" font-size="10.5" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">验证者：再哈希 15 − 9 = 6 次，看是否等于终点</text>
+  </g>
+
+  <!-- 第 6 步：结论 -->
+  <g data-at="6">
+    <rect x="28" y="254" width="984" height="46" rx="8" fill="rgba(252,98,85,.07)" stroke="rgba(252,98,85,.45)"/>
+    <text x="520" y="274" font-size="12.5" fill="#FC6255" text-anchor="middle">"d = 9 的签名"自动也是 d = 10、11、…、15 的合法签名。</text>
+    <text x="520" y="291" font-size="11" fill="#a9b8cc" text-anchor="middle">攻击者不需要伪造任何东西，只需要宣称一个更大的数字——所以必须给数字加一个"只能变小"的校验位。</text>
+  </g>
+</svg>

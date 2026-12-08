@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lamport：把不可伪造拆成比特 · 后量子签名</title>
+<meta name="description" content="面向区块链工程师的后量子签名可视化教程：Lamport、Winternitz、XMSS、SLH-DSA、ML-DSA。">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-chapter="ch2">
+<div class="wrap">
+<aside class="side">
+  <a class="brand" href="index.html">后量子签名教程<small>面向区块链工程师的可视化长文</small></a>
+  <nav><ol></ol><div class="sect">第一部 · 问题的形状</div><ol><li><a href="ch0.html" data-ch="ch0">为什么是现在</a></li><li><a href="ch1.html" data-ch="ch1">签名的最小骨架</a></li></ol><div class="sect">第二部 · 只信哈希</div><ol><li><a href="ch2.html" data-ch="ch2" class="here">Lamport：拆到比特</a></li><li><a href="ch3.html" data-ch="ch3">Winternitz：哈希链</a></li><li><a href="ch4.html" data-ch="ch4">树与状态的诅咒</a></li><li><a href="ch5.html" data-ch="ch5">SLH-DSA：超树</a></li></ol><div class="sect">第三部 · 另一条路</div><ol><li><a href="ch6.html" data-ch="ch6">ML-DSA：另一个宇宙</a></li><li><a href="ch7.html" data-ch="ch7">决策矩阵</a></li></ol><div class="sect">附录</div><ol class="appendix"><li><a href="glossary.html" data-ch="glossary">术语表</a></li><li><a href="gallery.html" data-ch="gallery">图集 · 全部素材</a></li></ol></nav></aside>
+<main class="main">
+<article>
+<div class="eyebrow">第二部 · 第三章</div>
+<h1>Lamport：把不可伪造<em>拆成比特</em></h1>
+
+<p class="lede">1979 年，Leslie Lamport 给出了一个今天看来近乎荒诞的签名方案：不依赖任何数学难题，只用哈希函数。<strong>它的每一块都是透明的</strong>——你可以拿纸笔复算每一次签名。我们会把它拆到只剩比特，因为后面所有的方案都是它的变体。</p>
+
+<h2 data-n="3.1">一个比特位，两把密钥</h2>
+
+<p>先只看签名对象的最小单位：<strong>消息摘要的第 <span class="m">i</span> 位</strong>。这一位只有两个可能值，0 或 1。Lamport 的做法是：为这一位准备<strong>两个</strong>独立的随机秘密。</p>
+
+<div class="eq">
+	<span class="hl">sk₀⁽ⁱ⁾</span> , <span class="hl">sk₁⁽ⁱ⁾</span> ← 两个 32 字节随机数
+	<span class="sm">签第 i 位时，我们只需要其中一个，但两个都必须存在</span>
+</div>
+
+<p>然后对两个都做哈希，得到这一位的公钥：</p>
+
+<div class="eq">
+	<span class="hl">pk₀⁽ⁱ⁾</span> = H(sk₀⁽ⁱ⁾) &nbsp;&nbsp;·&nbsp;&nbsp; <span class="hl">pk₁⁽ⁱ⁾</span> = H(sk₁⁽ⁱ⁾)
+</div>
+
+<p>现在看"签名"是什么：如果摘要把这一位判成 1，签名者就把 <span class="m">sk₁⁽ⁱ⁾</span> 寄出去，别的什么都不寄。<strong>这就是全部。</strong></p>
+
+<figure class="fig" data-steps="5" id="fig-bit-anatomy">
+  <div class="fig-head"><span class="fig-label">图 3.1</span><span class="fig-claim">一个比特位配两把密钥。签名只交出其中一把——公钥里没有秘密，只有两个哈希值。</span></div>
+  <div class="fig-body"><svg id="f-bit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-bit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="ar-bit-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="400" fill="#0e131c"/>
+
+  <!-- ============ 左：密钥对 ============ -->
+  <rect x="24" y="26" width="452" height="348" rx="10" fill="#121a26" stroke="#22303f"/>
+  <text x="48" y="56" font-size="13" font-weight="600" fill="#dde6f2">① 密钥生成</text>
+  <text x="48" y="76" font-size="11" fill="#7c8da3">对消息摘要的第 i 位而言</text>
+
+  <!-- sk 两个 -->
+  <g data-at="1" class="lift">
+    <rect x="56" y="96" width="182" height="42" rx="7" fill="#1c2434" stroke="#F0AC5F" stroke-width="1.4"/>
+    <text x="147" y="116" font-size="12.5" fill="#F0AC5F" text-anchor="middle" font-weight="600">sk₀⁽ⁱ⁾</text>
+    <text x="147" y="131" font-size="10" fill="#7c8da3" text-anchor="middle">32 字节随机数</text>
+
+    <rect x="266" y="96" width="182" height="42" rx="7" fill="#1c2434" stroke="#F0AC5F" stroke-width="1.4"/>
+    <text x="357" y="116" font-size="12.5" fill="#F0AC5F" text-anchor="middle" font-weight="600">sk₁⁽ⁱ⁾</text>
+    <text x="357" y="131" font-size="10" fill="#7c8da3" text-anchor="middle">32 字节随机数</text>
+  </g>
+
+  <!-- H 箭头 -->
+  <g data-at="2">
+    <line x1="147" y1="138" x2="147" y2="182" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+    <line x1="357" y1="138" x2="357" y2="182" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+    <text x="156" y="166" font-size="11.5" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">H</text>
+    <text x="366" y="166" font-size="11.5" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">H</text>
+  </g>
+
+  <!-- pk 两个 -->
+  <g data-at="2" class="lift">
+    <rect x="56" y="188" width="182" height="42" rx="7" fill="#131c28" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="147" y="208" font-size="12" fill="#58C4DD" text-anchor="middle" font-weight="600">pk₀⁽ⁱ⁾ = H(sk₀⁽ⁱ⁾)</text>
+    <text x="147" y="223" font-size="10" fill="#7c8da3" text-anchor="middle">单向：看不出 sk</text>
+
+    <rect x="266" y="188" width="182" height="42" rx="7" fill="#131c28" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="357" y="208" font-size="12" fill="#58C4DD" text-anchor="middle" font-weight="600">pk₁⁽ⁱ⁾ = H(sk₁⁽ⁱ⁾)</text>
+    <text x="357" y="223" font-size="10" fill="#7c8da3" text-anchor="middle">单向：看不出 sk</text>
+  </g>
+
+  <g data-at="2">
+    <text x="56" y="258" font-size="11" fill="#83C167">公钥里没有秘密，只有两个哈希值。</text>
+    <text x="56" y="276" font-size="11" fill="#7c8da3">全世界都可以拿它来验证，而无法反推。</text>
+  </g>
+
+  <!-- 第 5 步：谁泄露、谁还锁着 -->
+  <g data-at="5">
+    <rect x="56" y="292" width="182" height="30" rx="15" fill="rgba(131,193,103,.10)" stroke="#83C167" stroke-dasharray="3 3"/>
+    <text x="147" y="311" font-size="10.5" fill="#83C167" text-anchor="middle">始终没有离开签名者</text>
+    <rect x="266" y="292" width="182" height="30" rx="15" fill="rgba(255,216,102,.10)" stroke="#FFD866"/>
+    <text x="357" y="311" font-size="10.5" fill="#FFD866" text-anchor="middle">被写进了签名</text>
+  </g>
+
+  <!-- ============ 右：签名与验证 ============ -->
+  <rect x="500" y="26" width="516" height="348" rx="10" fill="#121a26" stroke="#22303f"/>
+  <text x="524" y="56" font-size="13" font-weight="600" fill="#dde6f2">② 签名与验证</text>
+  <text x="524" y="76" font-size="11" fill="#7c8da3">摘要这一位是 1，就只交出 sk₁⁽ⁱ⁾</text>
+
+  <!-- 摘要位 -->
+  <g data-at="3" class="lift">
+    <rect x="524" y="96" width="164" height="46" rx="7" fill="#1a2434" stroke="#8b9bb4"/>
+    <text x="606" y="115" font-size="10" fill="#7c8da3" text-anchor="middle">摘要 d 的第 i 位</text>
+    <text x="606" y="134" font-size="17" fill="#FFD866" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">1</text>
+
+    <line x1="688" y1="119" x2="742" y2="119" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+
+    <rect x="748" y="96" width="244" height="46" rx="7" fill="#1c2434" stroke="#FFD866" stroke-width="1.4"/>
+    <text x="870" y="115" font-size="10.5" fill="#7c8da3" text-anchor="middle">签名 = ( … , 这一项 , … )</text>
+    <text x="870" y="134" font-size="12.5" fill="#FFD866" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, monospace">sig[i] = sk₁⁽ⁱ⁾</text>
+  </g>
+
+  <!-- 验证 -->
+  <g data-at="4" class="lift">
+    <rect x="524" y="188" width="204" height="52" rx="7" fill="#131c28" stroke="#58C4DD"/>
+    <text x="626" y="209" font-size="11.5" fill="#58C4DD" text-anchor="middle" font-weight="600">验证者手算一次</text>
+    <text x="626" y="227" font-size="11.5" fill="#dde6f2" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">H(sig[i]) = ?</text>
+
+    <line x1="736" y1="214" x2="788" y2="214" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+
+    <rect x="794" y="188" width="198" height="52" rx="7" fill="rgba(131,193,103,.08)" stroke="#83C167"/>
+    <text x="893" y="209" font-size="11.5" fill="#83C167" text-anchor="middle" font-weight="600">与 pk₁⁽ⁱ⁾ 比对</text>
+    <text x="893" y="227" font-size="11.5" fill="#83C167" text-anchor="middle">一致 ✓ 接受</text>
+  </g>
+
+  <g data-at="4">
+    <text x="524" y="266" font-size="11" fill="#7c8da3">不一致就拒绝。验证者不需要知道 sk，</text>
+    <text x="524" y="283" font-size="11" fill="#7c8da3">只需要相信「H 是单向的」。</text>
+  </g>
+
+  <!-- 第 5 步结语 -->
+  <g data-at="5">
+    <rect x="524" y="296" width="468" height="42" rx="8" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.4)"/>
+    <text x="758" y="314" font-size="11" fill="#FFD866" text-anchor="middle">一位的秘密只交出 1 个 → 这个位置「用掉了一半」</text>
+    <text x="758" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle">若再用同一个密钥签另一个摘要，某些位会要求另一位秘密</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure>
+
+<p>验证者收到一个 32 字节的串，做一次哈希，和公钥里的对应项比对。对上了，就说明这个人拥有那把密钥。</p>
+
+<div class="pull">你不需要证明"我知道私钥"。你只需要证明"我知道<strong>某个哈希到这一点的原像</strong>"——而这两个说法在计算上等价。</div>
+
+<p>为什么伪造不了？伪造者要让 <span class="m">H(x) = pk₀⁽ⁱ⁾</span>，就得找出 <span class="m">sk₀⁽ⁱ⁾</span> 的一个原像。这正是第 2 章那张表里的<strong>第二原像抗性</strong>——不需要碰撞抗性，不需要任何代数结构。</p>
+
+<h2 data-n="3.2">从一位摊开到 256 位</h2>
+
+<p>一位不够。要签 256 位摘要，就准备 256 组这样的密钥对，然后<strong>逐位执行上面的动作</strong>。</p>
+
+<div class="eq">
+	私钥 = { sk<sub>b</sub><sup>(i)</sup> } , i ∈ [0,256) , b ∈ {0,1} &nbsp;&nbsp;→&nbsp;&nbsp; 共 512 个 32 字节串<br>
+	<span class="sm">公钥 = 把这 512 个全部哈希一遍，同样 512 个 32 字节串</span>
+</div>
+
+<p>签名是 256 个秘密串，每个对应摘要的一个位。验证是 256 次哈希，每次都必须命中对应的那一项。</p>
+
+<p>注意签名长度和"消息有多长"完全无关——因为签的永远是<strong>摘要</strong>，不是消息本身。这也是为什么摘要必须抗碰撞：如果两条不同消息撞到同一个摘要，一条消息的签名会自动成为另一条的签名，这就是存在性伪造。</p>
+
+<h2 data-n="3.3">"只用一次"到底有多硬</h2>
+
+<p>这是本章最关键的部分，因为它决定了后面三章的走向。Lamport 的证明只覆盖<strong>一次</strong>签名。为什么？因为一旦签第二次，某些位会要求你交出<strong>另一把</strong>密钥——于是那个位的两把密钥同时躺在两条签名里。</p>
+
+<figure class="fig" data-steps="6" id="fig-lamport-forge">
+  <div class="fig-head"><span class="fig-label">图 3.2</span><span class="fig-claim">复用之后，每一对秘密都出现在某一次签名里。看这 8 个格子是怎么被一点点填满的。</span></div>
+  <div class="fig-body"><svg id="f-forge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 452" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="452" fill="#0e131c"/>
+
+  <text x="24" y="34" font-size="12" fill="#7c8da3">一个 4 位摘要的玩具版本（真实是 256 位）。每个位是一对秘密，签一次只交出其中一个。</text>
+
+  <!-- ===== 行标签 ===== -->
+  <text x="24" y="96" font-size="11" fill="#7c8da3">消息 m₁ 摘要</text>
+  <text x="24" y="144" font-size="11" fill="#F0AC5F">0 号秘密</text>
+  <text x="24" y="192" font-size="11" fill="#F0AC5F">1 号秘密</text>
+  <text x="24" y="240" font-size="11" fill="#7c8da3">消息 m₂ 摘要</text>
+
+  <!-- ===== 列标题 ===== -->
+  <text x="295" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 0</text>
+  <text x="467" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 1</text>
+  <text x="639" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 2</text>
+  <text x="811" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 3</text>
+
+  <!-- ===== d1 摘要徽标 ===== -->
+  <g data-at="2">
+    <rect x="220" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="295" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="392" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="467" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="564" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="639" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="736" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="811" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+  </g>
+
+  <!-- ===== 底格：全部未泄露 ===== -->
+  <g stroke="#2e4054" fill="#151d29" stroke-dasharray="4 4">
+    <rect x="220" y="126" width="150" height="34" rx="6"/>
+    <rect x="392" y="126" width="150" height="34" rx="6"/>
+    <rect x="564" y="126" width="150" height="34" rx="6"/>
+    <rect x="736" y="126" width="150" height="34" rx="6"/>
+    <rect x="220" y="174" width="150" height="34" rx="6"/>
+    <rect x="392" y="174" width="150" height="34" rx="6"/>
+    <rect x="564" y="174" width="150" height="34" rx="6"/>
+    <rect x="736" y="174" width="150" height="34" rx="6"/>
+  </g>
+  <g font-size="11.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="295" y="148">sk₀</text><text x="467" y="148">sk₀</text><text x="639" y="148">sk₀</text><text x="811" y="148">sk₀</text>
+    <text x="295" y="196">sk₁</text><text x="467" y="196">sk₁</text><text x="639" y="196">sk₁</text><text x="811" y="196">sk₁</text>
+  </g>
+
+  <!-- ===== 第一次签名交出的 4 个 ===== -->
+  <g data-at="3">
+    <rect x="220" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="295" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="392" y="126" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="467" y="148" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="564" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="639" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="736" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="811" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <text x="902" y="196" font-size="10.5" fill="#F0AC5F">签名 #1</text>
+    <text x="902" y="211" font-size="10" fill="#7c8da3">交出这 4 个</text>
+  </g>
+
+  <!-- ===== d2 摘要徽标 ===== -->
+  <g data-at="4">
+    <rect x="220" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="295" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="392" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="467" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="564" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="639" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="736" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="811" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <text x="902" y="240" font-size="10.5" fill="#FC6255">签名 #2</text>
+  </g>
+
+  <!-- ===== 第二次签名：另外 4 个也补齐 ===== -->
+  <g data-at="4">
+    <rect x="220" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="295" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="392" y="174" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="467" y="196" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="564" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="639" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="736" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="811" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <text x="24" y="272" font-size="11" fill="#FC6255">8 个秘密，全部出现在两条签名里。</text>
+  </g>
+
+  <!-- ===== 伪造 ===== -->
+  <g data-at="5">
+    <rect x="24" y="292" width="992" height="88" rx="9" fill="#121a26" stroke="#2e4054"/>
+    <text x="44" y="316" font-size="11.5" fill="#7c8da3">攻击者现在想伪造一条新消息 m*，摘要 d* = 0 0 1 1：</text>
+    <text x="470" y="316" font-size="11" fill="#7c8da3">需要的 4 个秘密 →</text>
+    <g font-size="11" fill="#83C167" font-family="ui-monospace, Menlo, monospace">
+      <text x="620" y="316">位0: sk₀ ✓</text>
+      <text x="720" y="316">位1: sk₁ ✓</text>
+      <text x="820" y="316">位2: sk₀ ✓</text>
+      <text x="920" y="316">位3: sk₀ ✓</text>
+    </g>
+    <text x="44" y="348" font-size="12" fill="#FC6255">全部命中。从这里开始，<tspan fill="#dde6f2">这个公钥能签出任意消息</tspan>——不需要任何计算，直接抄。</text>
+    <text x="44" y="368" font-size="10.5" fill="#7c8da3">注：真实 256 位摘要要让某两位正好互补需要 2²⁵⁶ 次尝试。但复用的代价是指数级的，见正文。</text>
+  </g>
+
+  <!-- ===== 结论 ===== -->
+  <g data-at="6">
+    <rect x="24" y="396" width="992" height="40" rx="8" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="421" font-size="12.5" fill="#FFD866" text-anchor="middle">Lamport 的正确性证明里，"只用一次"不是一个建议——它是整个证明的前提。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure>
+
+<p>上图用了 4 位，并假设两条摘要正好互补，好让机制显形。真实世界里 256 位摘要互补的概率是 <span class="m">2⁻²⁵⁶</span>，永远不会发生。但<strong>衰减是指数级的，不需要互补就能崩塌</strong>：</p>
+
+<p>签发 <span class="m">k</span> 次之后，某个位上"两个秘密都被知道"的概率是 <span class="m">1 − 2<sup>1−k</sup></span>；"只知道一个"的概率是 <span class="m">2<sup>1−k</sup></span>。只有后者构成约束——伪造的摘要必须在这些位上恰好等于已知的那一个值。所以：</p>
+
+<div class="eq">
+	仍被约束的位数 <span class="hl">c ≈ 256 · 2<sup>1−k</sup></span>
+	<span class="sm">伪造一条消息需要撞上这 c 位，工作量 ≈ 2<sup>c</sup> 次哈希</span>
+</div>
+
+<div class="tw">
+<table>
+<caption>复用的代价（期望值，256 位摘要）</caption>
+<thead><tr><th class="num">签发次数 k</th><th class="num">仍受约束的位数 c</th><th class="num">伪造所需哈希次数</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="num">256</td><td class="num">2²⁵⁶</td><td>安全</td></tr>
+<tr><td class="num">2</td><td class="num">128</td><td class="num">2¹²⁸</td><td>理论上仍不可行</td></tr>
+<tr><td class="num">3</td><td class="num">64</td><td class="num">2⁶⁴</td><td>国家级算力，危险</td></tr>
+<tr><td class="num">4</td><td class="num">32</td><td class="num">2³²</td><td class="hi">单机几秒</td></tr>
+<tr><td class="num">10</td><td class="num">≈ 0</td><td class="num">1</td><td class="hi">无需计算，直接抄</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note warn"><span class="t">这不是"概率很小"</span>
+<p>习惯上我们说"不该复用 nonce"，因为需要恰好撞上。Lamport 的复用不是这样：<strong>每多签一次，剩余的约束位数就减半</strong>。四次签名之后剩下的 32 位约束，一台笔记本能在几分钟内撞过去。</p>
+<p>所以"一次一签"（one-time）不是保守的工程规范，而是<strong>证明成立的前提</strong>。这条性质会一路跟到 XMSS（第 5 章那棵树的标准化版本），并在那里变成一场运维噩梦。</p>
+</div>
+
+<h2 data-n="3.4">尺寸账：为什么这条路一开始就走不通</h2>
+
+<p>用 <span class="m">n = 32</span> 字节（256 位哈希，量子下仍有 128 位安全性）算一遍：</p>
+
+<div class="tw">
+<table>
+<caption>Lamport OTS（n = 32 B，签 256 位摘要）</caption>
+<thead><tr><th>项目</th><th class="num">公式</th><th class="num">大小</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>私钥</td><td class="num">2 × 256 × 32 B</td><td class="num">16 384 B</td><td>可以只存种子，用 PRF 展开</td></tr>
+<tr><td>公钥</td><td class="num">2 × 256 × 32 B</td><td class="num">16 384 B</td><td class="hi">必须公开，塞不进交易头</td></tr>
+<tr><td>签名</td><td class="num">256 × 32 B</td><td class="num">8 192 B</td><td class="hi">是 ECDSA 的 128 倍</td></tr>
+<tr><td>签名计算</td><td class="num">256 次哈希</td><td class="num">≈ 0</td><td>快得不值一提</td></tr>
+<tr><td>验证计算</td><td class="num">256 次哈希</td><td class="num">≈ 0</td><td>同上</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>有趣的是：<strong>计算量根本不是问题</strong>。256 次 SHA-256 大概几微秒，比 ECDSA 还快。问题全在字节上——一个 8 KB 的签名，在以太坊上光数据费就要几十万 gas（这个数我们在第 8 章会精确算）。</p>
+
+<p>而且 8 KB 还只是"一次"的代价。要真正可用，你需要能签无数次。</p>
+
+<h2 data-n="3.5">三个缺陷，三条出路</h2>
+
+<p>现在把 Lamport 的账算清楚，剩下的整部材料只是在还这三笔债：</p>
+
+<div class="terms">
+	<div class="term"><b>债一 · 太胖</b><span>每个比特位要 32 字节，256 位就是 8 KB。<br><strong>还债方案 →</strong> 别用"比特"当单位，用"整数"当单位：<span style="color:#58C4DD">Winternitz</span>。一次哈希既可以为 0 也可以为 1 作证，为什么不用它为一整个 0–15 作证？</span></div>
+	<div class="term"><b>债二 · 一次性</b><span>签两次就崩。<br><strong>还债方案 →</strong> 存很多把一次性密钥，用一棵 <span style="color:#58C4DD">Merkle 树</span>把它们压成一个 32 字节的公钥。</span></div>
+	<div class="term"><b>债三 · 树的状态</b><span>（还完债二才会出现）树有 <span class="m">2ʰ</span> 个叶子，签名者必须记住自己用到了第几个。这个"记住"在多机、回滚、fork 的世界里几乎不可能保证。<br><strong>还债方案 →</strong> <span style="color:#58C4DD">超树 + 伪随机密钥派生</span>，也就是 SLH-DSA。</span></div>
+</div>
+
+<p>先还第一笔。它的直觉非常漂亮：<strong>哈希链就是一个计数器</strong>。</p>
+
+<nav class="pager"><a class="prev" href="ch1.html"><span class="dir">← 上一章</span><span class="ttl">签名到底在证明什么</span></a><a class="next" href="ch3.html"><span class="dir">下一章 →</span><span class="ttl">Winternitz：哈希链就是计数器</span></a></nav>
+</article>
+</main>
+</div>
+<script src="assets/fig.js"></script>
+</body>
+</html>

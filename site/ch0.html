@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你手里的私钥，正在过期 · 后量子签名</title>
+<meta name="description" content="面向区块链工程师的后量子签名可视化教程：Lamport、Winternitz、XMSS、SLH-DSA、ML-DSA。">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-chapter="ch0">
+<div class="wrap">
+<aside class="side">
+  <a class="brand" href="index.html">后量子签名教程<small>面向区块链工程师的可视化长文</small></a>
+  <nav><ol></ol><div class="sect">第一部 · 问题的形状</div><ol><li><a href="ch0.html" data-ch="ch0" class="here">为什么是现在</a></li><li><a href="ch1.html" data-ch="ch1">签名的最小骨架</a></li></ol><div class="sect">第二部 · 只信哈希</div><ol><li><a href="ch2.html" data-ch="ch2">Lamport：拆到比特</a></li><li><a href="ch3.html" data-ch="ch3">Winternitz：哈希链</a></li><li><a href="ch4.html" data-ch="ch4">树与状态的诅咒</a></li><li><a href="ch5.html" data-ch="ch5">SLH-DSA：超树</a></li></ol><div class="sect">第三部 · 另一条路</div><ol><li><a href="ch6.html" data-ch="ch6">ML-DSA：另一个宇宙</a></li><li><a href="ch7.html" data-ch="ch7">决策矩阵</a></li></ol><div class="sect">附录</div><ol class="appendix"><li><a href="glossary.html" data-ch="glossary">术语表</a></li><li><a href="gallery.html" data-ch="gallery">图集 · 全部素材</a></li></ol></nav></aside>
+<main class="main">
+<article>
+<div class="eyebrow">第一部 · 第一章</div>
+<h1>你手里的私钥，<em>正在过期</em></h1>
+
+<p class="lede">先别急着看算法。这一章只做一件事：把"后量子签名"这个模糊的焦虑，拆成三个可以被工程判断的问题——威胁什么时候到、它打的是谁、以及为什么"把密钥加长一点"这条路走不通。</p>
+
+<h2 data-n="1.1">一笔转账的签名，靠什么成立</h2>
+
+<p>你在钱包里点"确认"，本地私钥对交易哈希签名，得到一对 32 字节的 <span class="m">(r, s)</span>。全网节点用你的公钥验证它。这套流程的安全性，最后落在一句话上：</p>
+
+<div class="pull">已知 <span class="m">(r, s)</span> 和消息，<strong>没有多项式时间的算法</strong>能从公钥反推出私钥 <span class="m">d</span>。</div>
+
+<p>这句话在经典计算模型下是被广泛相信的——secp256k1 上的离散对数问题，目前最好的算法（Pollard's rho）是 <span class="m">O(√n) ≈ 2¹²⁸</span> 次操作。128 位安全，需要 2¹²⁸ 次椭圆曲线加法。这个数字大到没有物理意义。</p>
+
+<p>问题在于，"没有多项式时间的算法"这个断言，只对<strong>某一种计算模型</strong>成立。</p>
+
+<h2 data-n="1.2">Shor：这不是参数问题，是复杂度类问题</h2>
+
+<p>1994 年，Peter Shor 给出了两个算法：整数分解和离散对数，都能在量子计算机上用<strong>多项式时间</strong>求解。注意这个词——多项式。</p>
+
+<p>这是本节唯一需要你记住的东西。想象有人跟你说"我们被攻破了，把密钥从 256 位升到 512 位"。对经典攻击这是有效的：搜索空间从 <span class="m">2¹²⁸</span> 变到 <span class="m">2²⁵⁶</span>，攻击成本<strong>指数级</strong>上升。但对 Shor，成本随密钥长度只增长<strong>多项式</strong>级别——你升到 1024 位，攻击可能只慢十倍。</p>
+
+<div class="eq">
+	要让 Shor 跑不动，你得把曲线选到<br>
+	<span class="hl">物理上不存在的参数规模</span>
+	<span class="sm">加密可以靠"加长"续命（Grover 只带来开方级加速），签名不能——因为签名依赖的是结构化难题，而结构化难题正是 Shor 的目标。</span>
+</div>
+
+<p>顺手记一个推论，第二章会用上：Grover 算法对<strong>无结构搜索</strong>只给开方级加速。所以 256 位的哈希在量子敌手面前相当于 128 位——这正好够用，也正好解释了为什么 SLH-DSA 的 128 位参数组用的是 SHA-256，而 256 位参数组必须换成 SHA-512。</p>
+
+<h2 data-n="1.3">签名和加密，威胁的形状完全不同</h2>
+
+<p>这一点几乎所有科普都会说错，而它对架构判断很关键。</p>
+
+<p>对<strong>加密</strong>，"先收集、后解密"（harvest now, decrypt later）是真实威胁：攻击者今天录下你的密文，等量子计算机成熟再解。数据有长期保密价值，所以风险是<strong>立即</strong>的。</p>
+
+<p>对<strong>签名</strong>，这个逻辑不成立——签名不是机密，已经确认上链的交易也不会因为签名被破解而回滚。真正的威胁形状是：<strong>公钥已经在链上暴露、而资金还没有被花掉</strong>的那些输出。等到能造出量子计算机的那一天，这些输出可以被伪造签名直接花掉。</p>
+
+<div class="tw">
+<table>
+<caption>同一把量子计算机，对不同资产类别的威胁强度</caption>
+<thead><tr><th>暴露形态</th><th>公钥何时可见</th><th>风险窗口</th></tr></thead>
+<tbody>
+<tr><td>已花费过的 EOA</td><td>第一次发出交易后，永久暴露</td><td class="hi">高 · 余额一直可被伪造转走</td></tr>
+<tr><td>从未动过的 EOA</td><td>只有地址哈希，公钥未暴露</td><td>低 · 但一旦你为了迁移而动它，就暴露了</td></tr>
+<tr><td>地址复用 / 铭文 / 公开的收款地址</td><td>长期暴露</td><td class="hi">高</td></tr>
+<tr><td>P2PK 输出（早期比特币）</td><td>公钥直接写在 scriptPubKey 里</td><td class="hi">最高 · 从第一天就暴露</td></tr>
+<tr><td>合约里存的公钥或验证器</td><td>随合约状态长期可见</td><td class="hi">高 · 且无法靠用户自觉迁移</td></tr>
+<tr><td>一次性地址、静默支付</td><td>未使用前不可见</td><td>低</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>这张表的工程含义是：<strong>迁移不是"某天升级一下"</strong>。你需要让持有人在不暴露旧公钥的前提下把资产搬到新地址——这是一个<strong>协议层</strong>问题，不是密码库问题。这也正是比特币社区为 BIP-360（P2QRH）争论的焦点：它要给链加一种抗量子的输出类型，而真正的难点在于几十万持有旧输出的用户怎么安全搬过去。</p>
+
+<h2 data-n="1.4">时间表：2030 与 2035</h2>
+
+<p>不是"也许有一天"。NIST 在 2026 年 10 月定稿的 <em>IR 8547</em>（Transition to Post-Quantum Cryptography Standards）给出了明确口径：</p>
+
+<div class="terms">
+	<div class="term"><b>2030 之后 · 弃用</b><span>所有可被量子计算机攻破的公钥算法（RSA、ECDSA、EdDSA、DH……）被标记为 deprecated，<strong>不论密钥长度</strong>。注意定稿版收紧了范围：2024 年的草案只弃用 112 位强度那一档，定稿版把 RSA-3072、P-256、Ed25519 一并纳入。</span></div>
+	<div class="term"><b>2035 之后 · 禁止</b><span>在 NIST 标准与指南覆盖的用途中被 disallow。</span></div>
+	<div class="term"><b>联邦高价值系统更早</b><span>密钥建立不迟于 2030 年底，数字签名不迟于 2031 年底完成迁移。</span></div>
+</div>
+
+<p>2024 年 8 月，NIST 已经发布了三个终版标准：<strong>FIPS 203</strong>（ML-KEM，密钥封装）、<strong>FIPS 204</strong>（ML-DSA，格签名）、<strong>FIPS 205</strong>（SLH-DSA，哈希签名）。第四个 <strong>FN-DSA</strong>（FIPS 206，基于 Falcon）草案 2025 年 8 月提交，终版仍在路上。</p>
+
+<div class="note"><span class="t">对工程师的实际含义</span>
+<p>签名方案的迁移周期以"年"计：钱包固件、硬件签名器、合约、索引器、审计工具、合规文档，每一层都要动。所以<strong>决策点不在 2030，而在现在</strong>——你需要现在就知道自己会选哪个算法，因为选型会渗进地址格式和交易结构，改起来比换库贵得多。</p>
+</div>
+
+<h2 data-n="1.5">于是只剩两条路，以及三个数字</h2>
+
+<p>去掉椭圆曲线之后，能用的数学只剩几族。经过 NIST 八年的公开竞争与破译，活下来的主流是两条：</p>
+
+<p><strong>哈希族</strong>——只用哈希函数。你已知的全部工具是 <span class="m">H(x)</span>，它单向、抗碰撞。仅此而已。<strong>格族</strong>——基于高维格上的最短向量/学习带误差问题，需要新的数学机器。</p>
+
+<p>它们各自付出的代价，可以用三个数字概括：</p>
+
+<figure class="fig" data-steps="4" id="fig-sizes">
+  <div class="fig-head"><span class="fig-label">图 1.1</span><span class="fig-claim">三个数字：64 字节、2 420 字节、7 856 字节。它们不是实现差异，而是三种设计哲学的指纹。</span></div>
+  <div class="fig-body"><svg id="f-sizes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="400" fill="#0e131c"/>
+
+  <!-- ============ 坐标轴：log 刻度 ============ -->
+  <g>
+    <line x1="342.5" y1="96" x2="342.5" y2="310" stroke="#22303f"/>
+    <line x1="495" y1="96" x2="495" y2="310" stroke="#22303f"/>
+    <line x1="647.5" y1="96" x2="647.5" y2="310" stroke="#22303f"/>
+    <line x1="800" y1="96" x2="800" y2="310" stroke="#22303f"/>
+    <line x1="190" y1="96" x2="190" y2="310" stroke="#2e4054"/>
+
+    <line x1="190" y1="310" x2="800" y2="310" stroke="#2e4054" stroke-width="1.2"/>
+
+    <text x="190" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">10 B</text>
+    <text x="342.5" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">100 B</text>
+    <text x="495" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1 KB</text>
+    <text x="647.5" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">10 KB</text>
+    <text x="800" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">100 KB</text>
+
+    <text x="190" y="84" font-size="11" fill="#7c8da3">横轴：签名字节数（对数刻度，每格 ×10）</text>
+  </g>
+
+  <!-- ============ 第 1 步：现状 ============ -->
+  <g data-at="1" class="lift">
+    <rect x="190" y="112" width="123" height="24" rx="3" fill="#7c8da3" fill-opacity=".3" stroke="#7c8da3" stroke-width="1.4"/>
+    <text x="178" y="120" font-size="12.5" font-weight="600" fill="#dde6f2" text-anchor="end">ECDSA</text>
+    <text x="178" y="134" font-size="10" fill="#7c8da3" text-anchor="end">secp256k1 · 现状</text>
+    <text x="305" y="128" font-size="11" font-weight="600" fill="#a9b8cc" text-anchor="end" font-family="ui-monospace, Menlo, monospace">64 B</text>
+    <rect x="318" y="114" width="272" height="22" fill="#0e131c"/>
+    <text x="327" y="128" font-size="11.5" fill="#a9b8cc">今天：64 字节，一个格子都填不满</text>
+  </g>
+
+  <!-- ============ 第 2 步：格 ============ -->
+  <g data-at="2" class="lift">
+    <rect x="190" y="156" width="363.5" height="22" rx="3" fill="#B181DB" fill-opacity=".3" stroke="#B181DB" stroke-width="1.4"/>
+    <rect x="190" y="186" width="384.3" height="22" rx="3" fill="#B181DB" fill-opacity=".3" stroke="#B181DB" stroke-width="1.4"/>
+    <text x="178" y="171" font-size="12" fill="#dde6f2" text-anchor="end">ML-DSA-44<tspan dx="4" font-size="10" fill="#B181DB">格</tspan></text>
+    <text x="178" y="201" font-size="12" fill="#dde6f2" text-anchor="end">ML-DSA-65<tspan dx="4" font-size="10" fill="#B181DB">格</tspan></text>
+    <text x="545.5" y="172" font-size="11" font-weight="600" fill="#B181DB" text-anchor="end" font-family="ui-monospace, Menlo, monospace">2 420 B</text>
+    <text x="566.3" y="202" font-size="11" font-weight="600" fill="#B181DB" text-anchor="end" font-family="ui-monospace, Menlo, monospace">3 309 B</text>
+    <rect x="582" y="170" width="196" height="22" fill="#0e131c"/>
+    <text x="588" y="185" font-size="11.5" fill="#B181DB">格：2.4–4.6 KB，约 <tspan font-weight="600">38 倍</tspan></text>
+  </g>
+
+  <!-- ============ 第 3 步：哈希 ============ -->
+  <g data-at="3" class="lift">
+    <rect x="190" y="240" width="441.5" height="22" rx="3" fill="#58C4DD" fill-opacity=".3" stroke="#58C4DD" stroke-width="1.4"/>
+    <rect x="190" y="270" width="530" height="22" rx="3" fill="#58C4DD" fill-opacity=".3" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="178" y="255" font-size="12" fill="#dde6f2" text-anchor="end">SLH-DSA-128s<tspan dx="4" font-size="10" fill="#58C4DD">哈希</tspan></text>
+    <text x="178" y="285" font-size="12" fill="#dde6f2" text-anchor="end">SLH-DSA-256s<tspan dx="4" font-size="10" fill="#58C4DD">哈希</tspan></text>
+    <text x="623.5" y="256" font-size="11" font-weight="600" fill="#58C4DD" text-anchor="end" font-family="ui-monospace, Menlo, monospace">7 856 B</text>
+    <text x="712" y="286" font-size="11" font-weight="600" fill="#58C4DD" text-anchor="end" font-family="ui-monospace, Menlo, monospace">29 792 B</text>
+    <rect x="728" y="254" width="212" height="22" fill="#0e131c"/>
+    <text x="734" y="270" font-size="11.5" fill="#58C4DD">哈希：7.9–29.8 KB，约 <tspan font-weight="600">123–465 倍</tspan></text>
+  </g>
+
+  <!-- ============ 第 4 步：结论 ============ -->
+  <g data-at="4" class="lift">
+    <rect x="24" y="16" width="992" height="44" rx="8" fill="rgba(255,216,102,.07)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="43" font-size="13" font-weight="600" fill="#FFD866" text-anchor="middle">尺寸不是细节，它决定了这笔交易能不能上链</text>
+  </g>
+
+  <text x="190" y="358" font-size="10" fill="#7c8da3">数据：FIPS 204（ML-DSA）、FIPS 205（SLH-DSA）标准参数集；ECDSA 按 secp256k1 的 (r, s) 共 64 B 计</text>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure>
+
+<p>64 字节、2420 字节、7856 字节。这三个数不是"实现差异"，而是<strong>三种设计哲学的指纹</strong>：椭圆曲线把安全压缩进 64 字节，是因为它信任一个精巧的代数结构；哈希族不敢信任任何结构，于是只能把"证明"摊开写成数据；格族试图在两者之间取一个位置。</p>
+
+<div class="note key"><span class="t">整部材料要回答的问题</span>
+<p>如果我们手上只剩一个哈希函数 <span class="m">H</span>，怎么造出一个签名方案？而且——为了不让签名变成几兆字节——每一步我们要扔掉什么、换来什么？</p>
+<p>答案是四个台阶：<strong>Lamport → Winternitz → Merkle/XMSS → SLH-DSA</strong>。每一级都是被上一级的缺陷逼出来的。走完这条路，SLH-DSA 的参数表就不再是需要背的数字，而是可以手推的结论。</p>
+</div>
+
+<h2 data-n="1.6">这份材料怎么读</h2>
+
+<p>后面的章节是按因果顺序排的，不是按重要性：</p>
+
+<ul>
+<li><strong>第 2–5 章（第二部）</strong>是主线。从 Lamport 一路推到 SLH-DSA，全程只用哈希。每一章结尾都会留下一个无法解决的缺陷，下一章的任务就是消掉它。</li>
+<li><strong>第 6 章</strong>是岔路。格族的 ML-DSA 用完全不同的方式回答同一个问题，其中"拒绝采样"那一段是整个方案里最反直觉、也最容易被实现者写错的地方。</li>
+<li><strong>第 7 章</strong>是落点。把前面所有代价换算成你链上的 gas、字节和运维约束。</li>
+</ul>
+
+<p>每张图都可以点"下一步"逐步点亮，也可以在图上按 <kbd>←</kbd> <kbd>→</kbd>。图的最后一步是完整形态，适合截图存档。</p>
+
+<div class="note chain"><span class="t">阅读约定</span>
+<p><span class="m">n</span> 是哈希输出的字节数（128 位安全用 <span class="m">n=16</span>，256 位用 <span class="m">n=32</span>）。<span class="m">w</span> 是 Winternitz 参数。<span class="m">H</span> 是任意一个抗量子哈希，<span class="m">PRF</span> 是伪随机函数——在 SLH-DSA 里这两者都从同一个底层哈希实例化出来。所有尺寸都给公式，你可以拿计算器复核。</p>
+</div>
+
+<nav class="pager"><a class="prev" href="index.html"><span class="dir">← 上一章</span><span class="ttl">后量子签名 · 从一次一签到超树</span></a><a class="next" href="ch1.html"><span class="dir">下一章 →</span><span class="ttl">签名到底在证明什么</span></a></nav>
+</article>
+</main>
+</div>
+<script src="assets/fig.js"></script>
+</body>
+</html>

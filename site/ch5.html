@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLH-DSA：把状态彻底扔掉 · 后量子签名</title>
+<meta name="description" content="面向区块链工程师的后量子签名可视化教程：Lamport、Winternitz、XMSS、SLH-DSA、ML-DSA。">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-chapter="ch5">
+<div class="wrap">
+<aside class="side">
+  <a class="brand" href="index.html">后量子签名教程<small>面向区块链工程师的可视化长文</small></a>
+  <nav><ol></ol><div class="sect">第一部 · 问题的形状</div><ol><li><a href="ch0.html" data-ch="ch0">为什么是现在</a></li><li><a href="ch1.html" data-ch="ch1">签名的最小骨架</a></li></ol><div class="sect">第二部 · 只信哈希</div><ol><li><a href="ch2.html" data-ch="ch2">Lamport：拆到比特</a></li><li><a href="ch3.html" data-ch="ch3">Winternitz：哈希链</a></li><li><a href="ch4.html" data-ch="ch4">树与状态的诅咒</a></li><li><a href="ch5.html" data-ch="ch5" class="here">SLH-DSA：超树</a></li></ol><div class="sect">第三部 · 另一条路</div><ol><li><a href="ch6.html" data-ch="ch6">ML-DSA：另一个宇宙</a></li><li><a href="ch7.html" data-ch="ch7">决策矩阵</a></li></ol><div class="sect">附录</div><ol class="appendix"><li><a href="glossary.html" data-ch="glossary">术语表</a></li><li><a href="gallery.html" data-ch="gallery">图集 · 全部素材</a></li></ol></nav></aside>
+<main class="main">
+<article>
+<div class="eyebrow">第二部 · 第六章</div>
+<h1>SLH-DSA：<em>把状态彻底扔掉</em></h1>
+
+<p class="lede">上一章那棵树能签 <span class="m">2ʰ</span> 次，但签名者必须记住"用到了第几个"。在分布式系统里，那个计数器保不住。这一章把它删掉。<br>删掉之后剩下的东西叫 <strong>SLH-DSA</strong>，签名 <strong>7 856 字节</strong>——第一章那个数字。这一章只做一件事：把这 7 856 拆开，让你看到每一块字节是为哪个问题付的。</p>
+
+<h2 data-n="6.1">计数器为什么保不住</h2>
+
+<p>先把债写清楚。XMSS 的签名者要维护一个变量：</p>
+
+<div class="eq">
+	state = "下一个可用叶子索引"，每次签名后 <span class="hl">state += 1</span>
+</div>
+
+<p>要求是<strong>绝不倒退、绝不重复</strong>。而分布式系统干的事正好相反：备份是为了回滚，集群是为了复制，灾备双活两样都干。</p>
+
+<div class="note warn"><span class="t">一次就够</span>
+<p>运维从三小时前的快照恢复签名机；K8s 把副本从 1 扩到 2；桥的签名器在链重组后被要求重签。任何一次让两个签名者拿到同一个"下一个"，这把密钥就永久作废——而攻击者甚至不需要知道它作废了。</p>
+</div>
+
+<p>所以不能靠"更小心"，只能让签名者<strong>不需要记住任何东西</strong>。</p>
+
+<h2 data-n="6.2">换个问法：不记"下一个"，改成抽一个</h2>
+
+<p>先反问一句：为什么一定要有"下一个"？</p>
+
+<p>因为每片叶子只能用一次。但这只要求<strong>每次落在不同的地方</strong>——跳着走和按顺序走，对安全性没有区别。顺序只是最容易想到的那种走法，不是唯一的那种。</p>
+
+<p>于是关键的一转：<strong>不记"下一个"，改成"随机抽一个"</strong>。计数器消失了。</p>
+
+<p>但"随机抽一个"这句话背后压着五件事，缺一件都不成立。这一章就是按这五件往下走的：</p>
+
+<div class="tw">
+<table>
+<caption>本章的五段路</caption>
+<thead><tr><th class="num">§</th><th>要解决的</th><th>不解决会怎样</th></tr></thead>
+<tbody>
+<tr><td class="num">6.3</td><td>密钥不能靠存</td><td>要 2⁶³ 把一次性密钥，存不下也生成不完</td></tr>
+<tr><td class="num">6.4</td><td>位置要够多</td><td>一棵树放不下 2⁶³ 个位置</td></tr>
+<tr><td class="num">6.5</td><td>链要能走通</td><td>有层，但不知道一层怎么接到下一层、怎么验</td></tr>
+<tr><td class="num">6.6</td><td>消息要塞小</td><td>树一次只签 16 字节，而消息是任意长的</td></tr>
+<tr><td class="num">6.7</td><td>抽签要公平、可复算</td><td>验证者不知道该验哪片叶子，攻击者还能诱导你</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>五件事做完，字节数自己就出来了——那才是 6.7 的后半段。</p>
+
+<div class="note"><span class="t">先定方向，后面不再解释</span>
+<p>本章说"层"一律用层号：<b>第 0 层在最底，第 d−1 层在最顶</b>。"下层"指层号更小、更靠近 FORS；"上层"指层号更大、更靠近公钥根。所有"谁签谁"都用这两个词，不用"上一层"——它既可能指上面，也可能指上一个动作，是这一章最容易读乱的地方。</p>
+</div>
+
+<h2 data-n="6.3">密钥是算出来的，不是存下来的</h2>
+
+<p>XMSS 生成密钥时，要把整棵树的 <span class="m">2ʰ</span> 片叶子公钥全部算出来——因为根是对所有叶子的哈希，不建完树就没有根。<span class="m">h = 20</span> 就是五亿多次哈希。</p>
+
+<p>SLH-DSA 不必如此：它的私钥里没有 <span class="m">2⁶³</span> 把密钥，只有 4 个 <span class="m">n</span> 字节的分量——<span class="mono">SK.seed</span>、<span class="mono">SK.prf</span>、<span class="mono">PK.seed</span>、<span class="mono">PK.root</span>（128s 共 64 字节）。其中 <span class="mono">SK.seed</span> 用来派生每一把一次性密钥，<span class="mono">SK.prf</span> 用来派生每次签名的随机数 <span class="m">R</span>。要第 <span class="m">i</span> 把密钥的秘密，<strong>用到的那一刻</strong>现场算：</p>
+
+<div class="eq">
+	sk(i) = PRF(<span class="hl">SK.seed</span>, ADRS)
+	<span class="sm">ADRS 是这把密钥的"地址"：第几层、第几棵树、第几片叶子、第几条链、第几步</span>
+</div>
+
+<p>这一步把密钥材料从<strong>状态</strong>变成了<strong>函数</strong>：种子不变，同一个地址永远算出同一个值。没有"当前进度"，也没有"存到哪了"。<span class="m">2⁶³</span> 把密钥的材料，全由种子决定。</p>
+
+<div class="note key"><span class="t">那 root 呢？它只算一次</span>
+<p>生成密钥时，签名者从种子派出<strong>顶层那棵树</strong>的 512 把 WOTS⁺ 公钥，把它们哈希成根。<strong>这就是 keygen 的全部工作</strong>——约 27 万次哈希，不用建下面六层。</p>
+<p>算出来的根连同公开种子，就是公钥。<strong>它是数据，从此随公钥一起被分发</strong>。验证者拿到公钥就等于拿到了根，从不重算——他只在流水线最后拿它比对一次（上一章图 5.2）。</p>
+</div>
+
+<p>所以"存不下"的从来不是根——根只有一个 16 字节的值。存不下的是那 <span class="m">2⁶³</span> 把叶子公钥；而它们现在既不提前生成、也不存储，只在签名那一刻按地址现算用到的那一把。</p>
+
+<p>顺便澄清一个容易错位的对比：不要拿第 4 章那个 <span class="mono">2 144 B</span>（<span class="m">n = 32</span> 的 WOTS⁺ 公钥）去比这里的 <span class="mono">32 B</span>（<span class="m">n = 16</span> 的方案公钥）。前者是<strong>一片叶子</strong>，后者是<strong>整棵树</strong>；128s 的 WOTS⁺ 公钥是 <span class="mono">35 × 16 = 560 B</span>。XMSS 和 SLH-DSA 的公钥都是 <span class="m">(根, 公开种子)</span>，64 B 与 32 B 的差别只来自 <span class="m">n</span>。真正的差别在生成：XMSS 要建完整棵树，SLH-DSA 只建顶层那一棵。</p>
+
+<h2 data-n="6.4">超树：d 层普通的树，靠签名串起来</h2>
+
+<p>这一节一次把结构说完，不拆开补：<strong>一棵树里存什么、层与层怎么接、一条签名怎么走完</strong>。读懂这三件，剩下全是算术。</p>
+
+<div class="part">
+  <div class="part-h"><b>超树</b><span>hypertree</span><i>结构 · 无状态的关键</i></div>
+  <dl>
+    <dt>是什么</dt><dd><span class="m">d</span> 层 Merkle 树摞起来。每层都是<b>普通的树，叶子是 WOTS⁺ 公钥</b>；层与层靠<b>一次签名</b>连接：上层某把叶子密钥签的是下层的根。</dd>
+    <dt>为什么</dt><dd>单棵高 <span class="m">h</span> 的树要 <span class="m">2ʰ</span> 片叶子，物理上建不起来；拆成 <span class="m">d</span> 层后，单棵树只有 <span class="m">2ʰ′</span> 片叶，一次签名每层只建一棵，共 <span class="m">d</span> 棵。</dd>
+    <dt>多大</dt><dd>方案公钥 32 B；128s 底层有 <span class="m">2⁵⁴</span> 棵树 × 512 片叶 = <span class="m">2⁶³</span> 片叶；每层贡献 <span class="mono">len·n + h′·n = 704 B</span>。</dd>
+    <dt>接口</dt><dd>向下：第 0 层签 FORS 公钥。向上：顶层根 + 公开种子 = 方案公钥。索引由摘要切出，<b>不需要计数器</b>。</dd>
+    <dt>谱系</dt><dd>XMSS 也有分层版 <b>XMSS^MT</b>（同一份 RFC 8391），思路相同；超树多出来的那一步，是"索引由摘要决定"——状态就消失在这里。</dd>
+  </dl>
+</div>
+
+<h3>① 一棵树：每个节点只存 n 字节</h3>
+
+<p>先把最小的单位看死。一棵高 <span class="m">h′</span> 的 Merkle 树里，<strong>节点只有三种，每种都只是一个 n 字节的哈希值</strong>：</p>
+
+<div class="tw">
+<table>
+<caption>树里的三种节点（n = 16）</caption>
+<thead><tr><th>节点</th><th>存的是什么</th><th class="num">字节</th></tr></thead>
+<tbody>
+<tr><td><b>叶子</b>（第 <span class="m">i</span> 片）</td><td><span class="mono">H( 这个位置的 35 个链终点 )</span></td><td class="num">n = 16</td></tr>
+<tr><td><b>内部节点</b></td><td><span class="mono">H( 左子 ‖ 右子 )</span></td><td class="num">n = 16</td></tr>
+<tr><td><b>根</b></td><td>整棵树唯一那个，同上算出来</td><td class="num">n = 16</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>树里没有秘密，也没有任何一个链终点——只有它们的哈希。</strong>这就是为什么 <span class="mono">35 × 16 = 560 字节</span>的一把 WOTS⁺ 公钥，进树之后只剩 16 字节。</p>
+
+<p>高 9 的树共 <span class="m">2¹⁰ − 1 = 1 023</span> 个节点，约 16 KB 的哈希值。但<strong>没有人把它建出来存着</strong>：签名时只沿用到的那一条路径，边算边用。</p>
+
+<p>从一片叶子爬到根，每一层需要一个兄弟值，一共 <span class="m">h′</span> 个——128s 就是 <span class="m">9 × 16 = 144</span> 字节。这叫<strong>认证路径</strong>，它和那片叶子的 WOTS⁺ 签名一起进签名里。</p>
+
+<h3>② 超树：d 层这种树，逐层编号</h3>
+
+<p>超树就是这种树的 <span class="m">d</span> 层堆叠。每一层的树按数量编号，128s 是：</p>
+
+<div class="tw">
+<table>
+<caption>每层有多少棵树，签的是什么（h = 63，d = 7，h′ = 9）</caption>
+<thead><tr><th class="num">层 j</th><th class="num">这一层有几棵树</th><th class="num">每棵树几片叶</th><th>这一层的 WOTS⁺ 签什么</th></tr></thead>
+<tbody>
+<tr><td class="num">0（最底）</td><td class="num">2⁵⁴</td><td class="num">512</td><td>签 <b>FORS 公钥</b></td></tr>
+<tr><td class="num">1</td><td class="num">2⁴⁵</td><td class="num">512</td><td>签 <span class="m">R₀</span></td></tr>
+<tr><td class="num">2</td><td class="num">2³⁶</td><td class="num">512</td><td>签 <span class="m">R₁</span></td></tr>
+<tr><td class="num">3</td><td class="num">2²⁷</td><td class="num">512</td><td>签 <span class="m">R₂</span></td></tr>
+<tr><td class="num">4</td><td class="num">2¹⁸</td><td class="num">512</td><td>签 <span class="m">R₃</span></td></tr>
+<tr><td class="num">5</td><td class="num">2⁹</td><td class="num">512</td><td>签 <span class="m">R₄</span></td></tr>
+<tr><td class="num">6（最顶）</td><td class="num">1</td><td class="num">512</td><td>签 <span class="m">R₅</span>；它的根＝<span class="m">PK.root</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>一般地，第 <span class="m">j</span> 层有 <span class="m">2<sup>h−(j+1)h′</sup></span> 棵树。一棵树的位置由 <strong>(第几层, 第几棵, 第几片叶)</strong> 唯一确定。因为每层都是普通的树，<strong>顶层的根只由它自己那 512 片叶算出</strong>——下面各层不参与这个计算。</p>
+
+<p>这里要纠正一个常见的加法错误：<strong>不是"所有层加起来刚好 <span class="m">2ʰ</span> 把 WOTS⁺ 密钥"</strong>。底层自己就有 <span class="m">2⁵⁴ × 512 = 2⁶³</span> 片叶，所以可签消息数由底层决定，最多 <span class="m">2⁶³</span> 次；上面各层的叶子只用来认证，不增加签名容量。把各层叶子全加起来会略大于 <span class="m">2⁶³</span>，但那些多出来的叶子不是给你签新消息的。</p>
+
+<figure class="fig" data-steps="6" id="fig-hypertree-layers">
+  <div class="fig-head"><span class="fig-label">图 6.1</span><span class="fig-claim">示意：几层普通的树靠签名串起来。叶子是 WOTS⁺ 公钥，不是子树的根；顶层根只由顶层自己的叶子算出，下面各层是被签名链承诺的。</span></div>
+  <div class="fig-body"><svg id="f-hyperlayers" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 486" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+    <marker id="ar-hl-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="486" fill="#0e131c"/>
+
+  <text x="20" y="26" font-size="12" fill="#7c8da3">示意图：只画 <tspan font-family="ui-monospace, Menlo, monospace" fill="#dde6f2">3 层、每层 4 片叶子</tspan>。真实 128s 是 7 层、每棵 512 片叶。</text>
+
+  <!-- ============ 顶层 ============ -->
+  <g data-at="1">
+    <rect x="360" y="48" width="40" height="20" rx="4" fill="rgba(255,216,102,.18)" stroke="#FFD866" stroke-width="1.6"/>
+    <text x="380" y="62" font-size="9" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">root</text>
+    <g stroke="#2e4054" stroke-width="1.1" fill="none">
+      <path d="M380 68 L290 98 M380 68 L350 98 M380 68 L410 98 M380 68 L470 98"/>
+    </g>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="272" y="98" width="36" height="18" rx="3"/><rect x="332" y="98" width="36" height="18" rx="3"/>
+      <rect x="392" y="98" width="36" height="18" rx="3"/><rect x="452" y="98" width="36" height="18" rx="3"/>
+    </g>
+    <rect x="392" y="98" width="36" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="660" y="60" font-size="11" fill="#FFD866">第 d−1 层（顶）：只有 1 棵树</text>
+    <text x="660" y="77" font-size="10.5" fill="#a9b8cc">它的根 + 公开种子 = <tspan fill="#dde6f2">公钥</tspan></text>
+    <text x="20" y="60" font-size="10.5" fill="#7c8da3">一棵普通的</text>
+    <text x="20" y="76" font-size="10.5" fill="#7c8da3">Merkle 树</text>
+  </g>
+
+  <!-- ============ 叶子是什么 ============ -->
+  <g data-at="2">
+    <text x="660" y="104" font-size="10.5" fill="#58C4DD">每片叶子 = 一把 WOTS⁺ 公钥</text>
+    <text x="660" y="120" font-size="10" fill="#7c8da3">不是子树的根</text>
+    <text x="660" y="136" font-size="10" fill="#7c8da3">（这一点最容易想反）</text>
+  </g>
+
+  <!-- 第 1 层 -->
+  <g data-at="3">
+    <line x1="410" y1="116" x2="386" y2="172" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-hl)"/>
+    <text x="424" y="148" font-size="10" fill="#FFD866">WOTS⁺ 签名</text>
+    <rect x="360" y="176" width="40" height="20" rx="4" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <g stroke="#2e4054" stroke-width="1.1" fill="none">
+      <path d="M380 196 L290 226 M380 196 L350 226 M380 196 L410 226 M380 196 L470 226"/>
+    </g>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="272" y="226" width="36" height="18" rx="3"/><rect x="332" y="226" width="36" height="18" rx="3"/>
+      <rect x="392" y="226" width="36" height="18" rx="3"/><rect x="452" y="226" width="36" height="18" rx="3"/>
+    </g>
+    <rect x="332" y="226" width="36" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="660" y="180" font-size="11" fill="#58C4DD">中间的每一层：2⁹ … 2⁴⁵ 棵树</text>
+    <text x="660" y="197" font-size="10.5" fill="#a9b8cc">每棵都是同样的结构：叶子是 WOTS⁺</text>
+  </g>
+
+  <!-- 第 0 层 -->
+  <g data-at="4">
+    <line x1="350" y1="244" x2="376" y2="300" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-hl)"/>
+    <text x="240" y="278" font-size="10" fill="#FFD866" text-anchor="end">WOTS⁺ 签名</text>
+    <rect x="360" y="304" width="40" height="20" rx="4" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <g stroke="#2e4054" stroke-width="1.1" fill="none">
+      <path d="M380 324 L290 354 M380 324 L350 354 M380 324 L410 354 M380 324 L470 354"/>
+    </g>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="272" y="354" width="36" height="18" rx="3"/><rect x="332" y="354" width="36" height="18" rx="3"/>
+      <rect x="392" y="354" width="36" height="18" rx="3"/><rect x="452" y="354" width="36" height="18" rx="3"/>
+    </g>
+    <rect x="392" y="354" width="36" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="660" y="308" font-size="11" fill="#58C4DD">第 0 层（最底）：2⁵⁴ 棵树</text>
+    <text x="660" y="325" font-size="10.5" fill="#a9b8cc">2⁵⁴ × 512 叶 = <tspan fill="#dde6f2">2⁶³ 把 WOTS⁺</tspan></text>
+    <text x="660" y="341" font-size="10" fill="#7c8da3">= 2⁶³ 次签名的容量</text>
+  </g>
+
+  <!-- FORS -->
+  <g data-at="5">
+    <line x1="410" y1="372" x2="386" y2="396" stroke="#83C167" stroke-width="1.5" marker-end="url(#ar-hl-b)"/>
+    <rect x="290" y="400" width="180" height="26" rx="6" fill="#131c28" stroke="#83C167" stroke-width="1.3"/>
+    <text x="380" y="417" font-size="10.5" fill="#83C167" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">FORS 公钥（16 B）</text>
+    <text x="484" y="416" font-size="10" fill="#83C167">← 底层签的是它</text>
+    <text x="660" y="414" font-size="10.5" fill="#a9b8cc">第 0 层签的是 FORS 公钥，</text>
+    <text x="660" y="430" font-size="10.5" fill="#a9b8cc">不是用户消息本身</text>
+  </g>
+
+  <!-- 结论 -->
+  <g data-at="6">
+    <rect x="20" y="444" width="1000" height="34" rx="7" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="466" font-size="11.5" fill="#FFD866" text-anchor="middle">根只由顶层那 512 片叶子算出。下面各层不参与计算——它们是被签名链<tspan fill="#dde6f2">间接承诺</tspan>的。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure>
+
+<div class="note key"><span class="t">它不是"树套树"</span>
+<p>你可能以为超树是"每片叶子的值等于下层一棵树的根"。<strong>不是</strong>。真是那样的话，顶层的根就得把底下所有叶子都算完，跟一棵 <span class="m">2⁶³</span> 的树没区别，照样建不起来。</p>
+<p>真实关系是<strong>签名</strong>：上层某片叶子的 WOTS⁺ 密钥，签的是<strong>下层的根</strong>。于是"顶层根有效"⇒ 那把密钥签的 <span class="m">R</span> 有效 ⇒ … ⇒ "FORS 公钥有效"。<strong>承诺是传递的，不是嵌套的。</strong></p>
+</div>
+
+<h2 data-n="6.5">签名链：从 PK_FORS 到 PK.root</h2>
+
+<p>超树是一张固定的地图。一次签名，是沿着这张地图从最底层走到最顶层的一条路径。这条路径由 <span class="m">d</span> 段组成，每一段都是一个 <b>XMSS 签名</b>——在这个方案里，XMSS 签名就是<strong>一个 WOTS⁺ 签名 + 一条认证路径</strong>；索引由外面的 <span class="mono">md</span> 算，随机数 <span class="m">R</span> 是整条签名共用的，都不在段里。</p>
+
+<figure class="fig" data-steps="6" id="fig-sigchain">
+  <div class="fig-head"><span class="fig-label">图 6.2</span><span class="fig-claim">第 0 层签 FORS 公钥；之后每层签下层交上来的根，再交一条路径。七层走完，落点必须正好是公钥里的根。</span></div>
+  <div class="fig-body"><svg id="f-sigchain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 476" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-sc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+    <marker id="ar-sc-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="476" fill="#0e131c"/>
+  <text x="24" y="26" font-size="12" fill="#7c8da3">一条签名从下往上走：<tspan fill="#dde6f2">第 0 层签 FORS 公钥；之后每层签下层交来的根，再交一条认证路径</tspan>。</text>
+
+  <!-- M -->
+  <g data-at="1">
+    <rect x="360" y="396" width="320" height="34" rx="7" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="520" y="418" font-size="12" fill="#dde6f2" text-anchor="middle">消息 M</text>
+    <text x="24" y="418" font-size="10.5" fill="#7c8da3">入口</text>
+  </g>
+
+  <!-- FORS -->
+  <g data-at="2">
+    <line x1="520" y1="390" x2="520" y2="348" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-sc)"/>
+    <text x="700" y="368" font-size="10.5" fill="#FFD866">FORS 签名</text>
+    <text x="700" y="384" font-size="10" fill="#7c8da3">k(a+1)n = 2 912 B</text>
+    <rect x="360" y="308" width="320" height="34" rx="7" fill="#151d29" stroke="#B181DB" stroke-width="1.3"/>
+    <text x="520" y="330" font-size="12" fill="#B181DB" text-anchor="middle">FORS 公钥 R<tspan font-size="9" dy="3">F</tspan><tspan dy="-3"> ｜ 16 B</tspan></text>
+    <text x="24" y="330" font-size="10.5" fill="#7c8da3">把消息压成 16 B</text>
+  </g>
+
+  <!-- 层 0 -->
+  <g data-at="3">
+    <line x1="520" y1="302" x2="520" y2="260" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-sc)"/>
+    <text x="700" y="280" font-size="10.5" fill="#FFD866">第 0 层</text>
+    <text x="700" y="296" font-size="10" fill="#7c8da3">WOTS⁺ 560 B + 认证路径 144 B</text>
+    <rect x="360" y="220" width="320" height="34" rx="7" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="520" y="242" font-size="12" fill="#58C4DD" text-anchor="middle">R₀ ｜ 16 B</text>
+    <text x="24" y="242" font-size="10.5" fill="#7c8da3">最底层那棵树的根</text>
+  </g>
+
+  <!-- 中间重复 -->
+  <g data-at="4">
+    <line x1="520" y1="214" x2="520" y2="172" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-sc-b)"/>
+    <text x="700" y="192" font-size="10.5" fill="#a9b8cc">每上一层都重复同样的动作</text>
+    <text x="700" y="208" font-size="10" fill="#7c8da3">签下层交来的根 + 交一条路径 = 704 B</text>
+    <rect x="360" y="132" width="320" height="34" rx="7" fill="#121a26" stroke="#2e4054" stroke-dasharray="4 3"/>
+    <text x="520" y="154" font-size="12" fill="#7c8da3" text-anchor="middle">⋯ 还有 d−2 层 ⋯</text>
+  </g>
+
+  <!-- 顶层 -->
+  <g data-at="5">
+    <line x1="520" y1="126" x2="520" y2="84" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-sc)"/>
+    <text x="700" y="104" font-size="10.5" fill="#FFD866">第 d−1 层（顶层）</text>
+    <text x="700" y="120" font-size="10" fill="#7c8da3">签 R<tspan font-size="8.5" dy="3">d−2</tspan><tspan dy="-3"> 的那棵树的根</tspan></text>
+    <rect x="360" y="44" width="320" height="34" rx="7" fill="rgba(255,216,102,.16)" stroke="#FFD866" stroke-width="1.8"/>
+    <text x="520" y="66" font-size="12" fill="#FFD866" text-anchor="middle">公钥里的根（+ 公开种子 = 32 B）</text>
+  </g>
+
+  <!-- 合计 -->
+  <g data-at="6">
+    <rect x="24" y="440" width="992" height="30" rx="7" fill="rgba(88,196,221,.07)" stroke="rgba(88,196,221,.45)"/>
+    <text x="520" y="460" font-size="11" fill="#58C4DD" text-anchor="middle">签名 = R 16 B ＋ FORS 2 912 B ＋ d × 704 B（128s：7 × 704 = 4 928）＝ <tspan font-size="12" fill="#FFD866">7 856 B</tspan></text>
+  </g>
+
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure>
+
+<p>把一段拆成四个动作，并写出每个动作的产物。你会直接看到"根"是哪一行造出来的，哪一行不造。</p>
+
+<div class="tw">
+<table>
+<caption>一层里的四个动作（第 j 层；j = 0 … d−1）</caption>
+<thead><tr><th class="num">#</th><th>动作</th><th>输入</th><th class="num">产物</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><b>选地址</b>：从 <span class="mono">md</span> 切出这一层的树地址和叶索引。<b>层号是循环变量，不由 md 选</b></td><td><span class="mono">md</span> + 层号 <span class="m">j</span></td><td class="num">(树, 叶)</td></tr>
+<tr><td class="num">2</td><td><b>签</b>：用该地址的 WOTS⁺ 密钥签下层交上来的值（第 0 层签 <span class="m">R<sub>F</sub></span>，之后签 <span class="m">R<sub>j−1</sub></span>）</td><td>该密钥 + 那个值</td><td class="num">560 B</td></tr>
+<tr><td class="num">3</td><td><b>交路径</b>：从这片叶子到根，每层一个兄弟值</td><td>那棵树</td><td class="num">144 B</td></tr>
+<tr><td class="num">4</td><td><b>爬树</b>：从签名重算出这片叶子的公钥，再沿路径爬 <span class="m">h′</span> 次</td><td>2 + 3 的产物</td><td class="num hi"><span class="m">R<sub>j</sub></span>｜16 B</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note key"><span class="t">"根"在第 4 行，不在第 2 行</span>
+<p>第 2 行只产出<strong>一个签名</strong>——它证明"这把密钥签过这个值"，不产生任何根。</p>
+<p>根是第 4 行的产物：把签名和消息绑在一起推出叶子公钥，再沿路径爬到<strong>那棵树的根</strong>。所以 <span class="m">R<sub>0</sub></span> 是"签了 <span class="m">R<sub>F</sub></span> 的那把密钥所在树的根"；<span class="m">R<sub>j</sub></span>（<span class="m">j ≥ 1</span>）是"签了 <span class="m">R<sub>j−1</sub></span> 的那把密钥所在树的根"——树产生根，签名只负责绑定。</p>
+</div>
+
+<p>整条链能一直加层，靠的是两个尺寸恒定：</p>
+
+<ul>
+<li>每一层第 4 行的产物都是 <b>16 字节</b>，所以更上面那层要签的东西永远同尺寸。</li>
+<li>每一层只有<b>一片叶子</b>被用到，所以每层只建一棵树、算一条路径。</li>
+</ul>
+
+<p>另外注意：<strong>用户消息只在 <span class="mono">md</span> 里出现过一次</strong>。从第 0 层开始，签的永远是下面交上来的值——第 0 层是 <span class="m">PK_FORS</span>，之后是各层的根。</p>
+
+<h3>索引：63 位怎么落到一层</h3>
+
+<p>每一层用哪棵树、哪片叶，由摘要给出的 63 位决定。把 63 位从低到高记作 <span class="m">c₀, c₁, …, c₆</span>，每段 9 位；第 <span class="m">j</span> 层用 <span class="m">c<sub>j</sub></span> 当叶索引，用更高的位当树地址：</p>
+
+<div class="tw">
+<table>
+<caption>63 位索引怎么分给七层（128s：h = 63，d = 7，h′ = 9）</caption>
+<thead><tr><th class="num">层 j</th><th>这一层的树地址</th><th>这一层选哪片叶</th><th class="num">这一层有几棵树</th></tr></thead>
+<tbody>
+<tr><td class="num">0</td><td>高 54 位</td><td>最低 9 位（<span class="m">c₀</span>）</td><td class="num">2⁵⁴</td></tr>
+<tr><td class="num">1</td><td>高 45 位</td><td>次低 9 位（<span class="m">c₁</span>）</td><td class="num">2⁴⁵</td></tr>
+<tr><td class="num">2</td><td>高 36 位</td><td>再往上 9 位（<span class="m">c₂</span>）</td><td class="num">2³⁶</td></tr>
+<tr><td class="num">3</td><td>高 27 位</td><td>再往上 9 位（<span class="m">c₃</span>）</td><td class="num">2²⁷</td></tr>
+<tr><td class="num">4</td><td>高 18 位</td><td>再往上 9 位（<span class="m">c₄</span>）</td><td class="num">2¹⁸</td></tr>
+<tr><td class="num">5</td><td>高 9 位</td><td>再往上 9 位（<span class="m">c₅</span>）</td><td class="num">2⁹</td></tr>
+<tr><td class="num">6（最顶）</td><td>0 位（只有一棵）</td><td>最高 9 位（<span class="m">c₆</span>）</td><td class="num">1</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>换个说法：把 63 位想成一根从低到高的绳子，每升一层就剪掉 9 位当叶索引，剩下的高位当树地址。9 × 7 = 63，正好用完。到了字节层面，这 63 位不是从 <span class="mono">md</span> 的末尾直接切的：FORS 占前 21 字节，索引占后 9 字节（7 字节 <span class="mono">idx_tree</span> + 2 字节 <span class="mono">idx_leaf</span>），细节和那几位填充见 6.7。</p>
+
+<div class="note key"><span class="t">撞地址为什么不致命</span>
+<p>随机抽，就会撞。两条消息选中同一片叶子，岂不就是"一把 WOTS⁺ 密钥签了两次"？</p>
+<p>关键在于：<strong>每一层用哪把密钥，和这把密钥要签哪个根，由同一段索引前缀决定。</strong>第 <span class="m">j</span> 层（<span class="m">j ≥ 1</span>）的密钥地址是 <span class="m">c<sub>j</sub> … c<sub>d−1</sub></span>；它签的 <span class="m">R<sub>j−1</sub></span> 正是这个前缀对应的那棵树的根。密钥和值被同一段地址钉在一起，所以一把密钥永远只签一个值。<strong>撞地址只是把同一个签名又交了一遍，不是一钥两签。</strong></p>
+<p>第 0 层也一样：每把底层 WOTS⁺ 密钥签的是<strong>它自己地址上</strong>的 FORS 公钥；同一地址永远对应同一个值。消息的多样性由 FORS 自己承担——它是"少次"的，这正是 6.6 要讲的。</p>
+</div>
+
+<h3>验证：从下往上，不是从上往下</h3>
+
+<p>验证是构建的逆运算，但<strong>方向不是从 <span class="m">PK.root</span> 往下拆</strong>。原因很硬：上层签名签的是下层的根；你不先把下层根算出来，上层签名就没有可验的对象。<span class="m">PK.root</span> 是终点，不是起点。</p>
+
+<p>所以验证从 <span class="m">PK_FORS</span> 开始，一层层往上推：</p>
+
+<ol>
+<li>用签名里的 <span class="m">R</span>、公钥里的 <span class="mono">PK.seed</span> 与 <span class="m">PK.root</span>、消息 <span class="m">M</span>，重算 <span class="mono">md</span>。</li>
+<li>用 <span class="mono">SIG_FORS</span> 重算出 <span class="m">PK_FORS</span>——这是第 0 层要验的值。</li>
+<li>对 <span class="m">j = 0 … d−1</span>：用 <span class="mono">SIG_HT</span> 的第 <span class="m">j</span> 段和当前值，重算出第 <span class="m">j</span> 层那棵树的根，把它交给上一层。</li>
+<li>把最后算出的根和公钥里的 <span class="m">PK.root</span> <strong>比一次</strong>。</li>
+</ol>
+
+<p>整条链只在第 4 步比一次。前 3 步全是哈希，没有对照物——这和上一章图 5.2 那条"只在树顶比一次"的流水线是同一个结构。</p>
+
+<div class="note"><span class="t">为什么不能从上往下</span>
+<p>有人会想：既然公钥里已经有 <span class="m">PK.root</span>，那就从它开始往下验。不行。顶层的 WOTS⁺ 签名签的是 <span class="m">R<sub>d−2</sub></span>；验证者手上没有 <span class="m">R<sub>d−2</sub></span>，只有它的签名和路径。要得到 <span class="m">R<sub>d−2</sub></span>，得先验下层；要验下层，得先有 <span class="m">R<sub>d−3</sub></span>……一路推到底，起点只能是 <span class="m">PK_FORS</span>。</p>
+</div>
+
+<p>这也解释了"无状态"的一半：验证者不需要签名者告诉他任何进度——<span class="mono">md</span> 由 <span class="m">R</span>、<span class="mono">PK.seed</span>、<span class="m">PK.root</span>、<span class="m">M</span> 重算，该走哪条路自己就能算出来。</p>
+
+<h2 data-n="6.6">FORS：链的起点</h2>
+
+<div class="part">
+  <div class="part-h"><b>FORS</b><span>Forest of Random Subsets</span><i>少次签名方案 · 它自己就是完整方案</i></div>
+  <dl>
+    <dt>是什么</dt><dd><span class="m">k</span> 棵高 <span class="m">a</span> 的树并排；摘要每 <span class="m">a</span> 位选定一棵树里的一片叶子。每个底层地址一套；FORS <b>本身就是一套完整的 keygen / sign / verify</b>。</dd>
+    <dt>为什么</dt><dd>把任意长度的消息压成一个 <span class="m">n</span> 字节的 <b>FORS 公钥</b>；每个底层地址一套 FORS 密钥，底层 WOTS⁺ 签的就是这个地址上的固定值。消息的多样性由 FORS 自己消化。</dd>
+    <dt>多大</dt><dd>签名 <span class="mono">k(a+1)n = 2 912 B</span>；FORS 公钥 <span class="m">n</span> = 16 B；私钥由种子现算，不占空间。</dd>
+    <dt>接口</dt><dd>向上：它的公钥就是超树第 0 层要签的"消息"，但<b>不在方案公钥里</b>，每次由签名重算。向下：它签整条用户消息。能签"少次"，不是一次。</dd>
+  </dl>
+</div>
+
+<p>超树就位了。现在看它最底层签的是什么。</p>
+
+<p>先问一个更基本的问题：为什么不让第 0 层直接签消息摘要？把 <span class="mono">H(M)</span> 当 16 字节消息喂给 WOTS⁺，技术上可以。但那样两条消息一旦撞到同一片叶子，同一把 WOTS⁺ 密钥就签了两个不同的值——一次性签名的前提当场没了。</p>
+
+<p>FORS 的作用不是"再哈希一次"，而是<strong>把消息的变化吸收在自己内部</strong>：交给超树的，是<strong>这个底层地址上</strong>固定的、和消息无关的 16 字节 <b>FORS 公钥</b>。每条消息按 <span class="mono">md</span> 选一个底层地址；那个地址上的 FORS 密钥和 WOTS⁺ 密钥是配对的。于是底层 WOTS⁺ 无论被哪条消息选中，签的都是这个地址上的同一个值；撞地址最多是重复交同一个签名，不会一钥两签。</p>
+
+<h3>名字说了结构</h3>
+
+<p><strong>FORS</strong> = <em>Forest of Random Subsets</em>，"随机子集的森林"。两个词各指一半：</p>
+
+<div class="terms">
+	<div class="term"><b>森林 Forest</b><span><span class="m">k</span> 棵并列的树，每棵高 <span class="m">a</span>、有 <span class="m">2<sup>a</sup></span> 片叶子。128s 是 <span class="m">k = 14</span> 棵、每棵 <span class="m">a = 12</span>（4 096 片）。</span></div>
+	<div class="term"><b>随机子集 Random Subsets</b><span>把摘要切成 <span class="m">k</span> 段，每段 <span class="m">a</span> 位。第 <span class="m">j</span> 段的值 = "在第 <span class="m">j</span> 棵树里挑第几片叶子"。挑出来的这 14 片，构成一个大小 14 的随机子集。</span></div>
+</div>
+
+<h3>四个阶段</h3>
+
+<div class="tw">
+<table>
+<caption>FORS 的密钥、签名、验证（n = 16，k = 14，a = 12）</caption>
+<thead><tr><th>阶段</th><th>做什么</th><th class="num">代价</th></tr></thead>
+<tbody>
+<tr><td><b>私钥</b></td><td>每个底层地址一套；每套里 (树 <span class="m">j</span>, 叶 <span class="m">i</span>) 对应一个秘密，共 <span class="m">k·2<sup>a</sup></span> 个</td><td class="num">由种子现算，<strong>不存储</strong></td></tr>
+<tr><td><b>公钥</b></td><td>每棵树算出自己的根；<span class="m">k</span> 个根再哈希成 1 个值</td><td class="num">n = 16 B，<strong>不在 PK 里</strong></td></tr>
+<tr><td><b>签名</b></td><td>交出被选中的 <span class="m">k</span> 个叶子秘密 + 各自的认证路径</td><td class="num hi">k(a+1)n = 2 912 B</td></tr>
+<tr><td><b>验证</b></td><td>秘密 → 哈希成叶子 → 沿路径爬到根 → <span class="m">k</span> 个根 → FORS 公钥</td><td class="num">全是哈希</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>注意验证的最后一步：算出的 FORS 公钥<strong>不和任何东西比对</strong>——它直接交给超树第 0 层，作为要签的那条"消息"。如果它算错了，第 0 层推出的根就会偏离，最终到不了 <span class="m">PK.root</span>；整条链仍然只在最顶上比一次。</p>
+
+<h3>为什么是 k 棵，而不是一棵</h3>
+
+<p>一棵树要覆盖 <span class="m">k·a = 168</span> 位的选择空间，就得高 168——建不起来。这跟超树那边是一模一样的问题，所以用了同一个解法：</p>
+
+<div class="eq">
+	摘要切成 <span class="hl">k</span> 段，每段 <span class="hl">a</span> 比特<br>
+	建 k 棵树，每棵高 a（2<sup>a</sup> 片叶子）<br>
+	第 j 段的值 = 第 j 棵树里选哪片叶子
+</div>
+
+<div class="note chain"><span class="t">这个招式在本章出现了两次</span>
+<p><strong>超树</strong>把 "<span class="m">h</span> 位索引" 切成 <span class="m">d</span> 段矮树；<strong>FORS</strong> 把 "<span class="m">k·a</span> 位选择" 切成 <span class="m">k</span> 棵矮树。同一个把戏，用在两个不同的空间上：一个摊的是"<b>能签多少次</b>"，一个摊的是"<b>一条消息能选多深</b>"。</p>
+<p>这也解释了参数表里为什么同时有 <span class="m">d / h′</span> 和 <span class="m">k / a</span> 两组数——它们各自在摊平一棵建不起的大树。</p>
+</div>
+
+<div class="note warn"><span class="t">FORS 是"少次"，不是"一次"</span>
+<p>同一个底层地址上的 FORS 密钥会被反复使用：这个地址每被选中一次，就公开 <span class="m">k</span> 片叶子。被选中得越多，公开的叶子越多，攻击者越容易凑齐一条新消息要的那 <span class="m">k</span> 片——所以它是<strong>少次</strong>签名，不是一次性。<span class="m">k</span> 和 <span class="m">a</span> 就是按"单个地址最多被选中几次"选的。</p>
+<p>这也是 SLH-DSA 的容量与安全界之间的那笔账：结构上底层有 <span class="m">2⁶³</span> 个地址，但实际能安全地签多少次，还要看 FORS 在这些地址上的少次界。</p>
+</div>
+
+<p>把 FORS 和超树拼在一起，就是完整的装配关系：</p>
+
+<figure class="fig" data-steps="6" id="fig-hypertree">
+  <div class="fig-head"><span class="fig-label">图 6.3</span><span class="fig-claim">装配图：FORS 在底下产出一个 16 字节公钥，超树在上面一层层签它。结构细节见图 6.1，签名链见图 6.2。</span></div>
+  <div class="fig-body"><svg id="f-hyper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 508" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-hy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="508" fill="#0e131c"/>
+  <text x="28" y="26" font-size="12" fill="#7c8da3">真实参数 <tspan font-family="ui-monospace, Menlo, monospace" fill="#dde6f2">d = 7, h′ = 9, k = 14, a = 12</tspan>。示意图里每层只画<b>一棵树、5 片叶子</b>——真实每层有 1 到 2⁵⁴ 棵树；FORS 只画 4 棵。</text>
+
+  <!-- ===== 左侧竖括号：超树 ===== -->
+  <g data-at="2">
+    <path d="M74 330 L64 330 L64 56 L74 56" fill="none" stroke="#2e4054" stroke-width="1.2"/>
+    <text transform="rotate(-90 50 200)" x="50" y="200" font-size="10.5" fill="#58C4DD" text-anchor="middle">超树 d 层</text>
+  </g>
+
+  <!-- ================= 层 d-1 ================= -->
+  <g data-at="5">
+    <rect x="462" y="56" width="40" height="20" rx="4" fill="rgba(255,216,102,.18)" stroke="#FFD866" stroke-width="1.6"/>
+    <g stroke="#243244" stroke-width="1" fill="none">
+      <path d="M482 76 L340 106 M482 76 L410 106 M482 76 L482 106 M482 76 L554 106 M482 76 L624 106"/>
+    </g>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="323" y="106" width="34" height="18" rx="3"/><rect x="393" y="106" width="34" height="18" rx="3"/>
+      <rect x="465" y="106" width="34" height="18" rx="3"/><rect x="537" y="106" width="34" height="18" rx="3"/>
+      <rect x="607" y="106" width="34" height="18" rx="3"/>
+    </g>
+    <rect x="465" y="106" width="34" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="700" y="70" font-size="11" fill="#FFD866">第 d−1 层</text>
+    <text x="700" y="87" font-size="10.5" fill="#a9b8cc">根 + 公开种子 = <tspan fill="#dde6f2">公钥</tspan>，共 32 B</text>
+    <text x="700" y="103" font-size="10" fill="#7c8da3">树高 h′ = 9 → 每层 512 片叶子</text>
+  </g>
+
+  <!-- ================= 层 1 ================= -->
+  <g data-at="4">
+    <rect x="462" y="156" width="40" height="20" rx="4" fill="#151d29" stroke="#58C4DD" stroke-width="1.4"/>
+    <g stroke="#243244" stroke-width="1" fill="none">
+      <path d="M482 176 L340 206 M482 176 L410 206 M482 176 L482 206 M482 176 L554 206 M482 176 L624 206"/>
+    </g>
+    <path d="M482 176 L554 206" stroke="#FFD866" stroke-width="1.7" stroke-dasharray="4 3"/>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="323" y="206" width="34" height="18" rx="3"/><rect x="393" y="206" width="34" height="18" rx="3"/>
+      <rect x="465" y="206" width="34" height="18" rx="3"/><rect x="537" y="206" width="34" height="18" rx="3"/>
+      <rect x="607" y="206" width="34" height="18" rx="3"/>
+    </g>
+    <rect x="537" y="206" width="34" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="700" y="170" font-size="11" fill="#58C4DD">第 1 层</text>
+    <text x="700" y="187" font-size="10.5" fill="#a9b8cc">每层只动用 <tspan fill="#dde6f2">1 片叶子</tspan></text>
+    <text x="700" y="203" font-size="10" fill="#7c8da3">= 1 个 WOTS⁺ 签名 + 1 条认证路径</text>
+  </g>
+
+  <!-- ================= 层 0 ================= -->
+  <g data-at="3">
+    <rect x="462" y="256" width="40" height="20" rx="4" fill="#151d29" stroke="#58C4DD" stroke-width="1.4"/>
+    <g stroke="#243244" stroke-width="1" fill="none">
+      <path d="M482 276 L340 306 M482 276 L410 306 M482 276 L482 306 M482 276 L554 306 M482 276 L624 306"/>
+    </g>
+    <path d="M482 276 L410 306" stroke="#FFD866" stroke-width="1.7" stroke-dasharray="4 3"/>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="323" y="306" width="34" height="18" rx="3"/><rect x="393" y="306" width="34" height="18" rx="3"/>
+      <rect x="465" y="306" width="34" height="18" rx="3"/><rect x="537" y="306" width="34" height="18" rx="3"/>
+      <rect x="607" y="306" width="34" height="18" rx="3"/>
+    </g>
+    <rect x="393" y="306" width="34" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="700" y="270" font-size="11" fill="#58C4DD">第 0 层（最底层）</text>
+    <text x="700" y="287" font-size="10.5" fill="#a9b8cc">它签的对象不是用户消息，</text>
+    <text x="700" y="303" font-size="10.5" fill="#83C167">而是下面的 FORS 公钥</text>
+  </g>
+
+  <!-- 层间箭头 -->
+  <g data-at="5"><line x1="482" y1="128" x2="482" y2="154" stroke="#58C4DD" stroke-width="1.3" marker-end="url(#ar-hy)"/><text x="496" y="146" font-size="10" fill="#FFD866">上层的叶子签 R₁</text></g>
+  <g data-at="4"><line x1="482" y1="228" x2="482" y2="254" stroke="#58C4DD" stroke-width="1.3" marker-end="url(#ar-hy)"/><text x="496" y="246" font-size="10" fill="#FFD866">上层的叶子签 R₀</text></g>
+
+  <!-- ================= FORS 公钥 ================= -->
+  <g data-at="2">
+    <line x1="482" y1="332" x2="482" y2="348" stroke="#58C4DD" stroke-width="1.3" marker-end="url(#ar-hy)"/>
+    <rect x="342" y="352" width="280" height="26" rx="6" fill="#131c28" stroke="#83C167" stroke-width="1.3"/>
+    <text x="482" y="369" font-size="11" fill="#83C167" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">FORS 公钥 = H(14 个根)</text>
+    <text x="640" y="360" font-size="10" fill="#7c8da3">← 喂给第 0 层去签</text>
+  </g>
+
+  <!-- ================= FORS 森林 ================= -->
+  <g data-at="1">
+    <g stroke="#B181DB" stroke-width="1.1" fill="rgba(177,129,219,.07)">
+      <path d="M224 434 L250 400 L276 434 Z"/>
+      <path d="M299 434 L325 400 L351 434 Z"/>
+      <path d="M374 434 L400 400 L426 434 Z"/>
+      <path d="M449 434 L475 400 L501 434 Z"/>
+    </g>
+    <g fill="#B181DB">
+      <circle cx="250" cy="400" r="2.6"/><circle cx="325" cy="400" r="2.6"/>
+      <circle cx="400" cy="400" r="2.6"/><circle cx="475" cy="400" r="2.6"/>
+    </g>
+    <g fill="#4a3a5e">
+      <circle cx="226" cy="434" r="2"/><circle cx="238" cy="434" r="2"/><circle cx="262" cy="434" r="2"/><circle cx="274" cy="434" r="2"/>
+      <circle cx="301" cy="434" r="2"/><circle cx="313" cy="434" r="2"/><circle cx="337" cy="434" r="2"/><circle cx="349" cy="434" r="2"/>
+      <circle cx="376" cy="434" r="2"/><circle cx="388" cy="434" r="2"/><circle cx="412" cy="434" r="2"/><circle cx="424" cy="434" r="2"/>
+      <circle cx="451" cy="434" r="2"/><circle cx="463" cy="434" r="2"/><circle cx="487" cy="434" r="2"/><circle cx="499" cy="434" r="2"/>
+    </g>
+    <circle cx="250" cy="434" r="2.6" fill="#FFD866"/>
+    <circle cx="325" cy="434" r="2.6" fill="#FFD866"/>
+    <circle cx="400" cy="434" r="2.6" fill="#FFD866"/>
+    <circle cx="475" cy="434" r="2.6" fill="#FFD866"/>
+    <text x="520" y="404" font-size="13" fill="#3d4d61">⋯</text>
+    <text x="545" y="404" font-size="10.5" fill="#a9b8cc">共 k = 14 棵，每棵高 a = 12</text>
+    <text x="545" y="422" font-size="10" fill="#7c8da3">各有一片叶子被摘要选中 → 14 条认证路径</text>
+    <text x="200" y="458" font-size="10.5" fill="#B181DB">FORS：摘要切成 14 段，每段在一棵树里挑一片叶子</text>
+    <path d="M164 452 L150 452 L150 392 L164 392" fill="none" stroke="#2e4054" stroke-width="1.2"/>
+    <text transform="rotate(-90 140 420)" x="140" y="420" font-size="10.5" fill="#B181DB" text-anchor="middle">FORS</text>
+  </g>
+
+  <!-- ================= 结论 ================= -->
+  <g data-at="6">
+    <rect x="28" y="470" width="984" height="34" rx="7" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="492" font-size="12" fill="#FFD866" text-anchor="middle">一个签名 = 14 片 FORS 叶子 + 14 条路径 + d 段（WOTS⁺ 签名 + 认证路径）。全程没有一个需要"记住"的计数器。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure>
+
+<h2 data-n="6.7">把一次签名拆开：R、md、三段字节</h2>
+
+<p>零件都到了。现在把它们串成一次真实的签名，你会看到"抽"这个动作用的是哪个数，以及 7 856 是怎么加出来的。</p>
+
+<h3>R：让落点不可预谋</h3>
+
+<p>先说清一件事：<strong>索引不能只由消息决定</strong>。如果 <span class="m">md = H(M)</span>，攻击者就可以先挑一条消息、算好它会落在哪片叶子，再想办法诱导你签它——这叫预谋。所以要再加一个<strong>每次签名新抽的随机数 <span class="m">R</span></strong>：</p>
+
+<div class="eq">
+	R ← 本次签名新抽的 <span class="m">n</span> 字节（写进签名）<br>
+	<span class="hl">md = H(R ‖ PK.seed ‖ PK.root ‖ M)</span>
+	<span class="sm">R 让落点对攻击者不可预测；签名者抽完就知道，但攻击者无法在看到签名之前算好落点来诱导你</span>
+</div>
+
+<p>这根 <span class="m">md</span> 就是整章的"绳子"。128s 的它正好 30 字节，按字节切成三段：</p>
+
+<div class="tw">
+<table>
+<caption>md 的字节怎么分配（128s：m = 30 字节）</caption>
+<thead><tr><th class="num">字节</th><th>给谁</th><th>决定什么</th></tr></thead>
+<tbody>
+<tr><td class="num">0 – 20（21 B）</td><td>FORS</td><td>168 位，切成 14 段各 12 位，决定森林里各挑哪片叶子</td></tr>
+<tr><td class="num">21 – 27（7 B）</td><td><span class="mono">idx_tree</span></td><td>56 位里取低 54 位；第 0 层用哪棵树，之后每升一层右移 9 位</td></tr>
+<tr><td class="num">28 – 29（2 B）</td><td><span class="mono">idx_leaf</span></td><td>16 位里取低 9 位；第 0 层那棵树里，用第几片叶子</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>为什么是 30 字节？<span class="mono">⌈168/8⌉ + ⌈54/8⌉ + ⌈9/8⌉ = 21 + 7 + 2 = 30</span>。多出来的 2 + 7 位是字节对齐的填充，不是额外的索引。</p>
+
+<p style="color:#7c8da3;font-size:.88rem">命名注：FIPS 205 把这条 30 字节摘要叫 <span class="mono">digest</span>，只把前 21 字节叫 <span class="mono">md</span>。本书为了少一个名字，把整条摘要都叫 <span class="mono">md</span>。</p>
+
+<p>验证者手里有签名里的 <span class="m">R</span>、公钥里的 <span class="mono">PK.seed</span> 与 <span class="m">PK.root</span>、以及消息 <span class="m">M</span>——于是他<strong>自己就能把 <span class="m">md</span> 重新算出来</strong>，知道该验哪片叶子。签名者不需要告诉他任何"进度"。</p>
+
+<div class="note key"><span class="t">"无状态"的确切含义</span>
+<p>不是"不存储"，而是：<strong>签名者需要的只有种子（常量）和消息；验证者需要的一切都在签名和公钥里</strong>。索引由 <span class="m">md</span> 重算，<span class="m">R</span> 随签名一起发出去，谁都不用记住"我用到了第几个"。</p>
+<p>所以无状态签名器可以任意克隆、回滚、并行、放冷存储——正是区块链基础设施需要的形状。</p>
+</div>
+
+<h3>三段字节：SIG = R ‖ SIG_FORS ‖ SIG_HT</h3>
+
+<div class="eq">
+	<span class="hl">SIG = R ‖ SIG_FORS ‖ SIG_HT</span>
+	<span class="sm">R 是随机数；SIG_FORS 是消息的直接签名；SIG_HT 是把 FORS 公钥锚到 PK.root 的那条链</span>
+</div>
+
+<div class="tw">
+<table>
+<caption>128s 的签名解剖（n = 16，k = 14，a = 12，d = 7，len = 35，h′ = 9）</caption>
+<thead><tr><th>段</th><th>内容</th><th class="num">公式</th><th class="num">字节</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">R</span></td><td>每次签名新抽的随机数</td><td class="num">n</td><td class="num">16</td></tr>
+<tr><td><span class="mono">SIG_FORS</span></td><td><span class="m">k</span> 个叶子秘密 + <span class="m">k</span> 条认证路径</td><td class="num">k(a+1)n</td><td class="num">2 912</td></tr>
+<tr><td><span class="mono">SIG_HT</span></td><td><span class="m">d</span> 段（WOTS⁺ 签名 + 认证路径）</td><td class="num">d(len+h′)n</td><td class="num">4 928</td></tr>
+<tr><td colspan="2"><b>合计</b></td><td class="num">n[1 + k(a+1) + d(len+h′)]</td><td class="num hi">7 856</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>把三段写成一个式子，就能复算 FIPS 205 的<strong>全部六组</strong>：</p>
+
+<div class="eq">
+	签名 = <span class="hl">n · [ 1 + k(a+1) + d(len + h′) ]</span>
+	<span class="sm">1 是 R；k(a+1) 是 FORS 的 k 个叶子秘密 + k 条路径；d(len+h′) 是 d 层各自的"OTS 签名 + 认证路径"</span>
+</div>
+
+<div class="tw">
+<table>
+<caption>用同一行公式复算 FIPS 205 的六组尺寸（<span class="mono">len</span> 由 n 决定：n=16→35，n=24→51，n=32→67）</caption>
+<thead><tr><th>参数组</th><th class="num">n</th><th class="num">k(a+1)</th><th class="num">d(len+h′)</th><th class="num">算出来</th><th class="num">标准值</th></tr></thead>
+<tbody>
+<tr><td>128s</td><td class="num">16</td><td class="num">14×13=182</td><td class="num">7×(35+9)=308</td><td class="num">16×491</td><td class="num hi">7 856 ✓</td></tr>
+<tr><td>128f</td><td class="num">16</td><td class="num">33×7=231</td><td class="num">22×(35+3)=836</td><td class="num">16×1 068</td><td class="num hi">17 088 ✓</td></tr>
+<tr><td>192s</td><td class="num">24</td><td class="num">17×15=255</td><td class="num">7×(51+9)=420</td><td class="num">24×676</td><td class="num hi">16 224 ✓</td></tr>
+<tr><td>192f</td><td class="num">24</td><td class="num">33×9=297</td><td class="num">22×(51+3)=1 188</td><td class="num">24×1 486</td><td class="num hi">35 664 ✓</td></tr>
+<tr><td>256s</td><td class="num">32</td><td class="num">22×15=330</td><td class="num">8×(67+8)=600</td><td class="num">32×931</td><td class="num hi">29 792 ✓</td></tr>
+<tr><td>256f</td><td class="num">32</td><td class="num">35×10=350</td><td class="num">17×(67+4)=1 207</td><td class="num">32×1 558</td><td class="num hi">49 856 ✓</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="pull">六组全部精确命中。这意味着 <strong>FIPS 205 那张参数表不需要背</strong>——它是三个设计选择的算术后果。</div>
+
+<h2 data-n="6.8">-s 与 -f：同一套算法，两种取舍</h2>
+
+<p>表里能直接读出两条曲线的差异。以 128 位为例：</p>
+
+<div class="terms">
+	<div class="term"><b>128s（small）</b><span><span class="m">d=7, k=14</span>。签名 7 856 B，签一次要做百万量级的哈希。<br><span style="color:#7c8da3">适合：签得少、存得多的场景。链上验证、长期存档、证书。</span></span></div>
+	<div class="term"><b>128f（fast）</b><span><span class="m">d=22, k=33</span>。签名 17 088 B（是 -s 的 2.2 倍），签得快一个数量级，但<strong>验证反而更慢</strong>——层数从 7 变成 22，每层都要重算一次 WOTS⁺。<br><span style="color:#7c8da3">适合：签名吞吐是瓶颈、验证不在链上的场景。</span></span></div>
+</div>
+
+<p>对区块链来说，这个取舍几乎是单向的：<strong>你几乎总是想要 -s</strong>。因为链上真正稀缺的是字节（数据费），而签名计算发生在链下，由发送方承担。-s 还顺带赢了验证：层数少，链上重算的哈希也少。</p>
+
+<div class="note warn"><span class="t">但有一个反例必须记住</span>
+<p>SLH-DSA 的验证需要重算整条路径上的哈希。128s 验证一次是<strong>千次级哈希</strong>——这在 EVM 里极其昂贵，在原生客户端里却很便宜。</p>
+<p>所以真正的工程结论不是"选 -s"，而是：<strong>验证成本由执行环境决定，只有把验证做成预编译或原生实现，哈希族才谈得上可用。</strong>第 8 章会把这笔账算到你链上的 gas。</p>
+</div>
+
+<h2 data-n="6.9">还欠什么</h2>
+
+<p>到这里，哈希这条路走完了。回头看每一步的交换：</p>
+
+<div class="tw">
+<table>
+<caption>四步，每一笔债都是用别的东西还的（注意各行的 n 不同）</caption>
+<thead><tr><th>方案</th><th class="num">n</th><th class="num">签名</th><th>还掉了什么</th><th>付出了什么</th></tr></thead>
+<tbody>
+<tr><td>Lamport</td><td class="num">32</td><td class="num">8 192 B</td><td>只用哈希就得到不可伪造</td><td>只能用一次</td></tr>
+<tr><td>WOTS⁺</td><td class="num">32</td><td class="num">2 144 B</td><td>体积缩小 3.8 倍</td><td>还得配校验和；仍然一次</td></tr>
+<tr><td>XMSS</td><td class="num">32</td><td class="num">2 276 B（h=3）</td><td>公钥压到 64 B，容量 2ʰ</td><td class="hi">状态：必须记住索引</td></tr>
+<tr><td>SLH-DSA-128s</td><td class="num">16</td><td class="num">7 856 B</td><td class="hi">状态彻底消失</td><td>签名极慢；字节数比 <span class="m">n = 16</span> 的 WOTS⁺（560 B）大一个量级</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>最后一行和前几行不是同一个 <span class="m">n</span>：前三个用 32 字节哈希输出（<span class="m">n = 32</span>），SLH-DSA-128s 用 16 字节（<span class="m">n = 16</span>）。所以不要拿 7 856 和 2 144 直接相除说"大 3.7 倍"——那是跨参数比较。表里真正要读的是量级：哈希签名从 KB 走到接近 8 KB，换掉的是状态。</p>
+
+<p>这就是"最小假设"的真实价格：<strong>7 856 字节，换一个不依赖任何新数学难题的签名</strong>。每一块字节都可以指回一个具体的设计决策——16 字节是随机化，2 912 字节是 FORS 的选择空间，4 928 字节是七层的 OTS 签名与认证路径。</p>
+
+<p>如果你能接受这个交换，SLH-DSA 就是终点。如果不能——比如你的链每秒要处理上万笔交易，每笔都要带 7.8 KB——那就得换一条数学假设。下一章我们去格上看看。</p>
+
+<nav class="pager"><a class="prev" href="ch4.html"><span class="dir">← 上一章</span><span class="ttl">Merkle 树与状态的诅咒</span></a><a class="next" href="ch6.html"><span class="dir">下一章 →</span><span class="ttl">ML-DSA：格上的另一种答案</span></a></nav>
+</article>
+</main>
+</div>
+<script src="assets/fig.js"></script>
+</body>
+</html>

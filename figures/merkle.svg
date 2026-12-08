@@ -1,0 +1,75 @@
+<svg id="f-merkle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 416" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="416" fill="#0e131c"/>
+  <text x="30" y="30" font-size="12" fill="#7c8da3">8 把一次性叶子公钥做叶子，一路哈希上去。<tspan fill="#dde6f2">树的根是公钥的核心——不管树多大，它只有一个哈希值。</tspan></text>
+
+  <!-- 边 -->
+  <g stroke="#243244" stroke-width="1.2" fill="none">
+    <path d="M522 86 L292 120 M522 86 L752 120"/>
+    <path d="M292 146 L177 180 M292 146 L407 180 M752 146 L637 180 M752 146 L867 180"/>
+    <path d="M177 206 L120 250 M177 206 L235 250 M407 206 L350 250 M407 206 L465 250"/>
+    <path d="M637 206 L580 250 M637 206 L695 250 M867 206 L810 250 M867 206 L925 250"/>
+  </g>
+
+  <!-- 节点（第 2 步才出现内部节点） -->
+  <g data-at="2" fill="#151d29" stroke="#2e4054">
+    <rect x="490" y="60" width="64" height="26" rx="5"/>
+    <rect x="260" y="120" width="64" height="26" rx="5"/><rect x="720" y="120" width="64" height="26" rx="5"/>
+    <rect x="145" y="180" width="64" height="26" rx="5"/><rect x="375" y="180" width="64" height="26" rx="5"/>
+    <rect x="605" y="180" width="64" height="26" rx="5"/><rect x="835" y="180" width="64" height="26" rx="5"/>
+  </g>
+  <g data-at="2" font-size="10" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="522" y="77">root</text>
+  </g>
+  <g data-at="2" font-size="9" fill="#3d4d61" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="292" y="137">H</text><text x="752" y="137">H</text>
+    <text x="177" y="197">H</text><text x="407" y="197">H</text>
+    <text x="637" y="197">H</text><text x="867" y="197">H</text>
+  </g>
+
+  <!-- 叶子 -->
+  <g fill="#151d29" stroke="#2e4054">
+    <rect x="88" y="250" width="64" height="26" rx="5"/><rect x="203" y="250" width="64" height="26" rx="5"/>
+    <rect x="318" y="250" width="64" height="26" rx="5"/><rect x="433" y="250" width="64" height="26" rx="5"/>
+    <rect x="548" y="250" width="64" height="26" rx="5"/><rect x="663" y="250" width="64" height="26" rx="5"/>
+    <rect x="778" y="250" width="64" height="26" rx="5"/><rect x="893" y="250" width="64" height="26" rx="5"/>
+  </g>
+  <g font-size="10" fill="#a9b8cc" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="120" y="267">pk₀</text><text x="235" y="267">pk₁</text><text x="350" y="267">pk₂</text><text x="465" y="267">pk₃</text>
+    <text x="580" y="267">pk₄</text><text x="695" y="267">pk₅</text><text x="810" y="267">pk₆</text><text x="925" y="267">pk₇</text>
+  </g>
+  <text x="30" y="267" font-size="10.5" fill="#F0AC5F">叶子</text>
+  <text x="30" y="77" font-size="10.5" fill="#58C4DD">根</text>
+
+  <!-- 第 3 步：签第 3 号 -->
+  <g data-at="3">
+    <rect x="433" y="250" width="64" height="26" rx="5" fill="rgba(255,216,102,.16)" stroke="#FFD866" stroke-width="1.8"/>
+    <text x="465" y="267" font-size="10" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">pk₃</text>
+    <text x="465" y="296" font-size="10.5" fill="#FFD866" text-anchor="middle">用上了它</text>
+
+    <!-- 认证路径 -->
+    <rect x="318" y="250" width="64" height="26" rx="5" fill="rgba(255,216,102,.10)" stroke="#FFD866" stroke-dasharray="3 2"/>
+    <rect x="145" y="180" width="64" height="26" rx="5" fill="rgba(255,216,102,.10)" stroke="#FFD866" stroke-dasharray="3 2"/>
+    <rect x="720" y="120" width="64" height="26" rx="5" fill="rgba(255,216,102,.10)" stroke="#FFD866" stroke-dasharray="3 2"/>
+
+    <path d="M465 250 L407 206 M407 206 L292 146 M292 146 L522 86"
+          stroke="#FFD866" stroke-width="1.8" fill="none" stroke-dasharray="5 3"/>
+    <text x="30" y="308" font-size="10.5" fill="#FFD866">认证路径 = 3 个兄弟节点（虚线框），共 96 字节</text>
+  </g>
+
+  <!-- 第 4 步：验证 -->
+  <g data-at="4">
+    <text x="30" y="332" font-size="10.5" fill="#7c8da3">验证：用 WOTS⁺ 签名先算出 pk₃，</text>
+    <text x="30" y="350" font-size="10.5" fill="#7c8da3">再沿途哈希 3 次，看是否等于 root</text>
+  </g>
+
+  <!-- 第 5 步：尺寸与次数 -->
+  <g data-at="5">
+    <rect x="556" y="296" width="456" height="106" rx="8" fill="#121a26" stroke="#2e4054"/>
+    <text x="576" y="316" font-size="11" fill="#a9b8cc">签名 = <tspan fill="#58C4DD">idx</tspan> 4 B + <tspan fill="#58C4DD">r</tspan> 32 B</text>
+    <text x="576" y="334" font-size="11" fill="#a9b8cc">　　　 + WOTS⁺ 签名 2 144 B</text>
+    <text x="576" y="352" font-size="11" fill="#a9b8cc">　　　 + 认证路径 3 × 32 B = 96 B</text>
+    <text x="576" y="378" font-size="11.5" fill="#FFD866">合计 2 276 B，一棵树能签 2³ = 8 次</text>
+    <text x="30" y="368" font-size="10.5" fill="#58C4DD">不放进签名的：公钥（验证者已有）· 叶子公钥（由 OTS 签名重算）</text>
+    <text x="30" y="390" font-size="10.5" fill="#7c8da3">h = 3 只是示意：h = 20 能签 100 万次，代价是建树 2²⁰ 次哈希</text>
+  </g>
+</svg>

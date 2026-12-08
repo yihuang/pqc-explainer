@@ -1,0 +1,94 @@
+<div class="eyebrow">第一部 · 第二章</div>
+<h1>签名到底<em>在证明什么</em></h1>
+
+<p class="lede">要理解后量子签名为什么长成那个样子，得先知道"签名"这个抽象在数学上被要求了什么。这一章不讲任何具体方案，只立三根桩：一个可检验的安全定义、一份"假设预算"，以及一个把哈希和签名接起来的关键视角。</p>
+
+<h2 data-n="2.1">三个必须同时成立的性质</h2>
+
+<p>抛开实现，一个签名方案是三段算法 <span class="m">(KeyGen, Sign, Verify)</span>。要配叫"签名"，它得同时满足：</p>
+
+<div class="terms">
+	<div class="term"><b>正确性 Correctness</b><span>诚实的签名永远被接受。这没什么可谈的，但后量子方案里它经常被写错——SLH-DSA 的超树索引、ML-DSA 的 hint 编码，都是正确性容易漏的地方。</span></div>
+	<div class="term"><b>不可伪造 Unforgeability</b><span>没有私钥的人造不出会被接受的签名。<strong>这才是全部难点</strong>，而且"造不出"必须是个可证明的陈述。</span></div>
+	<div class="term"><b>可公开验证 Public verifiability</b><span>任何持有公钥的人都能独立验证。区块链把这一条用到了极致——验证者是与签名者从不见面的匿名全节点。</span></div>
+</div>
+
+<p>第三条看起来平淡，其实排除了一整类方案（比如只靠共享密钥的 MAC）。而第二条规定了所有后续的设计空间。</p>
+
+<h2 data-n="2.2">"不可伪造"的精确含义：一场游戏</h2>
+
+<p>"没有人能伪造"是句空话，因为任何人都可能碰巧猜对。密码学的做法是把它写成一个<strong>敌手与挑战者之间的游戏</strong>，然后说"赢的概率可以忽略"。</p>
+
+<figure class="fig" data-steps="4" data-label="图 2.1"
+        data-claim="把「不可伪造」写成一个游戏：敌手手握公钥、能无限次索取签名，只要在一条没问过的消息上造出签名就赢。">
+<!--FIG:euf-cma-->
+</figure>
+
+<p>这个游戏叫 <strong>EUF-CMA</strong>（Existential Unforgeability under Chosen-Message Attack）。逐条读它，你会发现每一句都在堵一个漏洞：</p>
+
+<ul>
+<li><strong>"给敌手公钥"</strong>——不许靠保密公钥取胜。</li>
+<li><strong>"签名查询不限次数"</strong>——敌手可以看你签一万条消息，学不到东西。这叫<em>适应性选择消息攻击</em>：他可以根据看到的前一条签名来决定下一条问什么。</li>
+<li><strong>"m* 必须是没查询过的"</strong>——否则敌手直接把问到的签名交回去，游戏就没意义了。注意：不要求 m* 有语义，随便一串比特都算数。这是"存在性伪造"（existential）的意思。</li>
+</ul>
+
+<div class="note warn"><span class="t">Lamport 为什么过不了这一关</span>
+<p>回顾一下：Lamport 的安全性依赖"同一个密钥只签一条消息"。但 EUF-CMA 给了敌手<strong>无限次签名查询</strong>——他只要问两条消息，就能把一次性密钥彻底攻破。</p>
+<p>所以严格来说，Lamport 不是 EUF-CMA 安全的方案，它是一个<strong>一次性</strong>原语（OTS）。后面的每一章，本质上都在解决"怎么把一个 OTS 变成一个能吃住无限次查询的方案"。</p>
+</div>
+
+<h2 data-n="2.3">假设预算：你在为什么下注</h2>
+
+<p>任何签名方案的证明都是一条链：<em>若能伪造签名 → 就能解决某个数学难题</em>。链的另一端，就是你押上的假设。</p>
+
+<div class="eq">
+	伪造签名 ⟹ 解离散对数 ⟹ <span class="hi">相信 secp256k1 上没有快速算法</span>
+</div>
+
+<p>ECDSA 的假设很强：它要求一条特定的曲线、一个特定的群结构，上面对数难解。<strong>而 Shor 算法正好打在这个结构上</strong>。</p>
+
+<p>后量子方案换了一端：</p>
+
+<div class="eq">
+	伪造签名 ⟹ 找到 SHA-256 的碰撞 / 反演<br>
+	<span class="sm" style="color:#83C167">我们不知道任何算法（经典或量子）能高效做到这件事，而且已经找了三十年。</span>
+</div>
+
+<p>这就是"<strong>最小假设</strong>"（minimal assumption）的确切含义：不是"假设更弱"，而是<strong>假设的对象更基础、被攻击的时间更长、且不依赖任何代数结构</strong>。哈希函数是密码学里最像"单向性"这个概念本身的东西——如果连它都倒了，你手上的签名、Merkle 证明、地址推导、状态树，全都一起倒，讨论选型也就没有意义了。</p>
+
+<div class="note key"><span class="t">这就是 SLH-DSA 存在的全部理由</span>
+<p>它慢、它签名大，但它<strong>不引入任何新的数学难题</strong>。对一条要活五十年的链来说，"我们的安全性只依赖哈希"是一个极强的工程论据——尤其当你是那个必须在 2035 年前做完迁移、并且不想再做第二次的人。</p>
+</div>
+
+<h2 data-n="2.4">哈希能做出什么：把签名看成"承诺的打开"</h2>
+
+<p>现在换个视角。一个签名在做什么？</p>
+
+<div class="pull">签名者事先把某个值<strong>锁进公钥</strong>，事后在被挑战的位置上<strong>只打开一部分</strong>，让任何人都能验算。</div>
+
+<p>"锁进去"靠的是单向性：<span class="m">pk = H(sk)</span> 一旦公开，没人能从 <span class="m">pk</span> 推回 <span class="m">sk</span>。<strong>"打开一部分"是哈希族签名的真正技巧</strong>——你要想办法让"消息"决定"打开哪一部分"，使得：(a) 诚实签名者总能打开；(b) 伪造者想打开的位置，恰好是他没有密钥的位置。</p>
+
+<p>下表是你能用的全部积木。注意第三列：每一种性质单独都撑不起签名，必须组合使用。</p>
+
+<div class="tw">
+<table>
+<caption>哈希的四条性质，以及它们在签名里干什么活</caption>
+<thead><tr><th>性质</th><th>含义</th><th>在签名里的职责</th></tr></thead>
+<tbody>
+<tr><td>单向性<br><span class="mono">One-wayness</span></td><td>由 <span class="mono">H(x)</span> 求 <span class="mono">x</span> 不可行</td><td>把秘密锁进公钥。公钥之所以能公开，全靠这一条。</td></tr>
+<tr><td>第二原像抗性<br><span class="mono">2nd-preimage</span></td><td>给定 <span class="mono">x</span>，找不到 <span class="mono">x'≠x</span> 使 <span class="mono">H(x')=H(x)</span></td><td><strong>Lamport 的全部安全性来自这里。</strong>伪造者要伪造，就得造出被公开的那个哈希的原像。</td></tr>
+<tr><td>抗碰撞性<br><span class="mono">Collision</span></td><td>找不到任意 <span class="mono">x≠x'</span> 且 <span class="mono">H(x)=H(x')</span></td><td>保证"消息摘要"能代表消息。没有它，两条不同消息可以共享同一个摘要，签名就白送了。</td></tr>
+<tr><td>伪随机性<br><span class="mono">PRF</span></td><td><span class="mono">H(k‖x)</span> 看起来像随机函数</td><td>从一个小种子<b>按需推导</b>出成千上万个密钥。SLH-DSA 的无状态性全靠它。</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>最后一条值得停一下。伪随机性的威力在于：你可以只保存一个 32 字节的种子，然后在需要的时候<strong>现算出</strong>第 <span class="m">i</span> 个一次性密钥——不需要存储，不需要记录"我用到了第几个"。这是后面把有状态方案变成无状态方案的关键杠杆，第 6 章会用到。</p>
+
+<h2 data-n="2.5">先看一眼终点的形状</h2>
+
+<p>在动手之前，先看一眼这条路通向哪里，心里有个坐标。</p>
+
+<p>一次 SLH-DSA-128s 签名是 <strong>7856 字节</strong>，验证需要约 <strong>两千次哈希</strong>。听起来荒谬，但如果我们在第 6 章结束时回头算，会发现这个数字几乎是"只用哈希"所能达到的下限——每一块字节都有它的来历，没有一处浪费。到那时 <span class="m">7856 = 16 + 2 912 + 4 928</span> 这样的式子会自己浮出来。</p>
+
+<p>那我们就从最小的那个零件开始：一个比特，两把密钥。</p>

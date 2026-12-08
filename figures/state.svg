@@ -1,0 +1,122 @@
+<svg id="f-state" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 392" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+
+  <rect width="1040" height="392" fill="#0e131c"/>
+
+  <defs>
+    <marker id="ar-state" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="ar-state-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+    <marker id="ar-state-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FC6255"/>
+    </marker>
+  </defs>
+
+  <!-- ============ 左：签名者与消息 ============ -->
+  <rect x="24" y="26" width="470" height="290" rx="10" fill="#121a26" stroke="#22303f"/>
+  <text x="48" y="50" font-size="13" font-weight="600" fill="#dde6f2">① 签名器与它的索引</text>
+
+  <!-- 第 1 步：一台签名器 -->
+  <rect x="149" y="58" width="220" height="66" rx="7" fill="#18222f" stroke="#58C4DD" stroke-width="1.4"/>
+  <text x="259" y="79" font-size="11.5" fill="#a9b8cc" text-anchor="middle">签名器</text>
+  <text x="259" y="100" font-size="13" font-weight="600" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">counter = 3</text>
+  <text x="259" y="117" font-size="11" fill="#7c8da3" text-anchor="middle">下一个要用叶子 #3</text>
+
+  <!-- 第 2 步：分叉成两份状态 -->
+  <g data-at="2" class="lift">
+    <path d="M259,124 V154 H149 V171" fill="none" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-state)"/>
+    <path d="M259,124 V154 H369 V171" fill="none" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-state)"/>
+    <text x="204" y="147" font-size="11" fill="#a9b8cc" text-anchor="middle">从备份恢复</text>
+    <text x="314" y="147" font-size="11" fill="#a9b8cc" text-anchor="middle">容器被克隆</text>
+
+    <rect x="60" y="172" width="178" height="42" rx="7" fill="#18222f" stroke="#58C4DD" stroke-width="1.2"/>
+    <text x="149" y="190" font-size="11.5" fill="#dde6f2" text-anchor="middle">副本 A</text>
+    <text x="149" y="208" font-size="11" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">counter = 3</text>
+
+    <rect x="280" y="172" width="178" height="42" rx="7" fill="#18222f" stroke="#58C4DD" stroke-width="1.2"/>
+    <text x="369" y="190" font-size="11.5" fill="#dde6f2" text-anchor="middle">副本 B</text>
+    <text x="369" y="208" font-size="11" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">counter = 3</text>
+
+    <text x="259" y="305" font-size="11.5" fill="#FC6255" text-anchor="middle">两个签名者，同一个『下一个索引』</text>
+  </g>
+
+  <!-- 第 3 步：两条消息落到同一个叶子 -->
+  <g data-at="3" class="lift">
+    <rect x="89" y="224" width="120" height="20" rx="10" fill="rgba(88,196,221,.10)" stroke="rgba(88,196,221,.55)"/>
+    <text x="149" y="238" font-size="11" fill="#dde6f2" text-anchor="middle">副本 A 签 <tspan fill="#FFD866" font-family="ui-monospace, Menlo, monospace">m₁</tspan></text>
+    <rect x="309" y="224" width="120" height="20" rx="10" fill="rgba(88,196,221,.10)" stroke="rgba(88,196,221,.55)"/>
+    <text x="369" y="238" font-size="11" fill="#dde6f2" text-anchor="middle">副本 B 签 <tspan fill="#FFD866" font-family="ui-monospace, Menlo, monospace">m₂</tspan></text>
+
+    <path d="M149,244 V250 M369,244 V250 M149,250 H369" fill="none" stroke="#58C4DD" stroke-width="1.2"/>
+    <path d="M259,250 V261" fill="none" stroke="#FFD866" stroke-width="1.2" marker-end="url(#ar-state-y)"/>
+
+    <rect x="199" y="262" width="120" height="28" rx="8" fill="rgba(255,216,102,.12)" stroke="#FFD866" stroke-width="1.6"/>
+    <text x="259" y="280" font-size="12" font-weight="600" fill="#FFD866" text-anchor="middle">叶子<tspan dx="4" font-family="ui-monospace, Menlo, monospace">#3</tspan></text>
+  </g>
+
+  <!-- ============ 右：后果 ============ -->
+  <rect x="512" y="26" width="504" height="290" rx="10" fill="#121a26" stroke="#22303f"/>
+
+  <g data-at="4" class="lift">
+    <text x="536" y="50" font-size="13" font-weight="600" fill="#dde6f2">② 后果：同一条链上的两个位置</text>
+    <text x="536" y="74" font-size="11" fill="#7c8da3">叶子 #3 的 WOTS⁺ 链：位置 0 到 15，每往右一格多哈希一次</text>
+
+    <!-- 两个用到的位置 -->
+    <text x="718.4" y="106" font-size="11" fill="#dde6f2" text-anchor="middle">m₂ 用到</text>
+    <text x="809.6" y="106" font-size="11" fill="#dde6f2" text-anchor="middle">m₁ 用到</text>
+    <line x1="718.4" y1="112" x2="718.4" y2="146" stroke="#a9b8cc" stroke-width="1.2"/>
+    <line x1="809.6" y1="112" x2="809.6" y2="146" stroke="#a9b8cc" stroke-width="1.2"/>
+
+    <!-- 链本体 -->
+    <rect x="536" y="146" width="456" height="16" rx="4" fill="#151d29" stroke="#2e4054"/>
+    <rect x="718.4" y="146" width="273.6" height="16" rx="4" fill="rgba(252,98,85,.18)"/>
+    <g stroke="#3d4d61" stroke-width="1">
+      <line x1="536"   y1="140" x2="536"   y2="168"/>
+      <line x1="566.4" y1="140" x2="566.4" y2="168"/>
+      <line x1="596.8" y1="140" x2="596.8" y2="168"/>
+      <line x1="627.2" y1="140" x2="627.2" y2="168"/>
+      <line x1="657.6" y1="140" x2="657.6" y2="168"/>
+      <line x1="688"   y1="140" x2="688"   y2="168"/>
+    </g>
+    <line x1="718.4" y1="140" x2="718.4" y2="168" stroke="#FC6255" stroke-width="2"/>
+    <g stroke="#FC6255" stroke-width="1.1">
+      <line x1="748.8" y1="140" x2="748.8" y2="168"/>
+      <line x1="779.2" y1="140" x2="779.2" y2="168"/>
+      <line x1="809.6" y1="140" x2="809.6" y2="168"/>
+      <line x1="840"   y1="140" x2="840"   y2="168"/>
+      <line x1="870.4" y1="140" x2="870.4" y2="168"/>
+      <line x1="900.8" y1="140" x2="900.8" y2="168"/>
+      <line x1="931.2" y1="140" x2="931.2" y2="168"/>
+      <line x1="961.6" y1="140" x2="961.6" y2="168"/>
+      <line x1="992"   y1="140" x2="992"   y2="168"/>
+    </g>
+
+    <g font-size="9.5" fill="#7c8da3" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+      <text x="536" y="184">0</text>
+      <text x="992" y="184">15</text>
+    </g>
+    <g font-size="9.5" fill="#FC6255" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+      <text x="718.4" y="184">6</text>
+      <text x="809.6" y="184">9</text>
+    </g>
+
+    <!-- 从 6 起全部暴露 -->
+    <line x1="718.4" y1="201" x2="988" y2="201" stroke="#FC6255" stroke-width="1.2" marker-end="url(#ar-state-r)"/>
+    <text x="855.2" y="219" font-size="11" fill="#FC6255" text-anchor="middle">这一整段从此都能被算出来</text>
+
+    <text x="536" y="242" font-size="11" fill="#a9b8cc">位置 6 的值再哈希 3 次，就得到位置 9 的值</text>
+
+    <rect x="536" y="254" width="456" height="48" rx="8" fill="rgba(252,98,85,.08)" stroke="rgba(252,98,85,.45)"/>
+    <text x="764" y="273" font-size="11.5" fill="#FC6255" text-anchor="middle">同一个叶子的两条签名，等价于两次「一签」——</text>
+    <text x="764" y="291" font-size="11" fill="#FC6255" text-anchor="middle">复用代价与第 4 章完全相同</text>
+  </g>
+
+  <!-- ============ 第 5 步：结论 ============ -->
+  <g data-at="5" class="lift">
+    <rect x="24" y="332" width="992" height="48" rx="8" fill="rgba(255,216,102,.07)" stroke="rgba(255,216,102,.45)"/>
+    <text x="520" y="352" font-size="12.5" fill="#FFD866" text-anchor="middle">有状态签名 + 分布式签名服务 = <tspan fill="#FC6255">索引迟早重复</tspan></text>
+    <text x="520" y="369" font-size="11" fill="#a9b8cc" text-anchor="middle">这不是实现不严谨，是接口设计的必然。</text>
+  </g>
+</svg>

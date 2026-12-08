@@ -1,0 +1,144 @@
+<div class="eyebrow">第三部 · 第八章</div>
+<h1>那么，你的链<em>该选哪个</em></h1>
+
+<p class="lede">前面七章的所有代价，最后都要折算成三个数字：<strong>字节、gas、以及你能接受哪种风险</strong>。这一章把它们放在同一张表上，并且给你一个可以自己拖着玩的成本模型。</p>
+
+<h2 data-n="8.1">一笔抗量子交易的钱花在哪</h2>
+
+<p>先说一个反直觉的结论：<strong>在以太坊这类 EVM 链上，验证签名往往不是最贵的那一项</strong>。真正贵的是把签名<em>放进去</em>。</p>
+
+<div class="eq" style="text-align:left">
+	总成本 = <span class="hl">数据费</span>（签名字节 × 每字节价格）+ <span class="hl">验证费</span>（预编译或链上实现）
+	<span class="sm">EIP-8051 给 ML-DSA 的预编译定价是 4 500 gas。而一个 2 420 字节的签名，光数据就要几万 gas。</span>
+</div>
+
+<p>以太坊的 calldata 定价经历过两次变化，正好构成了一个区间：</p>
+
+<div class="tw">
+<table>
+<caption>非零字节的等效单价（三种计价规则）</caption>
+<thead><tr><th>规则</th><th class="num">非零字节单价</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>经典 <span class="mono">16 gas/byte</span></td><td class="num">16</td><td>Istanbul 以来的常态</td></tr>
+<tr><td>EIP-7623 地板（<span class="mono">10/40</span>）</td><td class="num">40</td><td class="hi">Pectra 已上线，数据重的交易按地板收费</td></tr>
+<tr><td>EIP-7976 提案（<span class="mono">64/64</span>）</td><td class="num">64</td><td>Discussion 中，地板价再提</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>结论是残酷的：<strong>数据费是验证费的 9 到 34 倍</strong>（2 420 字节 × 40 = 96 800，对比预编译的 4 500）。这意味着——</p>
+
+<div class="pull">给 ML-DSA 做预编译是必要的，但<strong>它不解决根本问题</strong>。真正决定抗量子交易贵不贵的，是签名能不能更小。</div>
+
+<p>这也是为什么 EIP-8051 除了标准 ML-DSA，还定义了 <span class="mono">ML-DSA-ETH</span> 变体：用 Keccak 代替 SHAKE256、公钥存 NTT 域以省一次变换。这些小改动省的是<em>验证</em>部分的 gas，而验证本来就不是瓶颈。</p>
+
+<h2 data-n="8.2">自己拖着算一遍</h2>
+
+<div class="calc" id="calc">
+	<div class="calc-row">
+		<label for="sig">签名字节数</label>
+		<input type="range" id="sig" min="64" max="10000" step="1" value="2420">
+		<output id="sigv" class="mono">2 420</output>
+	</div>
+	<div class="calc-chips" data-grp="rule">
+		<button type="button" data-b="16">16 gas/B（经典）</button>
+		<button type="button" data-b="40" class="on">40 gas/B（7623 地板）</button>
+		<button type="button" data-b="64">64 gas/B（7976）</button>
+	</div>
+	<div class="calc-row">
+		<label for="ver">验证 gas</label>
+		<input type="range" id="ver" min="0" max="200000" step="500" value="4500">
+		<output id="verv" class="mono">4 500</output>
+	</div>
+	<div class="calc-out">
+		<div><span>数据费</span><b id="o-data">96 800</b></div>
+		<div><span>验证费</span><b id="o-ver">4 500</b></div>
+		<div class="sum"><span>合计</span><b id="o-sum">101 300</b></div>
+		<div><span>相对 ECDSA</span><b id="o-x">18×</b></div>
+	</div>
+	<p class="calc-note">基准：ECDSA 一次交易 ≈ 65 B（2 600 gas 数据 + 3 000 gas <span class="mono">ecrecover</span>）≈ 5 600 gas。滑块停在 2 420 / 4 500 时就对应 ML-DSA-44 + EIP-8051 预编译。</p>
+</div>
+
+<p>拖几下你会发现两件事。第一，<strong>曲线在字节数上是线性的</strong>——没有"规模效应"，7 856 字节永远是 2 420 字节的 3.2 倍贵。第二，<strong>把验证 gas 拉到 0，总量几乎不变</strong>：假设你造出一个免费的 SLH-DSA 预编译，它仍然比 ML-DSA 贵三倍多，因为它有 7 856 字节。</p>
+
+<h2 data-n="8.3">按场景选，不要按信仰选</h2>
+
+<p>下面这张表是我会给一个链上团队的答案。注意它<strong>没有"哪个更好"这一栏</strong>。</p>
+
+<div class="tw">
+<table>
+<caption>六个真实场景的推荐与理由</caption>
+<thead><tr><th>场景</th><th>推荐</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>L1 账户的日常交易签名</td><td class="hi">ML-DSA-44（+ 预编译）</td><td>字节直接等于用户的 gas。2 420 B 已经是可讨论的量级，7 856 B 不是。</td></tr>
+<tr><td>链下签名：报价、预言机、订单</td><td class="hi">SLH-DSA-128s</td><td>不上链，字节不要钱。你可以白拿"只依赖哈希"这个最强论据。</td></tr>
+<tr><td>跨链桥 / 验证者集合的签名</td><td>SLH-DSA（快变体）或混合</td><td>签名数量少、单笔价值高、验证方是专业节点。假设的确定性优先。</td></tr>
+<tr><td>硬件钱包 / 安全芯片</td><td class="hi">SLH-DSA</td><td>实现只有哈希，代码量小、侧信道面窄、无 NTT、无采样器。工程量差距极大。</td></tr>
+<tr><td>固件 / 供应链签名</td><td>LMS / XMSS</td><td>SP 800-208 就是为它写的。单机、离线、索引就是一个文件——状态在这里不是问题。</td></tr>
+<tr><td>法律存证 / 长期归档</td><td class="hi">SLH-DSA-256s</td><td>要的是"五十年后还能验证"，不是省钱。29 792 字节在这个场景里是零成本。</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note key"><span class="t">如果只能记一句</span>
+<p><strong>签名上链 → 字节决定一切 → 选 ML-DSA。签名不上链 → 假设决定一切 → 选 SLH-DSA。</strong></p>
+<p>绝大多数团队真正的痛点在于：这两类签名混在同一个系统里，而你只有一套密钥管理。</p>
+</div>
+
+<h2 data-n="8.4">迁移不是切换，是双轨</h2>
+
+<p>最后一个容易被低估的问题。<strong>你不可能在某个区块高度把 ECDSA 换成 ML-DSA</strong>——存量用户的公钥已经暴露在链上，他们的资产在新方案下没有对应的控制权。</p>
+
+<p>现实的做法是三段：</p>
+
+<div class="terms">
+	<div class="term"><b>第一步 · 加一条新车道</b><span>引入新的地址/输出类型，允许抗量子公钥。比特币的 BIP-360（P2QRH）就是这个思路：不是替换，是新增一种输出类型。</span></div>
+	<div class="term"><b>第二步 · 混合签名过渡</b><span>交易同时带 ECDSA 和抗量子签名。只要一个没破就是安全的。代价是字节翻倍——但在迁移期，这就是用 gas 买时间。</span></div>
+	<div class="term"><b>第三步 · 存量搬迁</b><span class="hi">最难的一步，而且没有密码学解法。</span></div>
+</div>
+
+<p>第三步的难点值得说清楚：用户必须在<strong>自己的公钥还没暴露之前</strong>把资产搬到新地址。而"公钥暴露"发生在你第一次从那个地址发出交易时。所以对从未动过的地址，你有一次机会；对已经动过的地址，你已经没有机会了——只能抢在量子计算机可用之前完成搬迁。</p>
+
+<p>这也是为什么第 1 章那张威胁面表格里，"已花费过的 EOA"被标成高风险：它的窗口从第一天就开着，而且只会越来越短。</p>
+
+<h2 data-n="8.5">回到那个 7 856</h2>
+
+<p>最后回头看一眼我们走过的路。</p>
+
+<p>我们从"只剩一个哈希函数"这个约束出发，用 8 KB 的 Lamport 换来了不可伪造，用哈希链把它压到 2 KB，用 Merkle 树换来了容量却欠下状态，最后用种子、随机数和超树把状态彻底还清。得到的 7 856 字节不是工程妥协的产物——它是<strong>在"不信任何结构"这个前提下，所能做到的接近极限的答案</strong>。</p>
+
+<p>而你手里的 64 字节 ECDSA，是一份用"信任一个精巧的代数结构"换来的贷款。Shor 算法做的事情，是宣布这份贷款在某个时间点到期。</p>
+
+<div class="pull">后量子迁移的本质，不是把 64 变成 2 420，而是<strong>决定你要为下一份合同付什么价</strong>：用字节付，还是用假设付。</div>
+
+<p>两条路都通向"抗量子"。区别只在于，二十年后当有人问"你为什么选它"的时候，你的回答是"因为它便宜"，还是"因为它只依赖哈希"。</p>
+
+<script>
+(function(){
+  var sig = document.getElementById("sig"), ver = document.getElementById("ver");
+  if (!sig || !ver) return;
+  var bpc = 40, ECDSA_BYTES = 65, ECRECOVER = 3000;
+  var oSig = document.getElementById("sigv"), oVer = document.getElementById("verv");
+  var oData = document.getElementById("o-data"), oVerC = document.getElementById("o-ver");
+  var oSum = document.getElementById("o-sum"), oX = document.getElementById("o-x");
+  function fmt(n){ return n.toLocaleString("en-US"); }
+  function upd(){
+    var s = +sig.value, v = +ver.value;
+    var data = s * bpc, total = data + v, base = ECDSA_BYTES * bpc + ECRECOVER;
+    oSig.textContent = fmt(s); oVer.textContent = fmt(v);
+    oData.textContent = fmt(data); oVerC.textContent = fmt(v);
+    oSum.textContent = fmt(total);
+    oX.textContent = (Math.round(total / base * 10) / 10) + "\u00d7";
+  }
+  sig.addEventListener("input", upd);
+  ver.addEventListener("input", upd);
+  var chips = document.querySelectorAll(".calc-chips button");
+  Array.prototype.forEach.call(chips, function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(chips, function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); bpc = +b.getAttribute("data-b"); upd();
+    });
+  });
+  upd();
+})();
+</script>

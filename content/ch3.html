@@ -1,0 +1,152 @@
+<div class="eyebrow">第二部 · 第四章</div>
+<h1>Winternitz：哈希链<em>就是计数器</em></h1>
+
+<p class="lede">Lamport 的浪费在于：它把每个比特位都当成"二选一"，而一次哈希能携带的信息远不止一比特。Winternitz 的观察只有一句话——<strong>既然哈希是单向的，那它天然就是一个只能往前的计数器</strong>。把"位置"当签名，8 KB 就变成 2 KB。</p>
+
+<h2 data-n="4.1">从"比特"升级到"数字"</h2>
+
+<p>回顾 Lamport：摘要的每一位，配两个秘密，签的时候交出一个。一个比特 = 32 字节的签名。</p>
+
+<p>现在换一个单位。把摘要切成若干<strong>数字</strong>（digit），每个数字取值 <span class="m">0 … w−1</span>。选 <span class="m">w = 16</span>，每个数字就正好是一个十六进制位，一个字节的摘要切成两个数字。对 <span class="m">n = 32</span> 字节的摘要：</p>
+
+<div class="eq">
+	32 字节 = 256 比特 = <span class="hl">64 个十六进制数字</span>
+	<span class="sm">也就是说，"一个 32 字节摘要的十六进制写法"本身就是签名结构的索引——不是类比，是同一串东西。</span>
+</div>
+
+<p>如果每个数字也用"二选一"的办法，一个十六进制数字要 4 组密钥对，反而更糟。真正的技巧在下一步。</p>
+
+<h2 data-n="4.2">一条链，一个数字</h2>
+
+<p>为每个数字位置准备<strong>一个</strong>秘密 <span class="m">sk</span>，然后把它反复哈希：</p>
+
+<div class="eq">
+	chain(x, j) = H<sup>j</sup>(x) = H(H(⋯H(x))) &nbsp;&nbsp;<span class="sm">j 次</span><br>
+	<span class="hl">sk</span> = chain(·, 0) &nbsp;→&nbsp; <span class="hl">pk</span> = chain(·, 15)
+</div>
+
+<p>公钥是这个数字位置的<strong>链尾</strong>（第 15 格）。签名是<strong>走到第 <span class="m">d</span> 格停下来</strong>的那个中间值——其中 <span class="m">d</span> 就是消息在这个位置上的数字。验证者拿走这个中间值，再哈希 <span class="m">15 − d</span> 次，看是不是链尾。</p>
+
+<figure class="fig" data-steps="6" data-label="图 4.1"
+        data-claim="把哈希链的「位置」当成数字。签 d = 9 就是交出第 9 格的值——代价是右边 6 格也一并送出去。">
+<!--FIG:chain-->
+</figure>
+
+<div class="note"><span class="t">先约定一个词</span>
+<p>从这一章起，"<b>链</b>"专指<b>哈希链</b>（一个值反复哈希得到的链条），不是区块链。区块链在第七、八章才出场，那时会写全"区块链"或"链上"。</p>
+</div>
+
+<p>这就是它取代 Lamport 的原因：<strong>一位的信息量从 1 比特变成 4 比特，代价仍然是 32 字节</strong>。同一个秘密现在能"证明"一个 0–15 的数，而不是是/否。</p>
+
+<div class="part">
+  <div class="part-h"><b>WOTS⁺</b><span>Winternitz One-Time Signature <em>Plus</em></span><i>一次性签名原语</i></div>
+  <dl>
+    <dt>是什么</dt><dd>把"比特"换成"数字"、用<b>哈希链的位置</b>承载签名的一次性方案。Lamport 的压缩版。</dd>
+    <dt>为什么</dt><dd>Lamport 一个比特要占 32 字节；WOTS⁺ 用一个 0–15 的数字只花一份。<b>8 192 B → 2 144 B</b>。</dd>
+    <dt>多大</dt><dd><span class="mono">len = 67</span> 条链 × 32 B：签名 2 144 B，公钥同样 2 144 B（可压成 2n 的种子）。签/验约 500 次哈希。</dd>
+    <dt>接口</dt><dd>向下：它自己只用一次，是 XMSS / SLH-DSA 里<b>每一片叶子</b>的密钥。向上：只签一段 n 字节的摘要。</dd>
+    <dt>那个 +</dt><dd>不是营销词。它是把<b>裸哈希</b>换成<b>带密钥的哈希（bitmask）</b>，安全假设从"抗碰撞"降到"第二原像/PRF"，证明的界也更紧——这正是它能安全地撑起几百万棵子树的原因。</dd>
+  </dl>
+</div>
+
+<h2 data-n="4.3">但链只能往前走</h2>
+
+<p>上图的最后一步暴露了一个新漏洞。假设你签了 <span class="m">d = 9</span>，把第 9 格交出去了。攻击者现在<strong>顺着链再哈希几次</strong>，就得到了第 10、11、…、15 格——这些恰好是数字 10 到 15 的合法签名。</p>
+
+<p>也就是说：<strong>一个签名自动成为所有"更大数字"的签名</strong>。攻击者不需要伪造，只需要换一条消息，让它的摘要在这个位置上取一个更大的数字。</p>
+
+<div class="note warn"><span class="t">这是 Lamport 没有的问题</span>
+<p>在 Lamport 里，一个比特位只有两把密钥，交出其中一把对另一把毫无帮助。在 Winternitz 里，所有"格子"在同一条哈希链上，交出第 9 格就等于把后面 6 格一起送了。</p>
+<p>这个方向的攻击有一个物理的名字：<em>往前走很便宜，往回走要破解哈希</em>。所以要堵住它，就得让攻击者<strong>必须往回走一次</strong>。</p>
+</div>
+
+<h2 data-n="4.4">校验和：逼攻击者往回走一步</h2>
+
+<p>"逼他往回走"这句话值得慢一点讲。校验和不是先去猜攻击者会做什么、再补一个洞；它是先把<strong>攻击者手里能造出哪些东西</strong>算清楚，然后证明那份清单里没有一份伪造品。</p>
+
+<h3>① 他手里有什么</h3>
+
+<p>一条消息 <span class="m">m</span> 的签名，是 67 条哈希链上各一个"位置"。对每一条链，他都能<strong>继续往前哈希</strong>，得到更靠后的任意位置——这很便宜。要往回走一步，就得对已知的值求哈希的原像。</p>
+
+<p>这不是"容易"与"难"的程度差别，是<strong>"免费"与"不可能"</strong>的性质差别。整个设计就架在这个不对称上。</p>
+
+<h3>② 他想要什么</h3>
+
+<p>让<em>另一条</em>消息 <span class="m">m*</span> 的签名也成立。这里有一个他绕不开的约束：<span class="m">m*</span> 的那 67 个位置由 <span class="m">m*</span> 的摘要决定，<strong>他没得挑</strong>。</p>
+
+<p>所以他的策略只能是：找一条 <span class="m">m*</span>，使它的每一位数字<strong>都不小于</strong> <span class="m">m</span> 的对应位。这样每一处都只需要往前走。</p>
+
+<div class="note warn"><span class="t">没有校验和时，他会成功</span>
+<p>随机试一条消息，它的 64 位数字逐位都不小于原签名的概率约为 <span class="m">0.53⁶⁴ ≈ 2⁻⁵⁸</span>。也就是试约 <span class="m">2⁵⁸</span> 条消息就能找到一条可伪造的——对 128 位安全等级来说，这是灾难。</p>
+</div>
+
+<h3>③ 校验和锁死的是"总和"</h3>
+
+<p>追加 3 个数字，让所有数字之和成为一个与消息无关的常数：</p>
+
+<div class="eq">
+	Σ d<sub>i</sub> + c = 15 × 64 = <span class="hl">960</span>
+	<span class="sm">其中 c = Σ(15 − dᵢ)。因为要连 c 一起签，签名对象从 64 个数字变成 64 + 3 = 67 个</span>
+</div>
+
+<p>现在把他的处境代数化。他想让 64 个消息数字都不变小，那它们的和只能 <span class="m">≥</span> 原来的和；由上面这个恒等式，<span class="m">c</span> 就必然 <span class="m">≤</span> 原来的 <span class="m">c</span>。</p>
+
+<p>于是问题收窄成一句话：<strong>一个更小的数，它的每一位会不会都不小于原来的每一位？</strong></p>
+
+<div class="pull">不会。<strong>在它最高的那一处不同上，必定有一位更小。</strong></div>
+
+<p>这就是全部的机关。举个例子，<span class="m">c</span> 从 <span class="mono">0x130</span> 掉到 <span class="mono">0x12F</span>：</p>
+
+<figure class="fig" data-steps="6" data-label="图 4.2"
+        data-claim="一个更小的数，在它最高的那处不同上必定有一位更小。校验和就是靠这一点把他逼回去的。">
+<!--FIG:checksum-->
+</figure>
+
+<p>第三位 <span class="mono">0 → F</span> 变大了：攻击者往前走几步就能做到，<strong>没问题</strong>。<br>
+第二位 <span class="mono">3 → 2</span> 变小了：他必须在这条哈希链上<strong>往回走一步</strong>，也就是求哈希的原像。</p>
+
+<p>而这三条校验和链，和 64 条消息链在物理上是同一种东西——都是哈希链，都没有逆运算。所以那一步他走不了。</p>
+
+<div class="note chain"><span class="t">收口：如果他连"一位变小"都躲过了呢</span>
+<p>那意味着 67 位全都不变。于是最终的 <span class="m">c</span> 也不变，两个摘要完全相同——所谓"伪造"的那条消息，其实<strong>就是原来的消息</strong>。</p>
+<p>所以校验和不是错误检测码，它做的事更彻底：<strong>在一次签名的前提下</strong>，把攻击者的可能性从"很多条更大的消息"精确地压到"零条"。注意这一步论证里<strong>没有任何概率</strong>——它是一个矛盾证明。</p>
+</div>
+
+<div class="note warn"><span class="t">但这个"不可能"有一个前提：只签了一次</span>
+<p>一旦攻击者能拿到同一把密钥的第二条签名，他会做一件很自然的事：<strong>逐条链记下自己见过的<em>最小</em>位置</strong>——包括那三条校验和链。因为从最小的位置出发，他能走到该链上任何更靠后的地方。</p>
+<p>把 <span class="m">q</span> 条签名的 64 个消息数字记作 <span class="m">d<sup>(1)</sup>, …, d<sup>(q)</sup></span>，逐位取下界 <span class="m">M<sub>i</sub> = min<sub>j</sub> d<sub>i</sub><sup>(j)</sup></span>；三条校验和同样逐位取下界，记为 <span class="m">K</span>。那么他能伪造的消息，恰好是那些"每一位都 ≥ <span class="m">M</span>、且校验和每一位都 ≥ <span class="m">K</span>"的消息。</p>
+<p>用总和恒等式看这件事。伪造要求 <span class="m">Σe ≤ 960 − K</span>，而 <span class="m">e ≥ M</span> 又要求 <span class="m">Σe ≥ ΣM</span>。所以总和必须落在窗口 <span class="m">ΣM ≤ Σe ≤ 960 − K</span>，空隙 = <strong>960 − K − ΣM</strong>：</p>
+<p><span class="m">q = 1</span> 时空隙<strong>恰好等于 0</strong>（因为 <span class="m">K = 960 − Σd</span>）——这就是上面那个矛盾。<span class="m">q ≥ 2</span> 时空隙张开，而且至少张开到 <span class="m">max<sub>j</sub> Σd<sup>(j)</sup> − min<sub>j</sub> Σd<sup>(j)</sup></span>：两条签名的数字和只要不同，就有多少张多少。</p>
+<p>空隙 ≥ 0 是<strong>必要</strong>条件，不是充分条件——他还得再搜一条落进这个区域的消息。但这已经说明：校验和不是"无论怎么用都安全"的机制，它把<strong>单次使用</strong>掐成一个等式，而把重复使用的代价变成一步一步的、可量化的退化。</p>
+</div>
+
+<p>代价是多少？多 3 条链 × 32 字节 = <strong>96 字节</strong>。用 96 字节买下一个不含概率的归谬——这是整部材料里性价比最高的一处设计。</p>
+
+<p>为什么是 3 个数字？因为 <span class="m">c</span> 的最大值是 <span class="m">64 × 15 = 960</span>，而 <span class="m">16³ = 4096 > 960</span>，3 位十六进制刚好装得下。这个数也是推出来的，不是定的：<span class="m">len₂ = ⌊log<sub>w</sub>(len₁·(w−1))⌋ + 1</span>。</p>
+
+<h2 data-n="4.5">尺寸账：8 KB → 2 KB</h2>
+
+<p>把 WOTS+ 的签名摊开算（<span class="m">n = 32</span>）：</p>
+
+<div class="tw">
+<table>
+<caption>WOTS+ 的三段长度（n = 32，即 <span class="mono">8n/lg_w</span> 用字节算）</caption>
+<thead><tr><th class="num">w</th><th class="num">len₁</th><th class="num">len₂</th><th class="num">链数 len</th><th class="num">签名</th><th class="num">签/验哈希次数</th></tr></thead>
+<tbody>
+<tr><td class="num">4</td><td class="num">128</td><td class="num">5</td><td class="num">133</td><td class="num">4 256 B</td><td class="num">≈ 200</td></tr>
+<tr><td class="num">16</td><td class="num">64</td><td class="num">3</td><td class="num">67</td><td class="num hi">2 144 B</td><td class="num">≈ 500</td></tr>
+<tr><td class="num">256</td><td class="num">32</td><td class="num">2</td><td class="num">34</td><td class="num">1 088 B</td><td class="num">≈ 4 300</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>表里藏着一条完整的工程权衡曲线：<strong><span class="m">w</span> 越大，链数越少、签名越短，但每条链要走的步数越多，计算量线性上升</strong>。FIPS 205 把 <span class="m">lg<sub>w</sub> = 4</span> 钉死，就是在 2 144 字节和约 500 次哈希之间取了那个甜点——它同时还是"一个十六进制位"这个人类可读的单位。</p>
+
+<p>对比 Lamport 的 8 192 字节，WOTS+ 用 <strong>2 144 字节</strong>做到了同样的事，压缩 3.8 倍。验签只多花几百次哈希，几乎免费。</p>
+
+<div class="note key"><span class="t">到目前为止的进展</span>
+<p>签名 8 192 B → <strong>2 144 B</strong>。公钥仍然很大（<span class="m">67 × 32 = 2 144</span> 字节），但先别急——下一步会把公钥压成 32 字节。</p>
+<p>而那个更麻烦的债还在：<strong>它仍然只能用一次</strong>。签第二条消息时，凡是新数字比旧数字小的那些链，你都把"攻击者能起点"的下界又往下推了一格——他只需要逐条链记住最小值。多签一次，可达范围就大一圈；这也是为什么第 6 章要把一次签名摊到七层树上，让每把 WOTS⁺ 几乎只被用到一次——"几乎"两个字，那里还会再解释。</p>
+</div>
+
+<p>所以问题变成了：<strong>怎么拥有很多把这样的密钥，而公钥还是很小？</strong>答案是 1979 年 Merkle 给出的那棵树。</p>

@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图集：全部可视化素材 · 后量子签名</title>
+<meta name="description" content="面向区块链工程师的后量子签名可视化教程：Lamport、Winternitz、XMSS、SLH-DSA、ML-DSA。">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-chapter="gallery">
+<div class="wrap">
+<aside class="side">
+  <a class="brand" href="index.html">后量子签名教程<small>面向区块链工程师的可视化长文</small></a>
+  <nav><ol></ol><div class="sect">第一部 · 问题的形状</div><ol><li><a href="ch0.html" data-ch="ch0">为什么是现在</a></li><li><a href="ch1.html" data-ch="ch1">签名的最小骨架</a></li></ol><div class="sect">第二部 · 只信哈希</div><ol><li><a href="ch2.html" data-ch="ch2">Lamport：拆到比特</a></li><li><a href="ch3.html" data-ch="ch3">Winternitz：哈希链</a></li><li><a href="ch4.html" data-ch="ch4">树与状态的诅咒</a></li><li><a href="ch5.html" data-ch="ch5">SLH-DSA：超树</a></li></ol><div class="sect">第三部 · 另一条路</div><ol><li><a href="ch6.html" data-ch="ch6">ML-DSA：另一个宇宙</a></li><li><a href="ch7.html" data-ch="ch7">决策矩阵</a></li></ol><div class="sect">附录</div><ol class="appendix"><li><a href="glossary.html" data-ch="glossary">术语表</a></li><li><a href="gallery.html" data-ch="gallery" class="here">图集 · 全部素材</a></li></ol></nav></aside>
+<main class="main">
+<article>
+<div class="eyebrow">附录</div>
+<h1>图集：<em>全部可视化素材</em></h1>
+<p class="lede">这一套图是后续视频化的分镜底稿。每张都是独立 SVG（<span class="mono">figures/*.svg</span>），可单独取出放进动画工程；这里连成一片，方便一次看完全部。</p>
+<p>每张图默认停在<strong>完整形态</strong>。点「从头播放」可以看它怎么一层层长出来——<strong>那个顺序就是将来视频的分镜顺序</strong>。</p>
+<h3 class="gal-h" style="margin-top:2.6em">图 1.1　<span class="mono">ch0 · sizes.svg</span></h3>
+<figure class="fig" data-steps="4" id="fig-sizes">
+  <div class="fig-head"><span class="fig-label">图 1.1</span><span class="fig-claim">三个数字：64 字节、2 420 字节、7 856 字节。它们不是实现差异，而是三种设计哲学的指纹。</span></div>
+  <div class="fig-body"><svg id="f-sizes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="400" fill="#0e131c"/>
+
+  <!-- ============ 坐标轴：log 刻度 ============ -->
+  <g>
+    <line x1="342.5" y1="96" x2="342.5" y2="310" stroke="#22303f"/>
+    <line x1="495" y1="96" x2="495" y2="310" stroke="#22303f"/>
+    <line x1="647.5" y1="96" x2="647.5" y2="310" stroke="#22303f"/>
+    <line x1="800" y1="96" x2="800" y2="310" stroke="#22303f"/>
+    <line x1="190" y1="96" x2="190" y2="310" stroke="#2e4054"/>
+
+    <line x1="190" y1="310" x2="800" y2="310" stroke="#2e4054" stroke-width="1.2"/>
+
+    <text x="190" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">10 B</text>
+    <text x="342.5" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">100 B</text>
+    <text x="495" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1 KB</text>
+    <text x="647.5" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">10 KB</text>
+    <text x="800" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">100 KB</text>
+
+    <text x="190" y="84" font-size="11" fill="#7c8da3">横轴：签名字节数（对数刻度，每格 ×10）</text>
+  </g>
+
+  <!-- ============ 第 1 步：现状 ============ -->
+  <g data-at="1" class="lift">
+    <rect x="190" y="112" width="123" height="24" rx="3" fill="#7c8da3" fill-opacity=".3" stroke="#7c8da3" stroke-width="1.4"/>
+    <text x="178" y="120" font-size="12.5" font-weight="600" fill="#dde6f2" text-anchor="end">ECDSA</text>
+    <text x="178" y="134" font-size="10" fill="#7c8da3" text-anchor="end">secp256k1 · 现状</text>
+    <text x="305" y="128" font-size="11" font-weight="600" fill="#a9b8cc" text-anchor="end" font-family="ui-monospace, Menlo, monospace">64 B</text>
+    <rect x="318" y="114" width="272" height="22" fill="#0e131c"/>
+    <text x="327" y="128" font-size="11.5" fill="#a9b8cc">今天：64 字节，一个格子都填不满</text>
+  </g>
+
+  <!-- ============ 第 2 步：格 ============ -->
+  <g data-at="2" class="lift">
+    <rect x="190" y="156" width="363.5" height="22" rx="3" fill="#B181DB" fill-opacity=".3" stroke="#B181DB" stroke-width="1.4"/>
+    <rect x="190" y="186" width="384.3" height="22" rx="3" fill="#B181DB" fill-opacity=".3" stroke="#B181DB" stroke-width="1.4"/>
+    <text x="178" y="171" font-size="12" fill="#dde6f2" text-anchor="end">ML-DSA-44<tspan dx="4" font-size="10" fill="#B181DB">格</tspan></text>
+    <text x="178" y="201" font-size="12" fill="#dde6f2" text-anchor="end">ML-DSA-65<tspan dx="4" font-size="10" fill="#B181DB">格</tspan></text>
+    <text x="545.5" y="172" font-size="11" font-weight="600" fill="#B181DB" text-anchor="end" font-family="ui-monospace, Menlo, monospace">2 420 B</text>
+    <text x="566.3" y="202" font-size="11" font-weight="600" fill="#B181DB" text-anchor="end" font-family="ui-monospace, Menlo, monospace">3 309 B</text>
+    <rect x="582" y="170" width="196" height="22" fill="#0e131c"/>
+    <text x="588" y="185" font-size="11.5" fill="#B181DB">格：2.4–4.6 KB，约 <tspan font-weight="600">38 倍</tspan></text>
+  </g>
+
+  <!-- ============ 第 3 步：哈希 ============ -->
+  <g data-at="3" class="lift">
+    <rect x="190" y="240" width="441.5" height="22" rx="3" fill="#58C4DD" fill-opacity=".3" stroke="#58C4DD" stroke-width="1.4"/>
+    <rect x="190" y="270" width="530" height="22" rx="3" fill="#58C4DD" fill-opacity=".3" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="178" y="255" font-size="12" fill="#dde6f2" text-anchor="end">SLH-DSA-128s<tspan dx="4" font-size="10" fill="#58C4DD">哈希</tspan></text>
+    <text x="178" y="285" font-size="12" fill="#dde6f2" text-anchor="end">SLH-DSA-256s<tspan dx="4" font-size="10" fill="#58C4DD">哈希</tspan></text>
+    <text x="623.5" y="256" font-size="11" font-weight="600" fill="#58C4DD" text-anchor="end" font-family="ui-monospace, Menlo, monospace">7 856 B</text>
+    <text x="712" y="286" font-size="11" font-weight="600" fill="#58C4DD" text-anchor="end" font-family="ui-monospace, Menlo, monospace">29 792 B</text>
+    <rect x="728" y="254" width="212" height="22" fill="#0e131c"/>
+    <text x="734" y="270" font-size="11.5" fill="#58C4DD">哈希：7.9–29.8 KB，约 <tspan font-weight="600">123–465 倍</tspan></text>
+  </g>
+
+  <!-- ============ 第 4 步：结论 ============ -->
+  <g data-at="4" class="lift">
+    <rect x="24" y="16" width="992" height="44" rx="8" fill="rgba(255,216,102,.07)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="43" font-size="13" font-weight="600" fill="#FFD866" text-anchor="middle">尺寸不是细节，它决定了这笔交易能不能上链</text>
+  </g>
+
+  <text x="190" y="358" font-size="10" fill="#7c8da3">数据：FIPS 204（ML-DSA）、FIPS 205（SLH-DSA）标准参数集；ECDSA 按 secp256k1 的 (r, s) 共 64 B 计</text>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 2.1　<span class="mono">ch1 · euf-cma.svg</span></h3>
+<figure class="fig" data-steps="4" id="fig-euf-cma">
+  <div class="fig-head"><span class="fig-label">图 2.1</span><span class="fig-claim">把「不可伪造」写成一个游戏：敌手手握公钥、能无限次索取签名，只要在一条没问过的消息上造出签名就赢。</span></div>
+  <div class="fig-body"><svg id="f-euf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+
+  <rect width="1040" height="420" fill="#0e131c"/>
+
+  <defs>
+    <marker id="ar-euf-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="ar-euf-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FC6255"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="40" font-size="13" font-weight="600" fill="#dde6f2">EUF-CMA：不可伪造是一个游戏</text>
+  <text x="40" y="60" font-size="11" fill="#7c8da3">EUF-CMA = 选择消息攻击下的存在性不可伪造</text>
+
+  <!-- ============ 左：挑战者 ============ -->
+  <rect x="40" y="90" width="252" height="250" rx="10" fill="#121a26" stroke="#58C4DD" stroke-opacity=".55"/>
+  <text x="64" y="118" font-size="13" font-weight="600" fill="#58C4DD">挑战者 Challenger</text>
+  <text x="64" y="137" font-size="10.5" fill="#7c8da3">握着密钥，也负责验证</text>
+
+  <g data-at="1" class="lift">
+    <rect x="64" y="152" width="204" height="46" rx="7" fill="#1c2434" stroke="#F0AC5F" stroke-width="1.3"/>
+    <text x="80" y="172" font-size="12" font-weight="600" fill="#F0AC5F" font-family="ui-monospace, Menlo, monospace">sk</text>
+    <text x="80" y="187" font-size="10" fill="#7c8da3">签名私钥 · 从不外泄</text>
+
+    <rect x="64" y="206" width="204" height="46" rx="7" fill="#131c28" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="80" y="226" font-size="12" font-weight="600" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">pk</text>
+    <text x="80" y="241" font-size="10" fill="#7c8da3">公钥 · 第 1 步交给 A</text>
+  </g>
+
+  <text x="64" y="274" font-size="10.5" fill="#a9b8cc" font-family="ui-monospace, Menlo, monospace">KeyGen() → (sk, pk)</text>
+  <text x="64" y="292" font-size="10.5" fill="#7c8da3">签名用 sk 算，验证用 pk 算</text>
+
+  <g data-at="2" class="lift">
+    <rect x="64" y="306" width="204" height="28" rx="14" fill="rgba(88,196,221,.10)" stroke="#58C4DD" stroke-dasharray="3 3"/>
+    <text x="166" y="324" font-size="10.5" fill="#58C4DD" text-anchor="middle">此处扮演：签名预言机</text>
+  </g>
+
+  <!-- ============ 右：敌手 ============ -->
+  <rect x="748" y="90" width="252" height="250" rx="10" fill="#121a26" stroke="#FC6255" stroke-opacity=".55"/>
+  <text x="772" y="118" font-size="13" font-weight="600" fill="#FC6255">敌手 A</text>
+  <text x="772" y="137" font-size="10.5" fill="#7c8da3">任何多项式时间的算法</text>
+
+  <circle cx="781" cy="166" r="2.5" fill="#58C4DD"/>
+  <text x="791" y="170" font-size="11.5" fill="#a9b8cc">看得见：公钥 pk</text>
+  <circle cx="781" cy="192" r="2.5" fill="#FC6255"/>
+  <text x="791" y="196" font-size="11.5" fill="#a9b8cc">能问：任意多次签名</text>
+  <circle cx="781" cy="218" r="2.5" fill="#F0AC5F"/>
+  <text x="791" y="222" font-size="11.5" fill="#a9b8cc">拿不到：私钥 sk</text>
+
+  <text x="772" y="272" font-size="10.5" fill="#7c8da3">全部信息来源 = pk + 预言机的回答</text>
+
+  <g data-at="3" class="lift">
+    <rect x="772" y="306" width="204" height="28" rx="14" fill="rgba(252,98,85,.10)" stroke="#FC6255" stroke-dasharray="3 3"/>
+    <text x="874" y="324" font-size="10.5" fill="#FC6255" text-anchor="middle">重复旧签名不算赢</text>
+  </g>
+
+  <!-- ============ 中间：游戏的三次交锋 ============ -->
+  <g data-at="1" class="lift">
+    <line x1="300" y1="140" x2="740" y2="140" stroke="#58C4DD" stroke-width="1.6" marker-end="url(#ar-euf-b)"/>
+    <text x="520" y="132" font-size="9.5" fill="#7c8da3" text-anchor="middle" letter-spacing="1">SETUP</text>
+    <text x="520" y="157" font-size="12" fill="#58C4DD" text-anchor="middle">公钥 pk</text>
+  </g>
+
+  <g data-at="2" class="lift">
+    <line x1="740" y1="204" x2="300" y2="204" stroke="#FC6255" stroke-width="1.6" marker-end="url(#ar-euf-r)"/>
+    <text x="520" y="196" font-size="9.5" fill="#7c8da3" text-anchor="middle" letter-spacing="1">SIGNING ORACLE · 查询</text>
+    <text x="520" y="221" font-size="12" fill="#FC6255" text-anchor="middle">帮我签 m₁, m₂, …<tspan dx="8" font-size="10.5" fill="#7c8da3">不限次数</tspan></text>
+
+    <line x1="300" y1="252" x2="740" y2="252" stroke="#58C4DD" stroke-width="1.6" marker-end="url(#ar-euf-b)"/>
+    <text x="520" y="244" font-size="9.5" fill="#7c8da3" text-anchor="middle" letter-spacing="1">SIGNING ORACLE · 应答</text>
+    <text x="520" y="269" font-size="12" fill="#58C4DD" text-anchor="middle">σ₁, σ₂, …</text>
+  </g>
+
+  <g data-at="3" class="lift">
+    <line x1="740" y1="316" x2="300" y2="316" stroke="#FC6255" stroke-width="1.6" marker-end="url(#ar-euf-r)"/>
+    <text x="520" y="308" font-size="9.5" fill="#7c8da3" text-anchor="middle" letter-spacing="1">FORGERY</text>
+    <text x="520" y="333" font-size="12" fill="#FC6255" text-anchor="middle">(m*, σ*)<tspan dx="8" font-size="10.5" fill="#7c8da3">m* 是没问过的新消息</tspan></text>
+  </g>
+
+  <!-- ============ 第 4 步：判定 ============ -->
+  <g data-at="4" class="lift">
+    <rect x="40" y="356" width="960" height="48" rx="8" fill="rgba(255,216,102,.07)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="376" font-size="13" font-weight="600" fill="#FFD866" text-anchor="middle">若 σ* 能通过验证，A 就赢了</text>
+    <text x="520" y="395" font-size="10.5" fill="#FFD866" text-anchor="middle">EUF-CMA = 任何多项式时间的 A 都赢不了这个游戏</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 3.1　<span class="mono">ch2 · bit-anatomy.svg</span></h3>
+<figure class="fig" data-steps="5" id="fig-bit-anatomy">
+  <div class="fig-head"><span class="fig-label">图 3.1</span><span class="fig-claim">一个比特位配两把密钥。签名只交出其中一把——公钥里没有秘密，只有两个哈希值。</span></div>
+  <div class="fig-body"><svg id="f-bit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-bit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="ar-bit-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="400" fill="#0e131c"/>
+
+  <!-- ============ 左：密钥对 ============ -->
+  <rect x="24" y="26" width="452" height="348" rx="10" fill="#121a26" stroke="#22303f"/>
+  <text x="48" y="56" font-size="13" font-weight="600" fill="#dde6f2">① 密钥生成</text>
+  <text x="48" y="76" font-size="11" fill="#7c8da3">对消息摘要的第 i 位而言</text>
+
+  <!-- sk 两个 -->
+  <g data-at="1" class="lift">
+    <rect x="56" y="96" width="182" height="42" rx="7" fill="#1c2434" stroke="#F0AC5F" stroke-width="1.4"/>
+    <text x="147" y="116" font-size="12.5" fill="#F0AC5F" text-anchor="middle" font-weight="600">sk₀⁽ⁱ⁾</text>
+    <text x="147" y="131" font-size="10" fill="#7c8da3" text-anchor="middle">32 字节随机数</text>
+
+    <rect x="266" y="96" width="182" height="42" rx="7" fill="#1c2434" stroke="#F0AC5F" stroke-width="1.4"/>
+    <text x="357" y="116" font-size="12.5" fill="#F0AC5F" text-anchor="middle" font-weight="600">sk₁⁽ⁱ⁾</text>
+    <text x="357" y="131" font-size="10" fill="#7c8da3" text-anchor="middle">32 字节随机数</text>
+  </g>
+
+  <!-- H 箭头 -->
+  <g data-at="2">
+    <line x1="147" y1="138" x2="147" y2="182" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+    <line x1="357" y1="138" x2="357" y2="182" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+    <text x="156" y="166" font-size="11.5" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">H</text>
+    <text x="366" y="166" font-size="11.5" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">H</text>
+  </g>
+
+  <!-- pk 两个 -->
+  <g data-at="2" class="lift">
+    <rect x="56" y="188" width="182" height="42" rx="7" fill="#131c28" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="147" y="208" font-size="12" fill="#58C4DD" text-anchor="middle" font-weight="600">pk₀⁽ⁱ⁾ = H(sk₀⁽ⁱ⁾)</text>
+    <text x="147" y="223" font-size="10" fill="#7c8da3" text-anchor="middle">单向：看不出 sk</text>
+
+    <rect x="266" y="188" width="182" height="42" rx="7" fill="#131c28" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="357" y="208" font-size="12" fill="#58C4DD" text-anchor="middle" font-weight="600">pk₁⁽ⁱ⁾ = H(sk₁⁽ⁱ⁾)</text>
+    <text x="357" y="223" font-size="10" fill="#7c8da3" text-anchor="middle">单向：看不出 sk</text>
+  </g>
+
+  <g data-at="2">
+    <text x="56" y="258" font-size="11" fill="#83C167">公钥里没有秘密，只有两个哈希值。</text>
+    <text x="56" y="276" font-size="11" fill="#7c8da3">全世界都可以拿它来验证，而无法反推。</text>
+  </g>
+
+  <!-- 第 5 步：谁泄露、谁还锁着 -->
+  <g data-at="5">
+    <rect x="56" y="292" width="182" height="30" rx="15" fill="rgba(131,193,103,.10)" stroke="#83C167" stroke-dasharray="3 3"/>
+    <text x="147" y="311" font-size="10.5" fill="#83C167" text-anchor="middle">始终没有离开签名者</text>
+    <rect x="266" y="292" width="182" height="30" rx="15" fill="rgba(255,216,102,.10)" stroke="#FFD866"/>
+    <text x="357" y="311" font-size="10.5" fill="#FFD866" text-anchor="middle">被写进了签名</text>
+  </g>
+
+  <!-- ============ 右：签名与验证 ============ -->
+  <rect x="500" y="26" width="516" height="348" rx="10" fill="#121a26" stroke="#22303f"/>
+  <text x="524" y="56" font-size="13" font-weight="600" fill="#dde6f2">② 签名与验证</text>
+  <text x="524" y="76" font-size="11" fill="#7c8da3">摘要这一位是 1，就只交出 sk₁⁽ⁱ⁾</text>
+
+  <!-- 摘要位 -->
+  <g data-at="3" class="lift">
+    <rect x="524" y="96" width="164" height="46" rx="7" fill="#1a2434" stroke="#8b9bb4"/>
+    <text x="606" y="115" font-size="10" fill="#7c8da3" text-anchor="middle">摘要 d 的第 i 位</text>
+    <text x="606" y="134" font-size="17" fill="#FFD866" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">1</text>
+
+    <line x1="688" y1="119" x2="742" y2="119" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+
+    <rect x="748" y="96" width="244" height="46" rx="7" fill="#1c2434" stroke="#FFD866" stroke-width="1.4"/>
+    <text x="870" y="115" font-size="10.5" fill="#7c8da3" text-anchor="middle">签名 = ( … , 这一项 , … )</text>
+    <text x="870" y="134" font-size="12.5" fill="#FFD866" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, monospace">sig[i] = sk₁⁽ⁱ⁾</text>
+  </g>
+
+  <!-- 验证 -->
+  <g data-at="4" class="lift">
+    <rect x="524" y="188" width="204" height="52" rx="7" fill="#131c28" stroke="#58C4DD"/>
+    <text x="626" y="209" font-size="11.5" fill="#58C4DD" text-anchor="middle" font-weight="600">验证者手算一次</text>
+    <text x="626" y="227" font-size="11.5" fill="#dde6f2" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">H(sig[i]) = ?</text>
+
+    <line x1="736" y1="214" x2="788" y2="214" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+
+    <rect x="794" y="188" width="198" height="52" rx="7" fill="rgba(131,193,103,.08)" stroke="#83C167"/>
+    <text x="893" y="209" font-size="11.5" fill="#83C167" text-anchor="middle" font-weight="600">与 pk₁⁽ⁱ⁾ 比对</text>
+    <text x="893" y="227" font-size="11.5" fill="#83C167" text-anchor="middle">一致 ✓ 接受</text>
+  </g>
+
+  <g data-at="4">
+    <text x="524" y="266" font-size="11" fill="#7c8da3">不一致就拒绝。验证者不需要知道 sk，</text>
+    <text x="524" y="283" font-size="11" fill="#7c8da3">只需要相信「H 是单向的」。</text>
+  </g>
+
+  <!-- 第 5 步结语 -->
+  <g data-at="5">
+    <rect x="524" y="296" width="468" height="42" rx="8" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.4)"/>
+    <text x="758" y="314" font-size="11" fill="#FFD866" text-anchor="middle">一位的秘密只交出 1 个 → 这个位置「用掉了一半」</text>
+    <text x="758" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle">若再用同一个密钥签另一个摘要，某些位会要求另一位秘密</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 3.2　<span class="mono">ch2 · lamport-forge.svg</span></h3>
+<figure class="fig" data-steps="6" id="fig-lamport-forge">
+  <div class="fig-head"><span class="fig-label">图 3.2</span><span class="fig-claim">复用之后，每一对秘密都出现在某一次签名里。看这 8 个格子是怎么被一点点填满的。</span></div>
+  <div class="fig-body"><svg id="f-forge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 452" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="452" fill="#0e131c"/>
+
+  <text x="24" y="34" font-size="12" fill="#7c8da3">一个 4 位摘要的玩具版本（真实是 256 位）。每个位是一对秘密，签一次只交出其中一个。</text>
+
+  <!-- ===== 行标签 ===== -->
+  <text x="24" y="96" font-size="11" fill="#7c8da3">消息 m₁ 摘要</text>
+  <text x="24" y="144" font-size="11" fill="#F0AC5F">0 号秘密</text>
+  <text x="24" y="192" font-size="11" fill="#F0AC5F">1 号秘密</text>
+  <text x="24" y="240" font-size="11" fill="#7c8da3">消息 m₂ 摘要</text>
+
+  <!-- ===== 列标题 ===== -->
+  <text x="295" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 0</text>
+  <text x="467" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 1</text>
+  <text x="639" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 2</text>
+  <text x="811" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 3</text>
+
+  <!-- ===== d1 摘要徽标 ===== -->
+  <g data-at="2">
+    <rect x="220" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="295" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="392" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="467" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="564" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="639" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="736" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="811" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+  </g>
+
+  <!-- ===== 底格：全部未泄露 ===== -->
+  <g stroke="#2e4054" fill="#151d29" stroke-dasharray="4 4">
+    <rect x="220" y="126" width="150" height="34" rx="6"/>
+    <rect x="392" y="126" width="150" height="34" rx="6"/>
+    <rect x="564" y="126" width="150" height="34" rx="6"/>
+    <rect x="736" y="126" width="150" height="34" rx="6"/>
+    <rect x="220" y="174" width="150" height="34" rx="6"/>
+    <rect x="392" y="174" width="150" height="34" rx="6"/>
+    <rect x="564" y="174" width="150" height="34" rx="6"/>
+    <rect x="736" y="174" width="150" height="34" rx="6"/>
+  </g>
+  <g font-size="11.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="295" y="148">sk₀</text><text x="467" y="148">sk₀</text><text x="639" y="148">sk₀</text><text x="811" y="148">sk₀</text>
+    <text x="295" y="196">sk₁</text><text x="467" y="196">sk₁</text><text x="639" y="196">sk₁</text><text x="811" y="196">sk₁</text>
+  </g>
+
+  <!-- ===== 第一次签名交出的 4 个 ===== -->
+  <g data-at="3">
+    <rect x="220" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="295" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="392" y="126" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="467" y="148" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="564" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="639" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="736" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="811" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <text x="902" y="196" font-size="10.5" fill="#F0AC5F">签名 #1</text>
+    <text x="902" y="211" font-size="10" fill="#7c8da3">交出这 4 个</text>
+  </g>
+
+  <!-- ===== d2 摘要徽标 ===== -->
+  <g data-at="4">
+    <rect x="220" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="295" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="392" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="467" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="564" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="639" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="736" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="811" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <text x="902" y="240" font-size="10.5" fill="#FC6255">签名 #2</text>
+  </g>
+
+  <!-- ===== 第二次签名：另外 4 个也补齐 ===== -->
+  <g data-at="4">
+    <rect x="220" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="295" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="392" y="174" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="467" y="196" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="564" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="639" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="736" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="811" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <text x="24" y="272" font-size="11" fill="#FC6255">8 个秘密，全部出现在两条签名里。</text>
+  </g>
+
+  <!-- ===== 伪造 ===== -->
+  <g data-at="5">
+    <rect x="24" y="292" width="992" height="88" rx="9" fill="#121a26" stroke="#2e4054"/>
+    <text x="44" y="316" font-size="11.5" fill="#7c8da3">攻击者现在想伪造一条新消息 m*，摘要 d* = 0 0 1 1：</text>
+    <text x="470" y="316" font-size="11" fill="#7c8da3">需要的 4 个秘密 →</text>
+    <g font-size="11" fill="#83C167" font-family="ui-monospace, Menlo, monospace">
+      <text x="620" y="316">位0: sk₀ ✓</text>
+      <text x="720" y="316">位1: sk₁ ✓</text>
+      <text x="820" y="316">位2: sk₀ ✓</text>
+      <text x="920" y="316">位3: sk₀ ✓</text>
+    </g>
+    <text x="44" y="348" font-size="12" fill="#FC6255">全部命中。从这里开始，<tspan fill="#dde6f2">这个公钥能签出任意消息</tspan>——不需要任何计算，直接抄。</text>
+    <text x="44" y="368" font-size="10.5" fill="#7c8da3">注：真实 256 位摘要要让某两位正好互补需要 2²⁵⁶ 次尝试。但复用的代价是指数级的，见正文。</text>
+  </g>
+
+  <!-- ===== 结论 ===== -->
+  <g data-at="6">
+    <rect x="24" y="396" width="992" height="40" rx="8" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="421" font-size="12.5" fill="#FFD866" text-anchor="middle">Lamport 的正确性证明里，"只用一次"不是一个建议——它是整个证明的前提。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 4.1　<span class="mono">ch3 · chain.svg</span></h3>
+<figure class="fig" data-steps="6" id="fig-chain">
+  <div class="fig-head"><span class="fig-label">图 4.1</span><span class="fig-claim">把哈希链的「位置」当成数字。签 d = 9 就是交出第 9 格的值——代价是右边 6 格也一并送出去。</span></div>
+  <div class="fig-body"><svg id="f-chain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 318" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-chain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="318" fill="#0e131c"/>
+
+  <text x="28" y="34" font-size="12" fill="#7c8da3">一条链 = 同一个值反复哈希 15 次。<tspan fill="#dde6f2">于是"链上的位置"就成了一个 0–15 的数字。</tspan></text>
+
+  <!-- 格子之间的连接 -->
+  <g stroke="#2e4054" stroke-width="1">
+    <line x1="82" y1="98" x2="90" y2="98"/><line x1="144" y1="98" x2="152" y2="98"/>
+    <line x1="206" y1="98" x2="214" y2="98"/><line x1="268" y1="98" x2="276" y2="98"/>
+    <line x1="330" y1="98" x2="338" y2="98"/><line x1="392" y1="98" x2="400" y2="98"/>
+    <line x1="454" y1="98" x2="462" y2="98"/><line x1="516" y1="98" x2="524" y2="98"/>
+    <line x1="578" y1="98" x2="586" y2="98"/><line x1="640" y1="98" x2="648" y2="98"/>
+    <line x1="702" y1="98" x2="710" y2="98"/><line x1="764" y1="98" x2="772" y2="98"/>
+    <line x1="826" y1="98" x2="834" y2="98"/><line x1="888" y1="98" x2="896" y2="98"/>
+    <line x1="950" y1="98" x2="958" y2="98"/>
+  </g>
+
+  <!-- 16 个格子 -->
+  <g fill="#151d29" stroke="#2e4054">
+    <rect x="28"  y="76" width="54" height="44" rx="6"/><rect x="90"  y="76" width="54" height="44" rx="6"/>
+    <rect x="152" y="76" width="54" height="44" rx="6"/><rect x="214" y="76" width="54" height="44" rx="6"/>
+    <rect x="276" y="76" width="54" height="44" rx="6"/><rect x="338" y="76" width="54" height="44" rx="6"/>
+    <rect x="400" y="76" width="54" height="44" rx="6"/><rect x="462" y="76" width="54" height="44" rx="6"/>
+    <rect x="524" y="76" width="54" height="44" rx="6"/><rect x="586" y="76" width="54" height="44" rx="6"/>
+    <rect x="648" y="76" width="54" height="44" rx="6"/><rect x="710" y="76" width="54" height="44" rx="6"/>
+    <rect x="772" y="76" width="54" height="44" rx="6"/><rect x="834" y="76" width="54" height="44" rx="6"/>
+    <rect x="896" y="76" width="54" height="44" rx="6"/><rect x="958" y="76" width="54" height="44" rx="6"/>
+  </g>
+  <g font-size="9.5" fill="#3d4d61" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="55" y="136">0</text><text x="117" y="136">1</text><text x="179" y="136">2</text><text x="241" y="136">3</text>
+    <text x="303" y="136">4</text><text x="365" y="136">5</text><text x="427" y="136">6</text><text x="489" y="136">7</text>
+    <text x="551" y="136">8</text><text x="613" y="136">9</text><text x="675" y="136">10</text><text x="737" y="136">11</text>
+    <text x="799" y="136">12</text><text x="861" y="136">13</text><text x="923" y="136">14</text><text x="985" y="136">15</text>
+  </g>
+  <text x="520" y="58" font-size="10.5" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">每往右一格 = 多做一次哈希 H</text>
+
+  <!-- 第 2 步：起点与终点 -->
+  <g data-at="2">
+    <rect x="28" y="76" width="54" height="44" rx="6" fill="rgba(240,172,95,.14)" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="55" y="103" font-size="10" fill="#F0AC5F" text-anchor="middle">sk</text>
+    <rect x="958" y="76" width="54" height="44" rx="6" fill="rgba(88,196,221,.14)" stroke="#58C4DD" stroke-width="1.6"/>
+    <text x="985" y="103" font-size="10" fill="#58C4DD" text-anchor="middle">pk</text>
+    <text x="28" y="160" font-size="11" fill="#F0AC5F">起点</text>
+    <text x="1012" y="160" font-size="11" fill="#58C4DD" text-anchor="end">终点 = 公钥</text>
+  </g>
+
+  <!-- 第 3 步：签数字 9 -->
+  <g data-at="3">
+    <rect x="586" y="76" width="54" height="44" rx="6" fill="rgba(255,216,102,.16)" stroke="#FFD866" stroke-width="2"/>
+    <text x="613" y="103" font-size="13" fill="#FFD866" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">9</text>
+    <text x="613" y="160" font-size="11" fill="#FFD866" text-anchor="middle">要签的数字 d = 9</text>
+    <text x="613" y="184" font-size="10.5" fill="#FFD866" text-anchor="middle">交出第 9 格的值（秘密再哈希 9 次）</text>
+    
+  </g>
+
+  <!-- 第 3 步：右边全可算 -->
+  <g data-at="4">
+    <g fill="rgba(252,98,85,.10)" stroke="#FC6255" stroke-dasharray="3 3">
+      <rect x="648" y="76" width="54" height="44" rx="6"/><rect x="710" y="76" width="54" height="44" rx="6"/>
+      <rect x="772" y="76" width="54" height="44" rx="6"/><rect x="834" y="76" width="54" height="44" rx="6"/>
+      <rect x="896" y="76" width="54" height="44" rx="6"/><rect x="958" y="76" width="54" height="44" rx="6"/>
+    </g>
+    <text x="808" y="208" font-size="11" fill="#FC6255" text-anchor="middle">右边这 6 格从此任何人都能算出来</text>
+  </g>
+
+  <!-- 第 5 步：验证 -->
+  <g data-at="5">
+    <line x1="648" y1="234" x2="950" y2="234" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-chain)"/>
+    <text x="799" y="228" font-size="10.5" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">验证者：再哈希 15 − 9 = 6 次，看是否等于终点</text>
+  </g>
+
+  <!-- 第 6 步：结论 -->
+  <g data-at="6">
+    <rect x="28" y="254" width="984" height="46" rx="8" fill="rgba(252,98,85,.07)" stroke="rgba(252,98,85,.45)"/>
+    <text x="520" y="274" font-size="12.5" fill="#FC6255" text-anchor="middle">"d = 9 的签名"自动也是 d = 10、11、…、15 的合法签名。</text>
+    <text x="520" y="291" font-size="11" fill="#a9b8cc" text-anchor="middle">攻击者不需要伪造任何东西，只需要宣称一个更大的数字——所以必须给数字加一个"只能变小"的校验位。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 4.2　<span class="mono">ch3 · checksum.svg</span></h3>
+<figure class="fig" data-steps="6" id="fig-checksum">
+  <div class="fig-head"><span class="fig-label">图 4.2</span><span class="fig-claim">一个更小的数，在它最高的那处不同上必定有一位更小。校验和就是靠这一点把他逼回去的。</span></div>
+  <div class="fig-body"><svg id="f-cksum" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 380" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-ck-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FC6255"/>
+    </marker>
+    <marker id="ar-ck-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#83C167"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="380" fill="#0e131c"/>
+
+  <text x="28" y="32" font-size="12" fill="#7c8da3">攻击者只能顺着链往前走。校验和的唯一作用，是<tspan fill="#dde6f2">保证他总有一处不得不往回走</tspan>。</text>
+
+  <!-- ===== 消息数字 ===== -->
+  <text x="40" y="60" font-size="11" fill="#7c8da3">消息数字（真实 64 个）</text>
+  <text x="1012" y="60" font-size="11" fill="#FC6255" text-anchor="end" data-at="3">每条链只能往前推 → 每个数字只能变大</text>
+
+  <g fill="#151d29" stroke="#2e4054">
+    <rect x="40"  y="74" width="70" height="40" rx="6"/><rect x="122" y="74" width="70" height="40" rx="6"/>
+    <rect x="204" y="74" width="70" height="40" rx="6"/><rect x="286" y="74" width="70" height="40" rx="6"/>
+    <rect x="368" y="74" width="70" height="40" rx="6"/><rect x="450" y="74" width="70" height="40" rx="6"/>
+    <rect x="532" y="74" width="70" height="40" rx="6"/>
+  </g>
+  <g font-size="15" fill="#a9b8cc" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="75" y="101">3</text><text x="157" y="101">9</text><text x="239" y="101">1</text>
+    <text x="321" y="101">E</text><text x="403" y="101">7</text><text x="485" y="101">2</text>
+    <text x="567" y="101">B</text>
+  </g>
+  <text x="618" y="101" font-size="12" fill="#3d4d61">⋯ 共 64 个</text>
+
+  <!-- 攻击者改大一位 -->
+  <g data-at="4">
+    <rect x="122" y="74" width="70" height="40" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.8"/>
+    <text x="157" y="101" font-size="15" fill="#F0AC5F" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">A</text>
+    <text x="157" y="135" font-size="11" fill="#F0AC5F" text-anchor="middle">9 → A</text>
+    <text x="157" y="150" font-size="10" fill="#7c8da3" text-anchor="middle">数字 +1</text>
+  </g>
+
+  <!-- ===== 不变量 ===== -->
+  <g data-at="2">
+    <text x="620" y="88" font-size="10.5" fill="#7c8da3">校验和 c = Σ(15 − dᵢ)</text>
+    <text x="620" y="105" font-size="11" fill="#FFD866">于是 Σ dᵢ + c = 15 × 64 = 960</text>
+    <text x="620" y="122" font-size="10.5" fill="#a9b8cc">这个和与消息无关，永远不变</text>
+  </g>
+
+  <!-- ===== 校验和 ===== -->
+  <text x="40" y="194" font-size="11" fill="#7c8da3">追加的校验和（3 个十六进制数字）</text>
+  <g data-at="2">
+    <g fill="#151d29" stroke="#58C4DD">
+      <rect x="40" y="208" width="70" height="40" rx="6"/><rect x="122" y="208" width="70" height="40" rx="6"/>
+      <rect x="204" y="208" width="70" height="40" rx="6"/>
+    </g>
+    <g font-size="15" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+      <text x="75" y="235">1</text><text x="157" y="235">3</text><text x="239" y="235">0</text>
+    </g>
+    <text x="300" y="235" font-size="11.5" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace" data-at="2" data-until="4">= 0x130</text>
+  </g>
+
+  <!-- 校验和随之变小 -->
+  <g data-at="5">
+    <rect x="204" y="208" width="70" height="40" rx="6" fill="#1c2a22" stroke="#83C167" stroke-width="1.8"/>
+    <text x="239" y="235" font-size="15" fill="#83C167" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">F</text>
+    <rect x="122" y="208" width="70" height="40" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.8"/>
+    <text x="157" y="235" font-size="15" fill="#FC6255" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">2</text>
+    <text x="300" y="235" font-size="11.5" fill="#FC6255" font-family="ui-monospace, Menlo, monospace" data-at="5">= 0x12F</text>
+  </g>
+
+  <!-- 借位的两半 -->
+  <g data-at="5">
+    <line x1="157" y1="256" x2="157" y2="272" stroke="#FC6255" stroke-width="1.3" marker-end="url(#ar-ck-r)"/>
+    <text x="157" y="288" font-size="10.5" fill="#FC6255" text-anchor="middle">往回走</text>
+    <text x="157" y="304" font-size="10" fill="#7c8da3" text-anchor="middle">做不到</text>
+
+    <line x1="239" y1="256" x2="239" y2="272" stroke="#83C167" stroke-width="1.3" marker-end="url(#ar-ck-g)"/>
+    <text x="239" y="288" font-size="10.5" fill="#83C167" text-anchor="middle">往前走</text>
+    <text x="239" y="304" font-size="10" fill="#7c8da3" text-anchor="middle">没问题</text>
+  </g>
+
+  <!-- 解释 -->
+  <g data-at="5">
+    <text x="372" y="253" font-size="11.5" fill="#FC6255">第二位 3 → 2：变小了</text>
+    <text x="372" y="272" font-size="11.5" fill="#83C167">第三位 0 → F：变大了</text>
+    <text x="372" y="294" font-size="10.5" fill="#a9b8cc">这是借位：一个更小的数，在它<tspan fill="#dde6f2">最高的那处不同</tspan>上，</text>
+    <text x="372" y="310" font-size="10.5" fill="#a9b8cc">必定有一位更小。攻击者躲不开这条链。</text>
+  </g>
+
+  <!-- 结论 -->
+  <g data-at="6">
+    <rect x="28" y="330" width="984" height="40" rx="8" fill="rgba(88,196,221,.07)" stroke="rgba(88,196,221,.45)"/>
+    <text x="520" y="348" font-size="12" fill="#58C4DD" text-anchor="middle">只签一次时：若 67 位全不变 → 摘要全同 → 他"伪造"的仍是原消息。</text>
+    <text x="520" y="364" font-size="10.5" fill="#7c8da3">所以校验和不是"检测错误"，是把伪造的可能性从"很多条"精确压到"零条"。代价：3 条链 = 96 字节。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 5.1　<span class="mono">ch4 · merkle.svg</span></h3>
+<figure class="fig" data-steps="5" id="fig-merkle">
+  <div class="fig-head"><span class="fig-label">图 5.1</span><span class="fig-claim">2ʰ 把叶子公钥压成一个根。而签名里除了 OTS 签名，还必须带上索引、随机化和一条认证路径。</span></div>
+  <div class="fig-body"><svg id="f-merkle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 416" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="416" fill="#0e131c"/>
+  <text x="30" y="30" font-size="12" fill="#7c8da3">8 把一次性叶子公钥做叶子，一路哈希上去。<tspan fill="#dde6f2">树的根是公钥的核心——不管树多大，它只有一个哈希值。</tspan></text>
+
+  <!-- 边 -->
+  <g stroke="#243244" stroke-width="1.2" fill="none">
+    <path d="M522 86 L292 120 M522 86 L752 120"/>
+    <path d="M292 146 L177 180 M292 146 L407 180 M752 146 L637 180 M752 146 L867 180"/>
+    <path d="M177 206 L120 250 M177 206 L235 250 M407 206 L350 250 M407 206 L465 250"/>
+    <path d="M637 206 L580 250 M637 206 L695 250 M867 206 L810 250 M867 206 L925 250"/>
+  </g>
+
+  <!-- 节点（第 2 步才出现内部节点） -->
+  <g data-at="2" fill="#151d29" stroke="#2e4054">
+    <rect x="490" y="60" width="64" height="26" rx="5"/>
+    <rect x="260" y="120" width="64" height="26" rx="5"/><rect x="720" y="120" width="64" height="26" rx="5"/>
+    <rect x="145" y="180" width="64" height="26" rx="5"/><rect x="375" y="180" width="64" height="26" rx="5"/>
+    <rect x="605" y="180" width="64" height="26" rx="5"/><rect x="835" y="180" width="64" height="26" rx="5"/>
+  </g>
+  <g data-at="2" font-size="10" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="522" y="77">root</text>
+  </g>
+  <g data-at="2" font-size="9" fill="#3d4d61" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="292" y="137">H</text><text x="752" y="137">H</text>
+    <text x="177" y="197">H</text><text x="407" y="197">H</text>
+    <text x="637" y="197">H</text><text x="867" y="197">H</text>
+  </g>
+
+  <!-- 叶子 -->
+  <g fill="#151d29" stroke="#2e4054">
+    <rect x="88" y="250" width="64" height="26" rx="5"/><rect x="203" y="250" width="64" height="26" rx="5"/>
+    <rect x="318" y="250" width="64" height="26" rx="5"/><rect x="433" y="250" width="64" height="26" rx="5"/>
+    <rect x="548" y="250" width="64" height="26" rx="5"/><rect x="663" y="250" width="64" height="26" rx="5"/>
+    <rect x="778" y="250" width="64" height="26" rx="5"/><rect x="893" y="250" width="64" height="26" rx="5"/>
+  </g>
+  <g font-size="10" fill="#a9b8cc" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="120" y="267">pk₀</text><text x="235" y="267">pk₁</text><text x="350" y="267">pk₂</text><text x="465" y="267">pk₃</text>
+    <text x="580" y="267">pk₄</text><text x="695" y="267">pk₅</text><text x="810" y="267">pk₆</text><text x="925" y="267">pk₇</text>
+  </g>
+  <text x="30" y="267" font-size="10.5" fill="#F0AC5F">叶子</text>
+  <text x="30" y="77" font-size="10.5" fill="#58C4DD">根</text>
+
+  <!-- 第 3 步：签第 3 号 -->
+  <g data-at="3">
+    <rect x="433" y="250" width="64" height="26" rx="5" fill="rgba(255,216,102,.16)" stroke="#FFD866" stroke-width="1.8"/>
+    <text x="465" y="267" font-size="10" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">pk₃</text>
+    <text x="465" y="296" font-size="10.5" fill="#FFD866" text-anchor="middle">用上了它</text>
+
+    <!-- 认证路径 -->
+    <rect x="318" y="250" width="64" height="26" rx="5" fill="rgba(255,216,102,.10)" stroke="#FFD866" stroke-dasharray="3 2"/>
+    <rect x="145" y="180" width="64" height="26" rx="5" fill="rgba(255,216,102,.10)" stroke="#FFD866" stroke-dasharray="3 2"/>
+    <rect x="720" y="120" width="64" height="26" rx="5" fill="rgba(255,216,102,.10)" stroke="#FFD866" stroke-dasharray="3 2"/>
+
+    <path d="M465 250 L407 206 M407 206 L292 146 M292 146 L522 86"
+          stroke="#FFD866" stroke-width="1.8" fill="none" stroke-dasharray="5 3"/>
+    <text x="30" y="308" font-size="10.5" fill="#FFD866">认证路径 = 3 个兄弟节点（虚线框），共 96 字节</text>
+  </g>
+
+  <!-- 第 4 步：验证 -->
+  <g data-at="4">
+    <text x="30" y="332" font-size="10.5" fill="#7c8da3">验证：用 WOTS⁺ 签名先算出 pk₃，</text>
+    <text x="30" y="350" font-size="10.5" fill="#7c8da3">再沿途哈希 3 次，看是否等于 root</text>
+  </g>
+
+  <!-- 第 5 步：尺寸与次数 -->
+  <g data-at="5">
+    <rect x="556" y="296" width="456" height="106" rx="8" fill="#121a26" stroke="#2e4054"/>
+    <text x="576" y="316" font-size="11" fill="#a9b8cc">签名 = <tspan fill="#58C4DD">idx</tspan> 4 B + <tspan fill="#58C4DD">r</tspan> 32 B</text>
+    <text x="576" y="334" font-size="11" fill="#a9b8cc">　　　 + WOTS⁺ 签名 2 144 B</text>
+    <text x="576" y="352" font-size="11" fill="#a9b8cc">　　　 + 认证路径 3 × 32 B = 96 B</text>
+    <text x="576" y="378" font-size="11.5" fill="#FFD866">合计 2 276 B，一棵树能签 2³ = 8 次</text>
+    <text x="30" y="368" font-size="10.5" fill="#58C4DD">不放进签名的：公钥（验证者已有）· 叶子公钥（由 OTS 签名重算）</text>
+    <text x="30" y="390" font-size="10.5" fill="#7c8da3">h = 3 只是示意：h = 20 能签 100 万次，代价是建树 2²⁰ 次哈希</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 5.2　<span class="mono">ch4 · verify.svg</span></h3>
+<figure class="fig" data-steps="6" id="fig-verify">
+  <div class="fig-head"><span class="fig-label">图 5.2</span><span class="fig-claim">六步流水线，只有最后一步是「比较」。其余五步全是哈希，没有对照物。</span></div>
+  <div class="fig-body"><svg id="f-verify" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 316" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-vf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="ar-vf-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#83C167"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="316" fill="#0e131c"/>
+
+  <text x="28" y="32" font-size="12" fill="#7c8da3">验证者的流水线：<tspan fill="#dde6f2">全程六步，只有最后一步是"比较"</tspan>。</text>
+
+  <!-- ① OTS 签名 -->
+  <g data-at="1">
+    <rect x="16" y="78" width="152" height="92" rx="9" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="92" y="104" font-size="12" font-weight="600" fill="#58C4DD" text-anchor="middle">OTS 签名</text>
+    <g fill="#58C4DD" opacity=".55">
+      <rect x="52" y="116" width="6" height="20" rx="1"/><rect x="62" y="116" width="6" height="20" rx="1"/>
+      <rect x="72" y="116" width="6" height="20" rx="1"/><rect x="82" y="116" width="6" height="20" rx="1"/>
+      <rect x="92" y="116" width="6" height="20" rx="1"/><rect x="102" y="116" width="6" height="20" rx="1"/>
+      <rect x="112" y="116" width="6" height="20" rx="1"/><rect x="122" y="116" width="6" height="20" rx="1"/>
+    </g>
+    <text x="92" y="156" font-size="10" fill="#7c8da3" text-anchor="middle">67 个值（这里画 8 条）</text>
+  </g>
+
+  <line x1="172" y1="124" x2="206" y2="124" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-vf)" data-at="2"/>
+
+  <!-- ② 往前推 -->
+  <g data-at="2">
+    <rect x="212" y="78" width="176" height="92" rx="9" fill="#121a26" stroke="#2e4054"/>
+    <text x="300" y="102" font-size="12" font-weight="600" fill="#a9b8cc" text-anchor="middle">各自往前推</text>
+    <text x="300" y="122" font-size="13" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">15 − dᵢ 次</text>
+    <text x="300" y="142" font-size="10" fill="#7c8da3" text-anchor="middle">dᵢ 由消息摘要定死</text>
+    <text x="300" y="157" font-size="10" fill="#FC6255" text-anchor="middle">不需要任何参考值</text>
+  </g>
+
+  <line x1="392" y1="124" x2="426" y2="124" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-vf)" data-at="3"/>
+
+  <!-- ③ 链终点 = OTS 公钥 -->
+  <g data-at="3">
+    <rect x="432" y="78" width="176" height="92" rx="9" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="520" y="102" font-size="12" font-weight="600" fill="#58C4DD" text-anchor="middle">67 个链终点</text>
+    <text x="520" y="122" font-size="10.5" fill="#a9b8cc" text-anchor="middle">这就是这把一次性</text>
+    <text x="520" y="138" font-size="10.5" fill="#a9b8cc" text-anchor="middle">公钥的<tspan fill="#FFD866">全部内容</tspan></text>
+    <text x="520" y="157" font-size="10" fill="#7c8da3" text-anchor="middle">不是对上已有的值，是算出来的</text>
+  </g>
+
+  <line x1="612" y1="124" x2="646" y2="124" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-vf)" data-at="4"/>
+
+  <!-- ④ 压缩成叶子 -->
+  <g data-at="4">
+    <rect x="652" y="78" width="160" height="92" rx="9" fill="#121a26" stroke="#B181DB" stroke-width="1.3"/>
+    <text x="732" y="102" font-size="12" font-weight="600" fill="#B181DB" text-anchor="middle">压成一片叶子</text>
+    <text x="732" y="122" font-size="10.5" fill="#a9b8cc" text-anchor="middle">用 PUB.seed 派生的掩码</text>
+    <text x="732" y="138" font-size="10.5" fill="#a9b8cc" text-anchor="middle">把 67 个值压成 1 个</text>
+    <text x="732" y="157" font-size="10" fill="#7c8da3" text-anchor="middle">67 → 1</text>
+  </g>
+
+  <line x1="816" y1="124" x2="850" y2="124" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-vf)" data-at="5"/>
+
+  <!-- ⑤ 爬到根 -->
+  <g data-at="5">
+    <rect x="856" y="78" width="168" height="92" rx="9" fill="#121a26" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="940" y="102" font-size="12" font-weight="600" fill="#58C4DD" text-anchor="middle">沿认证路径爬 h 次</text>
+    <text x="940" y="130" font-size="13" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">→ 根 R′</text>
+    <text x="940" y="150" font-size="10.5" fill="#a9b8cc" text-anchor="middle">与兄弟节点逐层拼接</text>
+    <text x="940" y="163" font-size="10" fill="#7c8da3" text-anchor="middle">每一步都是哈希</text>
+  </g>
+
+  <!-- 比较 -->
+  <g data-at="6">
+    <path d="M940 174 L940 196" stroke="#83C167" stroke-width="1.4" marker-end="url(#ar-vf-g)"/>
+    <rect x="636" y="200" width="388" height="42" rx="9" fill="rgba(131,193,103,.10)" stroke="#83C167" stroke-width="1.5"/>
+    <text x="660" y="219" font-size="11.5" fill="#83C167">整条流水线里<tspan fill="#dde6f2">唯一的一次比较</tspan>：R′ = 公钥里的根？</text>
+    <text x="660" y="235" font-size="10" fill="#7c8da3">对上 → 接受。对不上 → 拒绝。其余五步全是哈希，没有对照物。</text>
+  </g>
+
+  <!-- 说明 -->
+  <g data-at="6">
+    <text x="28" y="216" font-size="11" fill="#a9b8cc">攻击者当然可以乱编 67 个值。</text>
+    <text x="28" y="234" font-size="11" fill="#a9b8cc">推完之后他会落到某个叶子，再爬到某个根 R′。</text>
+    <text x="28" y="252" font-size="11" fill="#FC6255">要让 R′ = 根，就是把哈希撞出来——不可能。</text>
+  </g>
+
+  <g data-at="6">
+    <rect x="28" y="272" width="984" height="34" rx="8" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="294" font-size="11.5" fill="#FFD866" text-anchor="middle">"推到底"不是靠比对找出来的，是靠"该推多少步"算出来的。信任只在树顶锚一次。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 5.3　<span class="mono">ch4 · state.svg</span></h3>
+<figure class="fig" data-steps="5" id="fig-state">
+  <div class="fig-head"><span class="fig-label">图 5.3</span><span class="fig-claim">树要求签名者记住「用到了第几个」。而这个要求，分布式系统给不了。</span></div>
+  <div class="fig-body"><svg id="f-state" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 392" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+
+  <rect width="1040" height="392" fill="#0e131c"/>
+
+  <defs>
+    <marker id="ar-state" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="ar-state-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+    <marker id="ar-state-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FC6255"/>
+    </marker>
+  </defs>
+
+  <!-- ============ 左：签名者与消息 ============ -->
+  <rect x="24" y="26" width="470" height="290" rx="10" fill="#121a26" stroke="#22303f"/>
+  <text x="48" y="50" font-size="13" font-weight="600" fill="#dde6f2">① 签名器与它的索引</text>
+
+  <!-- 第 1 步：一台签名器 -->
+  <rect x="149" y="58" width="220" height="66" rx="7" fill="#18222f" stroke="#58C4DD" stroke-width="1.4"/>
+  <text x="259" y="79" font-size="11.5" fill="#a9b8cc" text-anchor="middle">签名器</text>
+  <text x="259" y="100" font-size="13" font-weight="600" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">counter = 3</text>
+  <text x="259" y="117" font-size="11" fill="#7c8da3" text-anchor="middle">下一个要用叶子 #3</text>
+
+  <!-- 第 2 步：分叉成两份状态 -->
+  <g data-at="2" class="lift">
+    <path d="M259,124 V154 H149 V171" fill="none" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-state)"/>
+    <path d="M259,124 V154 H369 V171" fill="none" stroke="#58C4DD" stroke-width="1.4" marker-end="url(#ar-state)"/>
+    <text x="204" y="147" font-size="11" fill="#a9b8cc" text-anchor="middle">从备份恢复</text>
+    <text x="314" y="147" font-size="11" fill="#a9b8cc" text-anchor="middle">容器被克隆</text>
+
+    <rect x="60" y="172" width="178" height="42" rx="7" fill="#18222f" stroke="#58C4DD" stroke-width="1.2"/>
+    <text x="149" y="190" font-size="11.5" fill="#dde6f2" text-anchor="middle">副本 A</text>
+    <text x="149" y="208" font-size="11" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">counter = 3</text>
+
+    <rect x="280" y="172" width="178" height="42" rx="7" fill="#18222f" stroke="#58C4DD" stroke-width="1.2"/>
+    <text x="369" y="190" font-size="11.5" fill="#dde6f2" text-anchor="middle">副本 B</text>
+    <text x="369" y="208" font-size="11" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">counter = 3</text>
+
+    <text x="259" y="305" font-size="11.5" fill="#FC6255" text-anchor="middle">两个签名者，同一个『下一个索引』</text>
+  </g>
+
+  <!-- 第 3 步：两条消息落到同一个叶子 -->
+  <g data-at="3" class="lift">
+    <rect x="89" y="224" width="120" height="20" rx="10" fill="rgba(88,196,221,.10)" stroke="rgba(88,196,221,.55)"/>
+    <text x="149" y="238" font-size="11" fill="#dde6f2" text-anchor="middle">副本 A 签 <tspan fill="#FFD866" font-family="ui-monospace, Menlo, monospace">m₁</tspan></text>
+    <rect x="309" y="224" width="120" height="20" rx="10" fill="rgba(88,196,221,.10)" stroke="rgba(88,196,221,.55)"/>
+    <text x="369" y="238" font-size="11" fill="#dde6f2" text-anchor="middle">副本 B 签 <tspan fill="#FFD866" font-family="ui-monospace, Menlo, monospace">m₂</tspan></text>
+
+    <path d="M149,244 V250 M369,244 V250 M149,250 H369" fill="none" stroke="#58C4DD" stroke-width="1.2"/>
+    <path d="M259,250 V261" fill="none" stroke="#FFD866" stroke-width="1.2" marker-end="url(#ar-state-y)"/>
+
+    <rect x="199" y="262" width="120" height="28" rx="8" fill="rgba(255,216,102,.12)" stroke="#FFD866" stroke-width="1.6"/>
+    <text x="259" y="280" font-size="12" font-weight="600" fill="#FFD866" text-anchor="middle">叶子<tspan dx="4" font-family="ui-monospace, Menlo, monospace">#3</tspan></text>
+  </g>
+
+  <!-- ============ 右：后果 ============ -->
+  <rect x="512" y="26" width="504" height="290" rx="10" fill="#121a26" stroke="#22303f"/>
+
+  <g data-at="4" class="lift">
+    <text x="536" y="50" font-size="13" font-weight="600" fill="#dde6f2">② 后果：同一条链上的两个位置</text>
+    <text x="536" y="74" font-size="11" fill="#7c8da3">叶子 #3 的 WOTS⁺ 链：位置 0 到 15，每往右一格多哈希一次</text>
+
+    <!-- 两个用到的位置 -->
+    <text x="718.4" y="106" font-size="11" fill="#dde6f2" text-anchor="middle">m₂ 用到</text>
+    <text x="809.6" y="106" font-size="11" fill="#dde6f2" text-anchor="middle">m₁ 用到</text>
+    <line x1="718.4" y1="112" x2="718.4" y2="146" stroke="#a9b8cc" stroke-width="1.2"/>
+    <line x1="809.6" y1="112" x2="809.6" y2="146" stroke="#a9b8cc" stroke-width="1.2"/>
+
+    <!-- 链本体 -->
+    <rect x="536" y="146" width="456" height="16" rx="4" fill="#151d29" stroke="#2e4054"/>
+    <rect x="718.4" y="146" width="273.6" height="16" rx="4" fill="rgba(252,98,85,.18)"/>
+    <g stroke="#3d4d61" stroke-width="1">
+      <line x1="536"   y1="140" x2="536"   y2="168"/>
+      <line x1="566.4" y1="140" x2="566.4" y2="168"/>
+      <line x1="596.8" y1="140" x2="596.8" y2="168"/>
+      <line x1="627.2" y1="140" x2="627.2" y2="168"/>
+      <line x1="657.6" y1="140" x2="657.6" y2="168"/>
+      <line x1="688"   y1="140" x2="688"   y2="168"/>
+    </g>
+    <line x1="718.4" y1="140" x2="718.4" y2="168" stroke="#FC6255" stroke-width="2"/>
+    <g stroke="#FC6255" stroke-width="1.1">
+      <line x1="748.8" y1="140" x2="748.8" y2="168"/>
+      <line x1="779.2" y1="140" x2="779.2" y2="168"/>
+      <line x1="809.6" y1="140" x2="809.6" y2="168"/>
+      <line x1="840"   y1="140" x2="840"   y2="168"/>
+      <line x1="870.4" y1="140" x2="870.4" y2="168"/>
+      <line x1="900.8" y1="140" x2="900.8" y2="168"/>
+      <line x1="931.2" y1="140" x2="931.2" y2="168"/>
+      <line x1="961.6" y1="140" x2="961.6" y2="168"/>
+      <line x1="992"   y1="140" x2="992"   y2="168"/>
+    </g>
+
+    <g font-size="9.5" fill="#7c8da3" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+      <text x="536" y="184">0</text>
+      <text x="992" y="184">15</text>
+    </g>
+    <g font-size="9.5" fill="#FC6255" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+      <text x="718.4" y="184">6</text>
+      <text x="809.6" y="184">9</text>
+    </g>
+
+    <!-- 从 6 起全部暴露 -->
+    <line x1="718.4" y1="201" x2="988" y2="201" stroke="#FC6255" stroke-width="1.2" marker-end="url(#ar-state-r)"/>
+    <text x="855.2" y="219" font-size="11" fill="#FC6255" text-anchor="middle">这一整段从此都能被算出来</text>
+
+    <text x="536" y="242" font-size="11" fill="#a9b8cc">位置 6 的值再哈希 3 次，就得到位置 9 的值</text>
+
+    <rect x="536" y="254" width="456" height="48" rx="8" fill="rgba(252,98,85,.08)" stroke="rgba(252,98,85,.45)"/>
+    <text x="764" y="273" font-size="11.5" fill="#FC6255" text-anchor="middle">同一个叶子的两条签名，等价于两次「一签」——</text>
+    <text x="764" y="291" font-size="11" fill="#FC6255" text-anchor="middle">复用代价与第 4 章完全相同</text>
+  </g>
+
+  <!-- ============ 第 5 步：结论 ============ -->
+  <g data-at="5" class="lift">
+    <rect x="24" y="332" width="992" height="48" rx="8" fill="rgba(255,216,102,.07)" stroke="rgba(255,216,102,.45)"/>
+    <text x="520" y="352" font-size="12.5" fill="#FFD866" text-anchor="middle">有状态签名 + 分布式签名服务 = <tspan fill="#FC6255">索引迟早重复</tspan></text>
+    <text x="520" y="369" font-size="11" fill="#a9b8cc" text-anchor="middle">这不是实现不严谨，是接口设计的必然。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 6.1　<span class="mono">ch5 · hypertree-layers.svg</span></h3>
+<figure class="fig" data-steps="6" id="fig-hypertree-layers">
+  <div class="fig-head"><span class="fig-label">图 6.1</span><span class="fig-claim">示意：几层普通的树靠签名串起来。叶子是 WOTS⁺ 公钥，不是子树的根；顶层根只由顶层自己的叶子算出，下面各层是被签名链承诺的。</span></div>
+  <div class="fig-body"><svg id="f-hyperlayers" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 486" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+    <marker id="ar-hl-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="486" fill="#0e131c"/>
+
+  <text x="20" y="26" font-size="12" fill="#7c8da3">示意图：只画 <tspan font-family="ui-monospace, Menlo, monospace" fill="#dde6f2">3 层、每层 4 片叶子</tspan>。真实 128s 是 7 层、每棵 512 片叶。</text>
+
+  <!-- ============ 顶层 ============ -->
+  <g data-at="1">
+    <rect x="360" y="48" width="40" height="20" rx="4" fill="rgba(255,216,102,.18)" stroke="#FFD866" stroke-width="1.6"/>
+    <text x="380" y="62" font-size="9" fill="#FFD866" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">root</text>
+    <g stroke="#2e4054" stroke-width="1.1" fill="none">
+      <path d="M380 68 L290 98 M380 68 L350 98 M380 68 L410 98 M380 68 L470 98"/>
+    </g>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="272" y="98" width="36" height="18" rx="3"/><rect x="332" y="98" width="36" height="18" rx="3"/>
+      <rect x="392" y="98" width="36" height="18" rx="3"/><rect x="452" y="98" width="36" height="18" rx="3"/>
+    </g>
+    <rect x="392" y="98" width="36" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="660" y="60" font-size="11" fill="#FFD866">第 d−1 层（顶）：只有 1 棵树</text>
+    <text x="660" y="77" font-size="10.5" fill="#a9b8cc">它的根 + 公开种子 = <tspan fill="#dde6f2">公钥</tspan></text>
+    <text x="20" y="60" font-size="10.5" fill="#7c8da3">一棵普通的</text>
+    <text x="20" y="76" font-size="10.5" fill="#7c8da3">Merkle 树</text>
+  </g>
+
+  <!-- ============ 叶子是什么 ============ -->
+  <g data-at="2">
+    <text x="660" y="104" font-size="10.5" fill="#58C4DD">每片叶子 = 一把 WOTS⁺ 公钥</text>
+    <text x="660" y="120" font-size="10" fill="#7c8da3">不是子树的根</text>
+    <text x="660" y="136" font-size="10" fill="#7c8da3">（这一点最容易想反）</text>
+  </g>
+
+  <!-- 第 1 层 -->
+  <g data-at="3">
+    <line x1="410" y1="116" x2="386" y2="172" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-hl)"/>
+    <text x="424" y="148" font-size="10" fill="#FFD866">WOTS⁺ 签名</text>
+    <rect x="360" y="176" width="40" height="20" rx="4" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <g stroke="#2e4054" stroke-width="1.1" fill="none">
+      <path d="M380 196 L290 226 M380 196 L350 226 M380 196 L410 226 M380 196 L470 226"/>
+    </g>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="272" y="226" width="36" height="18" rx="3"/><rect x="332" y="226" width="36" height="18" rx="3"/>
+      <rect x="392" y="226" width="36" height="18" rx="3"/><rect x="452" y="226" width="36" height="18" rx="3"/>
+    </g>
+    <rect x="332" y="226" width="36" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="660" y="180" font-size="11" fill="#58C4DD">中间的每一层：2⁹ … 2⁴⁵ 棵树</text>
+    <text x="660" y="197" font-size="10.5" fill="#a9b8cc">每棵都是同样的结构：叶子是 WOTS⁺</text>
+  </g>
+
+  <!-- 第 0 层 -->
+  <g data-at="4">
+    <line x1="350" y1="244" x2="376" y2="300" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-hl)"/>
+    <text x="240" y="278" font-size="10" fill="#FFD866" text-anchor="end">WOTS⁺ 签名</text>
+    <rect x="360" y="304" width="40" height="20" rx="4" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <g stroke="#2e4054" stroke-width="1.1" fill="none">
+      <path d="M380 324 L290 354 M380 324 L350 354 M380 324 L410 354 M380 324 L470 354"/>
+    </g>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="272" y="354" width="36" height="18" rx="3"/><rect x="332" y="354" width="36" height="18" rx="3"/>
+      <rect x="392" y="354" width="36" height="18" rx="3"/><rect x="452" y="354" width="36" height="18" rx="3"/>
+    </g>
+    <rect x="392" y="354" width="36" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="660" y="308" font-size="11" fill="#58C4DD">第 0 层（最底）：2⁵⁴ 棵树</text>
+    <text x="660" y="325" font-size="10.5" fill="#a9b8cc">2⁵⁴ × 512 叶 = <tspan fill="#dde6f2">2⁶³ 把 WOTS⁺</tspan></text>
+    <text x="660" y="341" font-size="10" fill="#7c8da3">= 2⁶³ 次签名的容量</text>
+  </g>
+
+  <!-- FORS -->
+  <g data-at="5">
+    <line x1="410" y1="372" x2="386" y2="396" stroke="#83C167" stroke-width="1.5" marker-end="url(#ar-hl-b)"/>
+    <rect x="290" y="400" width="180" height="26" rx="6" fill="#131c28" stroke="#83C167" stroke-width="1.3"/>
+    <text x="380" y="417" font-size="10.5" fill="#83C167" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">FORS 公钥（16 B）</text>
+    <text x="484" y="416" font-size="10" fill="#83C167">← 底层签的是它</text>
+    <text x="660" y="414" font-size="10.5" fill="#a9b8cc">第 0 层签的是 FORS 公钥，</text>
+    <text x="660" y="430" font-size="10.5" fill="#a9b8cc">不是用户消息本身</text>
+  </g>
+
+  <!-- 结论 -->
+  <g data-at="6">
+    <rect x="20" y="444" width="1000" height="34" rx="7" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="466" font-size="11.5" fill="#FFD866" text-anchor="middle">根只由顶层那 512 片叶子算出。下面各层不参与计算——它们是被签名链<tspan fill="#dde6f2">间接承诺</tspan>的。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 6.2　<span class="mono">ch5 · sigchain.svg</span></h3>
+<figure class="fig" data-steps="6" id="fig-sigchain">
+  <div class="fig-head"><span class="fig-label">图 6.2</span><span class="fig-claim">第 0 层签 FORS 公钥；之后每层签下层交上来的根，再交一条路径。七层走完，落点必须正好是公钥里的根。</span></div>
+  <div class="fig-body"><svg id="f-sigchain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 476" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-sc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+    <marker id="ar-sc-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="476" fill="#0e131c"/>
+  <text x="24" y="26" font-size="12" fill="#7c8da3">一条签名从下往上走：<tspan fill="#dde6f2">第 0 层签 FORS 公钥；之后每层签下层交来的根，再交一条认证路径</tspan>。</text>
+
+  <!-- M -->
+  <g data-at="1">
+    <rect x="360" y="396" width="320" height="34" rx="7" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="520" y="418" font-size="12" fill="#dde6f2" text-anchor="middle">消息 M</text>
+    <text x="24" y="418" font-size="10.5" fill="#7c8da3">入口</text>
+  </g>
+
+  <!-- FORS -->
+  <g data-at="2">
+    <line x1="520" y1="390" x2="520" y2="348" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-sc)"/>
+    <text x="700" y="368" font-size="10.5" fill="#FFD866">FORS 签名</text>
+    <text x="700" y="384" font-size="10" fill="#7c8da3">k(a+1)n = 2 912 B</text>
+    <rect x="360" y="308" width="320" height="34" rx="7" fill="#151d29" stroke="#B181DB" stroke-width="1.3"/>
+    <text x="520" y="330" font-size="12" fill="#B181DB" text-anchor="middle">FORS 公钥 R<tspan font-size="9" dy="3">F</tspan><tspan dy="-3"> ｜ 16 B</tspan></text>
+    <text x="24" y="330" font-size="10.5" fill="#7c8da3">把消息压成 16 B</text>
+  </g>
+
+  <!-- 层 0 -->
+  <g data-at="3">
+    <line x1="520" y1="302" x2="520" y2="260" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-sc)"/>
+    <text x="700" y="280" font-size="10.5" fill="#FFD866">第 0 层</text>
+    <text x="700" y="296" font-size="10" fill="#7c8da3">WOTS⁺ 560 B + 认证路径 144 B</text>
+    <rect x="360" y="220" width="320" height="34" rx="7" fill="#151d29" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="520" y="242" font-size="12" fill="#58C4DD" text-anchor="middle">R₀ ｜ 16 B</text>
+    <text x="24" y="242" font-size="10.5" fill="#7c8da3">最底层那棵树的根</text>
+  </g>
+
+  <!-- 中间重复 -->
+  <g data-at="4">
+    <line x1="520" y1="214" x2="520" y2="172" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-sc-b)"/>
+    <text x="700" y="192" font-size="10.5" fill="#a9b8cc">每上一层都重复同样的动作</text>
+    <text x="700" y="208" font-size="10" fill="#7c8da3">签下层交来的根 + 交一条路径 = 704 B</text>
+    <rect x="360" y="132" width="320" height="34" rx="7" fill="#121a26" stroke="#2e4054" stroke-dasharray="4 3"/>
+    <text x="520" y="154" font-size="12" fill="#7c8da3" text-anchor="middle">⋯ 还有 d−2 层 ⋯</text>
+  </g>
+
+  <!-- 顶层 -->
+  <g data-at="5">
+    <line x1="520" y1="126" x2="520" y2="84" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-sc)"/>
+    <text x="700" y="104" font-size="10.5" fill="#FFD866">第 d−1 层（顶层）</text>
+    <text x="700" y="120" font-size="10" fill="#7c8da3">签 R<tspan font-size="8.5" dy="3">d−2</tspan><tspan dy="-3"> 的那棵树的根</tspan></text>
+    <rect x="360" y="44" width="320" height="34" rx="7" fill="rgba(255,216,102,.16)" stroke="#FFD866" stroke-width="1.8"/>
+    <text x="520" y="66" font-size="12" fill="#FFD866" text-anchor="middle">公钥里的根（+ 公开种子 = 32 B）</text>
+  </g>
+
+  <!-- 合计 -->
+  <g data-at="6">
+    <rect x="24" y="440" width="992" height="30" rx="7" fill="rgba(88,196,221,.07)" stroke="rgba(88,196,221,.45)"/>
+    <text x="520" y="460" font-size="11" fill="#58C4DD" text-anchor="middle">签名 = R 16 B ＋ FORS 2 912 B ＋ d × 704 B（128s：7 × 704 = 4 928）＝ <tspan font-size="12" fill="#FFD866">7 856 B</tspan></text>
+  </g>
+
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 6.3　<span class="mono">ch5 · hypertree.svg</span></h3>
+<figure class="fig" data-steps="6" id="fig-hypertree">
+  <div class="fig-head"><span class="fig-label">图 6.3</span><span class="fig-claim">装配图：FORS 在底下产出一个 16 字节公钥，超树在上面一层层签它。结构细节见图 6.1，签名链见图 6.2。</span></div>
+  <div class="fig-body"><svg id="f-hyper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 508" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-hy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="508" fill="#0e131c"/>
+  <text x="28" y="26" font-size="12" fill="#7c8da3">真实参数 <tspan font-family="ui-monospace, Menlo, monospace" fill="#dde6f2">d = 7, h′ = 9, k = 14, a = 12</tspan>。示意图里每层只画<b>一棵树、5 片叶子</b>——真实每层有 1 到 2⁵⁴ 棵树；FORS 只画 4 棵。</text>
+
+  <!-- ===== 左侧竖括号：超树 ===== -->
+  <g data-at="2">
+    <path d="M74 330 L64 330 L64 56 L74 56" fill="none" stroke="#2e4054" stroke-width="1.2"/>
+    <text transform="rotate(-90 50 200)" x="50" y="200" font-size="10.5" fill="#58C4DD" text-anchor="middle">超树 d 层</text>
+  </g>
+
+  <!-- ================= 层 d-1 ================= -->
+  <g data-at="5">
+    <rect x="462" y="56" width="40" height="20" rx="4" fill="rgba(255,216,102,.18)" stroke="#FFD866" stroke-width="1.6"/>
+    <g stroke="#243244" stroke-width="1" fill="none">
+      <path d="M482 76 L340 106 M482 76 L410 106 M482 76 L482 106 M482 76 L554 106 M482 76 L624 106"/>
+    </g>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="323" y="106" width="34" height="18" rx="3"/><rect x="393" y="106" width="34" height="18" rx="3"/>
+      <rect x="465" y="106" width="34" height="18" rx="3"/><rect x="537" y="106" width="34" height="18" rx="3"/>
+      <rect x="607" y="106" width="34" height="18" rx="3"/>
+    </g>
+    <rect x="465" y="106" width="34" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="700" y="70" font-size="11" fill="#FFD866">第 d−1 层</text>
+    <text x="700" y="87" font-size="10.5" fill="#a9b8cc">根 + 公开种子 = <tspan fill="#dde6f2">公钥</tspan>，共 32 B</text>
+    <text x="700" y="103" font-size="10" fill="#7c8da3">树高 h′ = 9 → 每层 512 片叶子</text>
+  </g>
+
+  <!-- ================= 层 1 ================= -->
+  <g data-at="4">
+    <rect x="462" y="156" width="40" height="20" rx="4" fill="#151d29" stroke="#58C4DD" stroke-width="1.4"/>
+    <g stroke="#243244" stroke-width="1" fill="none">
+      <path d="M482 176 L340 206 M482 176 L410 206 M482 176 L482 206 M482 176 L554 206 M482 176 L624 206"/>
+    </g>
+    <path d="M482 176 L554 206" stroke="#FFD866" stroke-width="1.7" stroke-dasharray="4 3"/>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="323" y="206" width="34" height="18" rx="3"/><rect x="393" y="206" width="34" height="18" rx="3"/>
+      <rect x="465" y="206" width="34" height="18" rx="3"/><rect x="537" y="206" width="34" height="18" rx="3"/>
+      <rect x="607" y="206" width="34" height="18" rx="3"/>
+    </g>
+    <rect x="537" y="206" width="34" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="700" y="170" font-size="11" fill="#58C4DD">第 1 层</text>
+    <text x="700" y="187" font-size="10.5" fill="#a9b8cc">每层只动用 <tspan fill="#dde6f2">1 片叶子</tspan></text>
+    <text x="700" y="203" font-size="10" fill="#7c8da3">= 1 个 WOTS⁺ 签名 + 1 条认证路径</text>
+  </g>
+
+  <!-- ================= 层 0 ================= -->
+  <g data-at="3">
+    <rect x="462" y="256" width="40" height="20" rx="4" fill="#151d29" stroke="#58C4DD" stroke-width="1.4"/>
+    <g stroke="#243244" stroke-width="1" fill="none">
+      <path d="M482 276 L340 306 M482 276 L410 306 M482 276 L482 306 M482 276 L554 306 M482 276 L624 306"/>
+    </g>
+    <path d="M482 276 L410 306" stroke="#FFD866" stroke-width="1.7" stroke-dasharray="4 3"/>
+    <g fill="#151d29" stroke="#2e4054">
+      <rect x="323" y="306" width="34" height="18" rx="3"/><rect x="393" y="306" width="34" height="18" rx="3"/>
+      <rect x="465" y="306" width="34" height="18" rx="3"/><rect x="537" y="306" width="34" height="18" rx="3"/>
+      <rect x="607" y="306" width="34" height="18" rx="3"/>
+    </g>
+    <rect x="393" y="306" width="34" height="18" rx="3" fill="rgba(255,216,102,.16)" stroke="#FFD866"/>
+    <text x="700" y="270" font-size="11" fill="#58C4DD">第 0 层（最底层）</text>
+    <text x="700" y="287" font-size="10.5" fill="#a9b8cc">它签的对象不是用户消息，</text>
+    <text x="700" y="303" font-size="10.5" fill="#83C167">而是下面的 FORS 公钥</text>
+  </g>
+
+  <!-- 层间箭头 -->
+  <g data-at="5"><line x1="482" y1="128" x2="482" y2="154" stroke="#58C4DD" stroke-width="1.3" marker-end="url(#ar-hy)"/><text x="496" y="146" font-size="10" fill="#FFD866">上层的叶子签 R₁</text></g>
+  <g data-at="4"><line x1="482" y1="228" x2="482" y2="254" stroke="#58C4DD" stroke-width="1.3" marker-end="url(#ar-hy)"/><text x="496" y="246" font-size="10" fill="#FFD866">上层的叶子签 R₀</text></g>
+
+  <!-- ================= FORS 公钥 ================= -->
+  <g data-at="2">
+    <line x1="482" y1="332" x2="482" y2="348" stroke="#58C4DD" stroke-width="1.3" marker-end="url(#ar-hy)"/>
+    <rect x="342" y="352" width="280" height="26" rx="6" fill="#131c28" stroke="#83C167" stroke-width="1.3"/>
+    <text x="482" y="369" font-size="11" fill="#83C167" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">FORS 公钥 = H(14 个根)</text>
+    <text x="640" y="360" font-size="10" fill="#7c8da3">← 喂给第 0 层去签</text>
+  </g>
+
+  <!-- ================= FORS 森林 ================= -->
+  <g data-at="1">
+    <g stroke="#B181DB" stroke-width="1.1" fill="rgba(177,129,219,.07)">
+      <path d="M224 434 L250 400 L276 434 Z"/>
+      <path d="M299 434 L325 400 L351 434 Z"/>
+      <path d="M374 434 L400 400 L426 434 Z"/>
+      <path d="M449 434 L475 400 L501 434 Z"/>
+    </g>
+    <g fill="#B181DB">
+      <circle cx="250" cy="400" r="2.6"/><circle cx="325" cy="400" r="2.6"/>
+      <circle cx="400" cy="400" r="2.6"/><circle cx="475" cy="400" r="2.6"/>
+    </g>
+    <g fill="#4a3a5e">
+      <circle cx="226" cy="434" r="2"/><circle cx="238" cy="434" r="2"/><circle cx="262" cy="434" r="2"/><circle cx="274" cy="434" r="2"/>
+      <circle cx="301" cy="434" r="2"/><circle cx="313" cy="434" r="2"/><circle cx="337" cy="434" r="2"/><circle cx="349" cy="434" r="2"/>
+      <circle cx="376" cy="434" r="2"/><circle cx="388" cy="434" r="2"/><circle cx="412" cy="434" r="2"/><circle cx="424" cy="434" r="2"/>
+      <circle cx="451" cy="434" r="2"/><circle cx="463" cy="434" r="2"/><circle cx="487" cy="434" r="2"/><circle cx="499" cy="434" r="2"/>
+    </g>
+    <circle cx="250" cy="434" r="2.6" fill="#FFD866"/>
+    <circle cx="325" cy="434" r="2.6" fill="#FFD866"/>
+    <circle cx="400" cy="434" r="2.6" fill="#FFD866"/>
+    <circle cx="475" cy="434" r="2.6" fill="#FFD866"/>
+    <text x="520" y="404" font-size="13" fill="#3d4d61">⋯</text>
+    <text x="545" y="404" font-size="10.5" fill="#a9b8cc">共 k = 14 棵，每棵高 a = 12</text>
+    <text x="545" y="422" font-size="10" fill="#7c8da3">各有一片叶子被摘要选中 → 14 条认证路径</text>
+    <text x="200" y="458" font-size="10.5" fill="#B181DB">FORS：摘要切成 14 段，每段在一棵树里挑一片叶子</text>
+    <path d="M164 452 L150 452 L150 392 L164 392" fill="none" stroke="#2e4054" stroke-width="1.2"/>
+    <text transform="rotate(-90 140 420)" x="140" y="420" font-size="10.5" fill="#B181DB" text-anchor="middle">FORS</text>
+  </g>
+
+  <!-- ================= 结论 ================= -->
+  <g data-at="6">
+    <rect x="28" y="470" width="984" height="34" rx="7" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="492" font-size="12" fill="#FFD866" text-anchor="middle">一个签名 = 14 片 FORS 叶子 + 14 条路径 + d 段（WOTS⁺ 签名 + 认证路径）。全程没有一个需要"记住"的计数器。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure><h3 class="gal-h" style="margin-top:2.6em">图 7.1　<span class="mono">ch6 · reject.svg</span></h3>
+<figure class="fig" data-steps="6" id="fig-reject">
+  <div class="fig-head"><span class="fig-label">图 7.1</span><span class="fig-claim">z = y + c·s₁ 的取值区间会跟着 s₁ 平移，平移量就是泄露。解决办法：不合格的签名直接扔掉。</span></div>
+  <div class="fig-body"><svg id="f-reject" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 408" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-rj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="408" fill="#0e131c"/>
+  <text x="28" y="28" font-size="12" fill="#7c8da3">一维示意：真实世界里 y、z、s₁ 都是 256 维向量，但"为什么必须拒绝"在一维就看得很清楚。</text>
+
+  <!-- 主轴：120 = −γ₁，525 = 0，930 = +γ₁ -->
+  <line x1="120" y1="88" x2="930" y2="88" stroke="#2e4054" stroke-width="1.4"/>
+  <line x1="120" y1="82" x2="120" y2="94" stroke="#2e4054"/><line x1="930" y1="82" x2="930" y2="94" stroke="#2e4054"/>
+  <line x1="525" y1="82" x2="525" y2="94" stroke="#2e4054"/>
+  <text x="120" y="76" font-size="10" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">−γ₁</text>
+  <text x="525" y="76" font-size="10" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+  <text x="930" y="76" font-size="10" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">+γ₁</text>
+
+  <!-- 第 1 步：y -->
+  <g data-at="1">
+    <circle cx="700" cy="88" r="6" fill="#58C4DD"/>
+    <text x="700" y="110" font-size="10.5" fill="#58C4DD" text-anchor="middle">y 在这一段里均匀抽取</text>
+  </g>
+
+  <!-- 第 2 步：z = y + c·s1 -->
+  <g data-at="2">
+    <line x1="706" y1="88" x2="726" y2="88" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-rj)"/>
+    <circle cx="732" cy="88" r="6" fill="#FFD866"/>
+    <text x="748" y="84" font-size="10.5" fill="#FFD866">z = y + c·s₁</text>
+    <text x="748" y="70" font-size="10" fill="#7c8da3">平移量很小，量级 β = τ·η</text>
+  </g>
+
+  <!-- 第 3 步：分布区间随 s₁ 平移 -->
+  <g data-at="3">
+    <text x="120" y="132" font-size="10.5" fill="#a9b8cc">不做处理时，z 的分布区间会整体跟着 s₁ 平移：</text>
+    <rect x="120" y="142" width="810" height="15" rx="3" fill="rgba(88,196,221,.28)" stroke="#58C4DD"/>
+    <text x="938" y="154" font-size="10" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">s₁ = a</text>
+    <rect x="136" y="163" width="810" height="15" rx="3" fill="rgba(240,172,95,.28)" stroke="#F0AC5F"/>
+    <text x="954" y="175" font-size="10" fill="#F0AC5F" font-family="ui-monospace, Menlo, monospace">s₁ = b</text>
+    <line x1="930" y1="136" x2="930" y2="184" stroke="#FC6255" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="120" y="198" font-size="10.5" fill="#FC6255">两条边界错开的那一点点，就是 s₁ 泄露出来的信息</text>
+  </g>
+
+  <!-- 第 4 步：拒绝区间 -->
+  <g data-at="4">
+    <rect x="136" y="218" width="778" height="16" rx="3" fill="rgba(131,193,103,.16)" stroke="#83C167" stroke-dasharray="4 3"/>
+    <rect x="136" y="218" width="16" height="16" rx="3" fill="rgba(252,98,85,.25)" stroke="#FC6255"/>
+    <rect x="898" y="218" width="16" height="16" rx="3" fill="rgba(252,98,85,.25)" stroke="#FC6255"/>
+    <text x="525" y="230" font-size="10" fill="#83C167" text-anchor="middle">接受区间：|z| ≤ γ₁ − β</text>
+    <text x="144" y="252" font-size="10" fill="#FC6255" text-anchor="middle">拒绝</text>
+    <text x="906" y="252" font-size="10" fill="#FC6255" text-anchor="middle">拒绝</text>
+    <text x="525" y="252" font-size="10.5" fill="#a9b8cc" text-anchor="middle">掉出去就整条作废，换一个新的 y 从头再来</text>
+  </g>
+
+  <!-- 第 5 步：拒绝后分布一致 -->
+  <g data-at="5">
+    <text x="120" y="284" font-size="10.5" fill="#83C167">拒绝之后，两条分布完全重合：</text>
+    <rect x="136" y="294" width="778" height="16" rx="3" fill="rgba(88,196,221,.30)" stroke="#58C4DD"/>
+    <rect x="136" y="294" width="778" height="16" rx="3" fill="none" stroke="#F0AC5F" stroke-dasharray="5 4"/>
+    <text x="525" y="332" font-size="11" fill="#83C167" text-anchor="middle">攻击者拿到的 z 里<tspan fill="#dde6f2">不含 s₁ 的任何信息</tspan></text>
+    <text x="525" y="350" font-size="10" fill="#7c8da3" text-anchor="middle">这就是拒绝采样（rejection sampling）：牺牲重试次数，换来"签名不泄露密钥"</text>
+  </g>
+
+  <!-- 结论 -->
+  <g data-at="6">
+    <rect x="28" y="366" width="984" height="34" rx="7" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="388" font-size="11.5" fill="#FFD866" text-anchor="middle">签名者平均要重来约 4 次。"签一次"其实是"抽一次，通过了才算"。</text>
+  </g>
+</svg></div>
+  <div class="fig-ctrl"></div>
+</figure>
+<nav class="pager"><a class="prev" href="glossary.html"><span class="dir">← 上一章</span><span class="ttl">术语表：每个词只用一个意思</span></a></nav>
+</article>
+</main>
+</div>
+<script src="assets/fig.js"></script>
+</body>
+</html>

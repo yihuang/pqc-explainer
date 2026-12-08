@@ -1,0 +1,171 @@
+<div class="eyebrow">第二部 · 第五章</div>
+<h1>Merkle 树与<em>状态的诅咒</em></h1>
+
+<p class="lede">WOTS⁺ 只剩一个毛病：一次一签。表面上看这只是个"要准备很多把密钥"的量的问题。1979 年 Merkle 给出了答案——用一棵树把 <span class="m">2ʰ</span> 个<b>叶子公钥</b>压成一个根。但这一章真正要讲的，是一笔当时没人预料到的账：<strong>树把"一次"变成了"很多次"，却把"无状态"变成了"有状态"</strong>。</p>
+
+<h2 data-n="5.1">从一把密钥到一片叶子</h2>
+
+<p>假设你准备了 <span class="m">2ʰ</span> 把 WOTS⁺ 公钥。每把都能签一次，总共能签 <span class="m">2ʰ</span> 次。现在的问题只是：<strong>怎么让全世界只记住一个 32 字节的根</strong>，而不是 <span class="m">2ʰ × 2 144</span> 字节。
+
+<div class="note"><span class="t">两个容易混的"公钥"，先定下叫法</span>
+<p><b>叶子公钥</b>：一片叶子上那套 <span class="m">len = 67</span> 条链的终点，2 144 字节。每片叶子一把。</p>
+<p><b>方案公钥</b>：整棵树的根 + 公开种子（XMSS 是 64 字节，SLH-DSA 128s 是 32 字节）。全世界只需要记住这一个。</p>
+</div></p>
+
+<p>答案你已经很熟了——就是 Merkle 树的构造。两两哈希，逐层收敛，最后只剩一个根。这在区块链里叫 state root，在这里它是<b>方案公钥</b>里的那个根——两者是同一个东西。</p>
+
+<figure class="fig" data-steps="5" data-label="图 5.1"
+        data-claim="2ʰ 把叶子公钥压成一个根。而签名里除了 OTS 签名，还必须带上索引、随机化和一条认证路径。">
+<!--FIG:merkle-->
+</figure>
+
+<h3>先对齐名字：构造、原型、标准方案</h3>
+
+<p>这里最容易糊在一起，先分三层——因为后面几章会一直用到这些名字。</p>
+
+<p><b>Merkle 树</b>是一种<strong>构造</strong>（把 <span class="m">2ʰ</span> 个值两两哈希、逐层收敛），你在区块链里天天见：state root、交易根。<b>MSS</b> 是 1979 年用这种构造搭出来的签名方案<b>原型</b>——它能签，但没有字节级规定，也没被审计成标准。</p>
+
+<p>今天真正被部署的，是把它工程化之后的两个具体方案：</p>
+
+<div class="part">
+  <div class="part-h"><b>XMSS</b><span>eXtended Merkle Signature Scheme</span><i>有状态签名方案 · RFC 8391</i></div>
+  <dl>
+    <dt>是什么</dt><dd>一棵 Merkle 树，叶子是 WOTS⁺ 公钥，外加一个<b>必须维护的索引</b>。</dd>
+    <dt>为什么</dt><dd>把 <span class="m">2ʰ</span> 把<b>叶子公钥</b>压成一个 <b>2n 字节的方案公钥</b>；代价是签名里多一条认证路径和那个索引。</dd>
+    <dt>多大</dt><dd>方案公钥 64 B（根 + 种子）；签名 <span class="mono">4 + n + len·n + h·n</span>，h=10 时 2 500 B。</dd>
+    <dt>接口</dt><dd>向上：SLH-DSA 的每一层就是一排 XMSS 树。向下：叶子用 WOTS⁺。状态由签名者自己保管。</dd>
+  </dl>
+</div>
+
+<div class="part">
+  <div class="part-h"><b>LMS</b><span>Leighton–Micali Signature</span><i>有状态签名方案 · NIST SP 800-208</i></div>
+  <dl>
+    <dt>是什么</dt><dd>与 XMSS 结构几乎同构的另一个标准方案：同样是"树 + 一次性叶子 + 索引"。</dd>
+    <dt>为什么</dt><dd>能力同级，但历史更早、在<b>固件与供应链签名</b>里部署得更广（SP 800-208 就是为这个场景写的）。</dd>
+    <dt>多大</dt><dd>与 XMSS 同一量级，由 <span class="m">n</span> 和树高决定，签名同样在数千字节。</dd>
+    <dt>接口</dt><dd>典型场景是单机、离线、索引就是一个文件——状态在这里不是问题。</dd>
+  </dl>
+</div>
+
+<p><strong>本章后面说到"XMSS"，指的就是 MSS 加上工程细节之后的版本。</strong>它们的关系差不多是"TLS"和"公钥密码学"：一个是能用、被审计过、有字节级规定的具体方案，一个是它背后的构造。</p>
+
+<div class="note chain"><span class="t">这两个名字后面还各出现一次，先记在这里</span>
+<p><strong>第 6 章的 SLH-DSA 不是第三个方案，而是把 XMSS 摞成"超树"</strong>——每一层都是一排 XMSS 树，去掉的只有那个计数器。所以它继承了 XMSS 的全部零件（WOTS⁺、认证路径、位掩码），你在这里看懂的每个细节，到那里都还在。</p>
+<p><strong>第 8 章的场景表里，固件签名推荐 LMS / XMSS</strong>——因为那是唯一一个"签名机物理唯一、生命周期清晰"的场景。</p>
+</div>
+
+<h2 data-n="5.2">一个签名里到底装了什么</h2>
+
+<p>用第 3 号叶子签名时，签名者交出的东西比想象的多一点，也比想象的少一点。先把账列清楚（<span class="m">n = 32</span>，树高 <span class="m">h = 3</span>）：</p>
+
+<div class="tw">
+<table>
+<caption>Merkle / XMSS 签名的四段结构</caption>
+<thead><tr><th>段</th><th>是什么</th><th class="num">字节</th><th>为什么必须在签名里</th></tr></thead>
+<tbody>
+<tr><td class="mono">idx</td><td>叶子索引</td><td class="num">4</td><td class="hi">验证者靠它决定认证路径的左右顺序</td></tr>
+<tr><td class="mono">r</td><td>随机化值（XMSS 引入）</td><td class="num">32</td><td>防多目标攻击；第 6 章的 R 就是它</td></tr>
+<tr><td class="mono">sig_ots</td><td>WOTS⁺ 签名</td><td class="num">2 144</td><td>67 条链各一个值，用来重建叶子公钥</td></tr>
+<tr><td class="mono">auth</td><td>认证路径</td><td class="num">h × 32 = 96</td><td>从叶子爬到根的那 3 个兄弟节点</td></tr>
+<tr><td colspan="2"><b>合计</b></td><td class="num hi">2 276</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>有两样东西反而不在里面</h3>
+
+<p>这一点最容易想反，值得单独说。</p>
+
+<div class="terms">
+	<div class="term"><b>公钥本身（根 + 公开种子）</b><span>验证者<strong>本来就有</strong>，不需要你送。更关键的是：如果把它塞进签名，任何人都能换一棵自己搭的树、配一张自己的根，签名就退化成"我证明我自己"。<strong>签名之所以有意义，正是因为根在签名之外</strong>——由证书、由链上状态、由你信任的那个锚提供。</span></div>
+	<div class="term"><b>叶子那把 WOTS⁺ 公钥</b><span>它也不发送，而是<strong>从 WOTS⁺ 签名重算</strong>：67 个链值各自往前哈希到链尾，再压缩成一片叶子。这正是"一次性签名"的回收机制——签名把每条链停在中间，验证者把它推到底。</span></div>
+</div>
+
+<div class="note warn"><span class="t">这里有个最容易卡住的地方：链终点不跟任何东西比</span>
+<p>你也<strong>不需要"看出链推到哪算到底了"</strong>——该推几步是算出来的：消息在这个位置的数字是 <span class="m">d<sub>i</sub></span>，就推 <span class="m">15 − d<sub>i</sub></span> 次，一步不多，一步不少。</p>
+<p>推完之后得到的那 67 个值，<strong>就是</strong>这把叶子公钥的全部内容。它不是"对上了某个已存的值"，它是被<em>算出来</em>的。</p>
+</div>
+
+<p>那唯一的一次比较发生在哪里？在树顶。</p>
+
+<figure class="fig" data-steps="6" data-label="图 5.2"
+        data-claim="六步流水线，只有最后一步是「比较」。其余五步全是哈希，没有对照物。">
+<!--FIG:verify-->
+</figure>
+
+<p>67 个链终点先用公开种子派生的掩码压成<strong>一片叶子</strong>（一个 <span class="m">n</span> 字节值），再沿认证路径爬 <span class="m">h</span> 次得到根 <span class="m">R′</span>，最后拿它和公钥里那个根<strong>比一次</strong>。对上了，才说明这 67 个值确实是那棵树里第 <span class="m">idx</span> 片叶子对应的链终点。</p>
+
+<div class="note key"><span class="t">那攻击者乱编 67 个值不行吗</span>
+<p>当然可以。但推完之后他会落到某个叶子，再沿（真实的）认证路径爬到某个根 <span class="m">R′</span>。要让 <span class="m">R′</span> 等于真正的根，他得让哈希输出撞上——这就是第二原像问题。</p>
+<p>所以"不逐条比对"不是漏洞：<strong>比较被推迟到了根，而根是唯一的信任锚</strong>。这和你在链上验 Merkle 证明是同一件事——你不逐片叶子核对，你重算根、核对一次。</p>
+</div>
+
+<h3>而 idx 必须在里面——这就是诅咒的起点</h3>
+
+<p>原因很朴素：验证者把"当前哈希"和"兄弟节点"拼接时，必须知道谁在左、谁在右，而这由索引的二进制位决定。<strong>不给他 idx，他就不知道该正着拼还是反着拼。</strong></p>
+
+<p>但代价是：<strong>每一个签名都在公开宣告"我用到了第几个"</strong>。索引被送出去、被记录、被任何人观察。这正是第 5 章那个诅咒的技术根源——签名者不得不把内部状态的一部分写进每一个签名里。</p>
+
+<div class="note key"><span class="t">记住这个对比，第 6 章要用</span>
+<p>SLH-DSA 对付这个问题的办法不是把索引藏起来，而是<strong>根本不发</strong>：让索引由消息摘要加一个随机数推出来，谁都能算，谁都不用记住。于是 <span class="mono">idx</span> 这一栏从签名里消失了——你在第 6 章那个 <span class="m">n·[1 + k(a+1) + d(len+h′)]</span> 里找不到它，就是这个原因。</p>
+</div>
+
+<p>现在看认证路径的代价：<strong>96 字节</strong>（<span class="m">h = 3</span>）。用一条从叶子到根的路径，买来了"这片叶子的位置可被公开验证"。对比 Lamport 那 16 KB 的公钥，这就是树的价值。</p>
+
+<h2 data-n="5.3">h 的取舍</h2>
+
+<p>树高 <span class="m">h</span> 是一个纯粹的资源分配问题：</p>
+
+<div class="tw">
+<table>
+<caption>树高决定容量、构建成本和路径长度（n = 32）</caption>
+<thead><tr><th class="num">h</th><th class="num">可签次数</th><th class="num">建树哈希次数</th><th class="num">路径长度</th><th>现实意义</th></tr></thead>
+<tbody>
+<tr><td class="num">10</td><td class="num">1 024</td><td class="num">≈ 2 × 10³</td><td class="num">320 B</td><td>演示、测试网</td></tr>
+<tr><td class="num">20</td><td class="num">约 100 万</td><td class="num">≈ 2 × 10⁶</td><td class="num">640 B</td><td>一个中等规模验证者的量</td></tr>
+<tr><td class="num">32</td><td class="num">约 43 亿</td><td class="num">≈ 8 × 10⁹</td><td class="num">1 024 B</td><td>接近单树上限，建树要几十分钟</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>建树是<strong>一次性</strong>成本，可以离线预计算。所以直觉上你会想：那就把 <span class="m">h</span> 做大，一次建一棵巨树，签一辈子。</p>
+
+<p>这个直觉错在一个没有出现在表格里的栏目上。</p>
+
+<h2 data-n="5.4">表里没有的那一栏：状态</h2>
+
+<p>树里的每一片叶子只能用一次。所以你每次签名前必须知道<strong>下一片用哪个</strong>。这个数字就是状态。</p>
+
+<p>它是 XMSS 和 LMS 的全部麻烦所在。RFC 8391 和 NIST SP 800-208 都用了大量篇幅规定：索引必须持久化、必须原子递增、必须不可回滚。<strong>而这不是一份可以"照做就行"的规范</strong>——它要求你对抗分布式系统的基本行为。</p>
+
+<figure class="fig" data-steps="5" data-label="图 5.3"
+        data-claim="树要求签名者记住「用到了第几个」。而这个要求，分布式系统给不了。">
+<!--FIG:state-->
+</figure>
+
+<p>上图讲的是同一个故事的两种版本。左边是<strong>运维事故</strong>：快照恢复、容器克隆、灾备双活，任何一种都会让两个签名者持有同一个"下一个索引"。右边是<strong>密码学后果</strong>：同一个叶子上出现两条不同的 WOTS⁺ 签名，等于把这条哈希链上两个位置同时公开——而第 4 章已经证明，链一旦泄露两个位置，从较低那个往右的<strong>整段都能被算出来</strong>。</p>
+
+<p>关键是这个失效是<strong>静默且不可逆</strong>的：签名照常产出，验证照常通过，区块链照常出块，没有任何报警。直到某天有人从这段泄露里伪造出一条签名。此时密钥已经作废，而作废这件事没有撤销机制。</p>
+
+<div class="note warn"><span class="t">为什么"加密钥"救不了</span>
+<p>你可能会想：那就换一把密钥。问题是<strong>你不知道该什么时候换</strong>——你无法从链上观测到"我的索引重复了"，因为攻击者只会在准备动手时才用它。而定期轮换的代价是每一次轮换都要重新分发公钥，回到本章开头那个"整套基础设施都要动"的问题。</p>
+</div>
+
+<h2 data-n="5.5">公平地说：XMSS 用得很好</h2>
+
+<p>别把结论下得太早。有状态签名在<strong>它适合的地方</strong>非常成功：</p>
+
+<ul>
+<li><strong>固件与软件更新签名</strong>：NIST SP 800-208 就是为 LMS/XMSS 写的，场景是设备厂商用自己的签名机给固件签名。签名机是单机、离线、物理受控的——索引就是一个文件，且这台机器一辈子不会回滚。</li>
+<li><strong>审计与归档</strong>：一次签一批文件，签完就存档，不需要高可用。</li>
+<li><strong>硬件安全模块内</strong>：索引的单调递增由硬件保证，回滚在物理上不可能。</li>
+</ul>
+
+<p>这些场景的共同点是：<strong>签名者是一个物理上唯一、生命周期清晰的实体</strong>。</p>
+
+<p>而区块链账户不是这样的。一个验证者节点的签名器要：跑在容器里、能被水平扩容、要做灾备、要能从快照恢复、要能在链重组后重放交易、要支持多签和托管。<strong>每一项都是"计数器会重复"的入口</strong>。</p>
+
+<div class="note key"><span class="t">这一章的结论，也是第六章的起点</span>
+<p>有状态签名不是"不安全"，而是<strong>把安全性外包给了一个分布式系统无法提供的保证</strong>。</p>
+<p>要让哈希签名在链上可用，必须做到：<strong>签名者不需要知道"我用到了第几个"</strong>。这就需要两个新零件——一个能把密钥变成确定性函数的种子，和一个能从消息本身推出索引的机制。这正是 SLH-DSA 的名字里"Stateless"要做的事。</p>
+</div>

@@ -1,0 +1,93 @@
+<svg id="f-cksum" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 380" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-ck-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FC6255"/>
+    </marker>
+    <marker id="ar-ck-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#83C167"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="380" fill="#0e131c"/>
+
+  <text x="28" y="32" font-size="12" fill="#7c8da3">攻击者只能顺着链往前走。校验和的唯一作用，是<tspan fill="#dde6f2">保证他总有一处不得不往回走</tspan>。</text>
+
+  <!-- ===== 消息数字 ===== -->
+  <text x="40" y="60" font-size="11" fill="#7c8da3">消息数字（真实 64 个）</text>
+  <text x="1012" y="60" font-size="11" fill="#FC6255" text-anchor="end" data-at="3">每条链只能往前推 → 每个数字只能变大</text>
+
+  <g fill="#151d29" stroke="#2e4054">
+    <rect x="40"  y="74" width="70" height="40" rx="6"/><rect x="122" y="74" width="70" height="40" rx="6"/>
+    <rect x="204" y="74" width="70" height="40" rx="6"/><rect x="286" y="74" width="70" height="40" rx="6"/>
+    <rect x="368" y="74" width="70" height="40" rx="6"/><rect x="450" y="74" width="70" height="40" rx="6"/>
+    <rect x="532" y="74" width="70" height="40" rx="6"/>
+  </g>
+  <g font-size="15" fill="#a9b8cc" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="75" y="101">3</text><text x="157" y="101">9</text><text x="239" y="101">1</text>
+    <text x="321" y="101">E</text><text x="403" y="101">7</text><text x="485" y="101">2</text>
+    <text x="567" y="101">B</text>
+  </g>
+  <text x="618" y="101" font-size="12" fill="#3d4d61">⋯ 共 64 个</text>
+
+  <!-- 攻击者改大一位 -->
+  <g data-at="4">
+    <rect x="122" y="74" width="70" height="40" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.8"/>
+    <text x="157" y="101" font-size="15" fill="#F0AC5F" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">A</text>
+    <text x="157" y="135" font-size="11" fill="#F0AC5F" text-anchor="middle">9 → A</text>
+    <text x="157" y="150" font-size="10" fill="#7c8da3" text-anchor="middle">数字 +1</text>
+  </g>
+
+  <!-- ===== 不变量 ===== -->
+  <g data-at="2">
+    <text x="620" y="88" font-size="10.5" fill="#7c8da3">校验和 c = Σ(15 − dᵢ)</text>
+    <text x="620" y="105" font-size="11" fill="#FFD866">于是 Σ dᵢ + c = 15 × 64 = 960</text>
+    <text x="620" y="122" font-size="10.5" fill="#a9b8cc">这个和与消息无关，永远不变</text>
+  </g>
+
+  <!-- ===== 校验和 ===== -->
+  <text x="40" y="194" font-size="11" fill="#7c8da3">追加的校验和（3 个十六进制数字）</text>
+  <g data-at="2">
+    <g fill="#151d29" stroke="#58C4DD">
+      <rect x="40" y="208" width="70" height="40" rx="6"/><rect x="122" y="208" width="70" height="40" rx="6"/>
+      <rect x="204" y="208" width="70" height="40" rx="6"/>
+    </g>
+    <g font-size="15" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+      <text x="75" y="235">1</text><text x="157" y="235">3</text><text x="239" y="235">0</text>
+    </g>
+    <text x="300" y="235" font-size="11.5" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace" data-at="2" data-until="4">= 0x130</text>
+  </g>
+
+  <!-- 校验和随之变小 -->
+  <g data-at="5">
+    <rect x="204" y="208" width="70" height="40" rx="6" fill="#1c2a22" stroke="#83C167" stroke-width="1.8"/>
+    <text x="239" y="235" font-size="15" fill="#83C167" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">F</text>
+    <rect x="122" y="208" width="70" height="40" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.8"/>
+    <text x="157" y="235" font-size="15" fill="#FC6255" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">2</text>
+    <text x="300" y="235" font-size="11.5" fill="#FC6255" font-family="ui-monospace, Menlo, monospace" data-at="5">= 0x12F</text>
+  </g>
+
+  <!-- 借位的两半 -->
+  <g data-at="5">
+    <line x1="157" y1="256" x2="157" y2="272" stroke="#FC6255" stroke-width="1.3" marker-end="url(#ar-ck-r)"/>
+    <text x="157" y="288" font-size="10.5" fill="#FC6255" text-anchor="middle">往回走</text>
+    <text x="157" y="304" font-size="10" fill="#7c8da3" text-anchor="middle">做不到</text>
+
+    <line x1="239" y1="256" x2="239" y2="272" stroke="#83C167" stroke-width="1.3" marker-end="url(#ar-ck-g)"/>
+    <text x="239" y="288" font-size="10.5" fill="#83C167" text-anchor="middle">往前走</text>
+    <text x="239" y="304" font-size="10" fill="#7c8da3" text-anchor="middle">没问题</text>
+  </g>
+
+  <!-- 解释 -->
+  <g data-at="5">
+    <text x="372" y="253" font-size="11.5" fill="#FC6255">第二位 3 → 2：变小了</text>
+    <text x="372" y="272" font-size="11.5" fill="#83C167">第三位 0 → F：变大了</text>
+    <text x="372" y="294" font-size="10.5" fill="#a9b8cc">这是借位：一个更小的数，在它<tspan fill="#dde6f2">最高的那处不同</tspan>上，</text>
+    <text x="372" y="310" font-size="10.5" fill="#a9b8cc">必定有一位更小。攻击者躲不开这条链。</text>
+  </g>
+
+  <!-- 结论 -->
+  <g data-at="6">
+    <rect x="28" y="330" width="984" height="40" rx="8" fill="rgba(88,196,221,.07)" stroke="rgba(88,196,221,.45)"/>
+    <text x="520" y="348" font-size="12" fill="#58C4DD" text-anchor="middle">只签一次时：若 67 位全不变 → 摘要全同 → 他"伪造"的仍是原消息。</text>
+    <text x="520" y="364" font-size="10.5" fill="#7c8da3">所以校验和不是"检测错误"，是把伪造的可能性从"很多条"精确压到"零条"。代价：3 条链 = 96 字节。</text>
+  </g>
+</svg>

@@ -1,0 +1,116 @@
+<div class="eyebrow">第二部 · 第三章</div>
+<h1>Lamport：把不可伪造<em>拆成比特</em></h1>
+
+<p class="lede">1979 年，Leslie Lamport 给出了一个今天看来近乎荒诞的签名方案：不依赖任何数学难题，只用哈希函数。<strong>它的每一块都是透明的</strong>——你可以拿纸笔复算每一次签名。我们会把它拆到只剩比特，因为后面所有的方案都是它的变体。</p>
+
+<h2 data-n="3.1">一个比特位，两把密钥</h2>
+
+<p>先只看签名对象的最小单位：<strong>消息摘要的第 <span class="m">i</span> 位</strong>。这一位只有两个可能值，0 或 1。Lamport 的做法是：为这一位准备<strong>两个</strong>独立的随机秘密。</p>
+
+<div class="eq">
+	<span class="hl">sk₀⁽ⁱ⁾</span> , <span class="hl">sk₁⁽ⁱ⁾</span> ← 两个 32 字节随机数
+	<span class="sm">签第 i 位时，我们只需要其中一个，但两个都必须存在</span>
+</div>
+
+<p>然后对两个都做哈希，得到这一位的公钥：</p>
+
+<div class="eq">
+	<span class="hl">pk₀⁽ⁱ⁾</span> = H(sk₀⁽ⁱ⁾) &nbsp;&nbsp;·&nbsp;&nbsp; <span class="hl">pk₁⁽ⁱ⁾</span> = H(sk₁⁽ⁱ⁾)
+</div>
+
+<p>现在看"签名"是什么：如果摘要把这一位判成 1，签名者就把 <span class="m">sk₁⁽ⁱ⁾</span> 寄出去，别的什么都不寄。<strong>这就是全部。</strong></p>
+
+<figure class="fig" data-steps="5" data-label="图 3.1"
+        data-claim="一个比特位配两把密钥。签名只交出其中一把——公钥里没有秘密，只有两个哈希值。">
+<!--FIG:bit-anatomy-->
+</figure>
+
+<p>验证者收到一个 32 字节的串，做一次哈希，和公钥里的对应项比对。对上了，就说明这个人拥有那把密钥。</p>
+
+<div class="pull">你不需要证明"我知道私钥"。你只需要证明"我知道<strong>某个哈希到这一点的原像</strong>"——而这两个说法在计算上等价。</div>
+
+<p>为什么伪造不了？伪造者要让 <span class="m">H(x) = pk₀⁽ⁱ⁾</span>，就得找出 <span class="m">sk₀⁽ⁱ⁾</span> 的一个原像。这正是第 2 章那张表里的<strong>第二原像抗性</strong>——不需要碰撞抗性，不需要任何代数结构。</p>
+
+<h2 data-n="3.2">从一位摊开到 256 位</h2>
+
+<p>一位不够。要签 256 位摘要，就准备 256 组这样的密钥对，然后<strong>逐位执行上面的动作</strong>。</p>
+
+<div class="eq">
+	私钥 = { sk<sub>b</sub><sup>(i)</sup> } , i ∈ [0,256) , b ∈ {0,1} &nbsp;&nbsp;→&nbsp;&nbsp; 共 512 个 32 字节串<br>
+	<span class="sm">公钥 = 把这 512 个全部哈希一遍，同样 512 个 32 字节串</span>
+</div>
+
+<p>签名是 256 个秘密串，每个对应摘要的一个位。验证是 256 次哈希，每次都必须命中对应的那一项。</p>
+
+<p>注意签名长度和"消息有多长"完全无关——因为签的永远是<strong>摘要</strong>，不是消息本身。这也是为什么摘要必须抗碰撞：如果两条不同消息撞到同一个摘要，一条消息的签名会自动成为另一条的签名，这就是存在性伪造。</p>
+
+<h2 data-n="3.3">"只用一次"到底有多硬</h2>
+
+<p>这是本章最关键的部分，因为它决定了后面三章的走向。Lamport 的证明只覆盖<strong>一次</strong>签名。为什么？因为一旦签第二次，某些位会要求你交出<strong>另一把</strong>密钥——于是那个位的两把密钥同时躺在两条签名里。</p>
+
+<figure class="fig" data-steps="6" data-label="图 3.2"
+        data-claim="复用之后，每一对秘密都出现在某一次签名里。看这 8 个格子是怎么被一点点填满的。">
+<!--FIG:lamport-forge-->
+</figure>
+
+<p>上图用了 4 位，并假设两条摘要正好互补，好让机制显形。真实世界里 256 位摘要互补的概率是 <span class="m">2⁻²⁵⁶</span>，永远不会发生。但<strong>衰减是指数级的，不需要互补就能崩塌</strong>：</p>
+
+<p>签发 <span class="m">k</span> 次之后，某个位上"两个秘密都被知道"的概率是 <span class="m">1 − 2<sup>1−k</sup></span>；"只知道一个"的概率是 <span class="m">2<sup>1−k</sup></span>。只有后者构成约束——伪造的摘要必须在这些位上恰好等于已知的那一个值。所以：</p>
+
+<div class="eq">
+	仍被约束的位数 <span class="hl">c ≈ 256 · 2<sup>1−k</sup></span>
+	<span class="sm">伪造一条消息需要撞上这 c 位，工作量 ≈ 2<sup>c</sup> 次哈希</span>
+</div>
+
+<div class="tw">
+<table>
+<caption>复用的代价（期望值，256 位摘要）</caption>
+<thead><tr><th class="num">签发次数 k</th><th class="num">仍受约束的位数 c</th><th class="num">伪造所需哈希次数</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="num">256</td><td class="num">2²⁵⁶</td><td>安全</td></tr>
+<tr><td class="num">2</td><td class="num">128</td><td class="num">2¹²⁸</td><td>理论上仍不可行</td></tr>
+<tr><td class="num">3</td><td class="num">64</td><td class="num">2⁶⁴</td><td>国家级算力，危险</td></tr>
+<tr><td class="num">4</td><td class="num">32</td><td class="num">2³²</td><td class="hi">单机几秒</td></tr>
+<tr><td class="num">10</td><td class="num">≈ 0</td><td class="num">1</td><td class="hi">无需计算，直接抄</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note warn"><span class="t">这不是"概率很小"</span>
+<p>习惯上我们说"不该复用 nonce"，因为需要恰好撞上。Lamport 的复用不是这样：<strong>每多签一次，剩余的约束位数就减半</strong>。四次签名之后剩下的 32 位约束，一台笔记本能在几分钟内撞过去。</p>
+<p>所以"一次一签"（one-time）不是保守的工程规范，而是<strong>证明成立的前提</strong>。这条性质会一路跟到 XMSS（第 5 章那棵树的标准化版本），并在那里变成一场运维噩梦。</p>
+</div>
+
+<h2 data-n="3.4">尺寸账：为什么这条路一开始就走不通</h2>
+
+<p>用 <span class="m">n = 32</span> 字节（256 位哈希，量子下仍有 128 位安全性）算一遍：</p>
+
+<div class="tw">
+<table>
+<caption>Lamport OTS（n = 32 B，签 256 位摘要）</caption>
+<thead><tr><th>项目</th><th class="num">公式</th><th class="num">大小</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>私钥</td><td class="num">2 × 256 × 32 B</td><td class="num">16 384 B</td><td>可以只存种子，用 PRF 展开</td></tr>
+<tr><td>公钥</td><td class="num">2 × 256 × 32 B</td><td class="num">16 384 B</td><td class="hi">必须公开，塞不进交易头</td></tr>
+<tr><td>签名</td><td class="num">256 × 32 B</td><td class="num">8 192 B</td><td class="hi">是 ECDSA 的 128 倍</td></tr>
+<tr><td>签名计算</td><td class="num">256 次哈希</td><td class="num">≈ 0</td><td>快得不值一提</td></tr>
+<tr><td>验证计算</td><td class="num">256 次哈希</td><td class="num">≈ 0</td><td>同上</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>有趣的是：<strong>计算量根本不是问题</strong>。256 次 SHA-256 大概几微秒，比 ECDSA 还快。问题全在字节上——一个 8 KB 的签名，在以太坊上光数据费就要几十万 gas（这个数我们在第 8 章会精确算）。</p>
+
+<p>而且 8 KB 还只是"一次"的代价。要真正可用，你需要能签无数次。</p>
+
+<h2 data-n="3.5">三个缺陷，三条出路</h2>
+
+<p>现在把 Lamport 的账算清楚，剩下的整部材料只是在还这三笔债：</p>
+
+<div class="terms">
+	<div class="term"><b>债一 · 太胖</b><span>每个比特位要 32 字节，256 位就是 8 KB。<br><strong>还债方案 →</strong> 别用"比特"当单位，用"整数"当单位：<span style="color:#58C4DD">Winternitz</span>。一次哈希既可以为 0 也可以为 1 作证，为什么不用它为一整个 0–15 作证？</span></div>
+	<div class="term"><b>债二 · 一次性</b><span>签两次就崩。<br><strong>还债方案 →</strong> 存很多把一次性密钥，用一棵 <span style="color:#58C4DD">Merkle 树</span>把它们压成一个 32 字节的公钥。</span></div>
+	<div class="term"><b>债三 · 树的状态</b><span>（还完债二才会出现）树有 <span class="m">2ʰ</span> 个叶子，签名者必须记住自己用到了第几个。这个"记住"在多机、回滚、fork 的世界里几乎不可能保证。<br><strong>还债方案 →</strong> <span style="color:#58C4DD">超树 + 伪随机密钥派生</span>，也就是 SLH-DSA。</span></div>
+</div>
+
+<p>先还第一笔。它的直觉非常漂亮：<strong>哈希链就是一个计数器</strong>。</p>

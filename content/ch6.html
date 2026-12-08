@@ -1,0 +1,136 @@
+<div class="eyebrow">第三部 · 第七章</div>
+<h1>ML-DSA：<em>另一个宇宙</em></h1>
+
+<p class="lede">哈希这条路用 7856 字节买到了"不依赖新假设"。如果你的链付不起这个代价，就只剩下换假设这一条路。ML-DSA 换掉的是数学基础：从"哈希不可逆"换成"高维格上的最短向量找不到"。这一章讲两件事——那套机器长什么样，以及它为了省钱付出了什么。</p>
+
+<h2 data-n="7.1">先把机器摆出来</h2>
+
+<p>格签名的世界由三个对象组成，都是你可以手算的：</p>
+
+<div class="terms">
+	<div class="term"><b>多项式环 R<sub>q</sub></b><span><span class="m">R<sub>q</sub> = Z<sub>q</sub>[X]/(X²⁵⁶ + 1)</span>，其中 <span class="m">q = 8 380 417 = 2²³ − 2¹³ + 1</span>。一个元素就是 256 个系数，<strong>相加按分量，相乘按多项式模 X²⁵⁶+1</strong>。就这些。</span></div>
+	<div class="term"><b>"小"多项式</b><span>系数都很小（比如只在 {−2,…,2} 里）的多项式。整个方案的安全性建立在"<strong>你分不清一个小多项式和一个随机多项式</strong>"这件事上。</span></div>
+	<div class="term"><b>NTT</b><span>把多项式乘法从 <span class="m">O(n²)</span> 降到 <span class="m">O(n log n)</span>。选 <span class="m">q</span> 那个奇怪的值，就是为了让 256 阶单位根存在——这是纯粹的性能工程，不是安全性要求。</span></div>
+</div>
+
+<p>矩阵 <span class="m">A</span> 是 <span class="m">k × l</span> 个随机多项式（ML-DSA-44 是 4×4），完全由 32 字节的种子 <span class="m">ρ</span> 展开——所以公钥里不需要存矩阵。</p>
+
+<h2 data-n="7.2">密钥：一个被"加噪"的线性方程</h2>
+
+<div class="eq">
+	<span class="hl">t = A · s₁ + s₂</span>
+	<span class="sm">s₁, s₂ 是小多项式向量（系数在 {−η,…,η}，η = 2）</span>
+</div>
+
+<p>这就是学习带误差问题（Module-LWE）的形状：给一个随机矩阵 <span class="m">A</span> 和一个"被小噪声污染"的乘积 <span class="m">t</span>，反推 <span class="m">s₁</span>。在没有 <span class="m">s₂</span> 时这只是解线性方程组；加了 <span class="m">s₂</span> 之后就成了难题。</p>
+
+<p>公钥是 <span class="m">(ρ, t₁)</span>，其中 <span class="m">t = t₁·2¹³ + t₀</span>——把 <span class="m">t</span> 劈成高位和低位，<strong>公钥只发高位</strong> <span class="m">t₁</span>。这一步是纯体积优化：每个系数存 10 比特而不是 23 比特，公钥从约 3 KB 降到 1312 字节。</p>
+
+<h2 data-n="7.3">签名：一次"承诺—挑战—回应"，但可能作废</h2>
+
+<p>签名过程是 Schnorr 的形状，只是把数字换成了多项式：</p>
+
+<div class="eq" style="text-align:left">
+	<span class="m">y</span> ← 均匀抽一个小向量（上界 <span class="m">γ₁ = 2¹⁷</span>）<br>
+	<span class="m">w = A · y</span>，取高位 <span class="m">w₁</span><br>
+	<span class="hl">c = H(μ ‖ w₁)</span> &nbsp;&nbsp;（挑战，<span class="m">μ</span> 是消息摘要）<br>
+	<span class="hl">z = y + c · s₁</span> &nbsp;&nbsp;← 这就是"回应"<br>
+	<span style="color:#FC6255">若 ‖z‖∞ ≥ γ₁ − β 或低位越界 → <strong>整条作废，回到第一行</strong></span>
+</div>
+
+<p>最后那条红色的是一个循环。这就是整个方案里最反直觉的地方，值得单独看。</p>
+
+<h2 data-n="7.4">为什么必须拒绝：z 会泄露 s₁</h2>
+
+<p>把 <span class="m">z = y + c·s₁</span> 交出去，等于交出了"<span class="m">y</span> 被 <span class="m">c·s₁</span> 平移后的结果"。如果 <span class="m">z</span> 的取值区间跟着平移了，那么<strong>区间的边界位置就是 <span class="m">s₁</span> 的函数</strong>——攻击者不需要解格问题，只要看分布形状。</p>
+
+<figure class="fig" data-steps="6" data-label="图 7.1"
+        data-claim="z = y + c·s₁ 的取值区间会跟着 s₁ 平移，平移量就是泄露。解决办法：不合格的签名直接扔掉。">
+<!--FIG:reject-->
+</figure>
+
+<p>拒绝采样的意思是：只在 <span class="m">z</span> 落在对称区间内时才输出。这样被接受的那些 <span class="m">z</span> 服从的分布<strong>与 <span class="m">s₁</span> 完全无关</strong>——它退化成一个固定的均匀分布。攻击者看到的 <span class="m">z</span> 无法区分两种不同的私钥。</p>
+
+<div class="note warn"><span class="t">这是实现层面最容易出错的地方</span>
+<p>拒绝条件和上界必须与规范<strong>逐位一致</strong>。放宽一点，签名照样能通过验证，测试向量也照样能过——但安全性已经没了，而且<strong>没有任何测试能发现它</strong>，因为"泄露"不是错误码，是一种统计学偏差。</p>
+<p>这也是为什么 ML-DSA 的实现审计比 SLH-DSA 更难：后者的每一步都是"哈希对了就对了"，前者要证明"分布对了才是对的"。</p>
+</div>
+
+<h2 data-n="7.5">那个 84 字节的 hint 是什么</h2>
+
+<div class="part">
+  <div class="part-h"><b>hint（h）</b><span>取整修正表</span><i>签名里的第 3 段</i></div>
+  <dl>
+    <dt>是什么</dt><dd>一张<b>逐位置标记</b>：标出哪些系数因为取整需要 +1 纠正。</dd>
+    <dt>为什么</dt><dd>验证者手上只有 <span class="m">z</span>，算不出 <span class="m">w₁</span> 本身，只能算到一个"被小扰动过"的值；少数系数会因此跨过取整边界，需要逐位置纠正。</dd>
+    <dt>多大</dt><dd><span class="mono">ω + k</span> 字节（ML-DSA-44：80 + 4 = <b>84 B</b>）。<span class="mono">ω</span> 是修正点数的上界。</dd>
+    <dt>接口</dt><dd>验证者用它从 <span class="m">(z, c, h)</span> 恢复 <span class="m">w₁</span>，再核对 <span class="m">c</span>。编码不合规会直接判失败——这也是实现里最容易漏的检查之一。</dd>
+  </dl>
+</div>
+
+<p>验证者需要重算 <span class="m">w₁</span> 来核对 <span class="m">c</span>。但他手上只有 <span class="m">z</span>，没有 <span class="m">y</span>。推导一下：</p>
+
+<div class="eq">
+	A·z − c·t = A·(y + c·s₁) − c·(A·s₁ + s₂) = <span class="hl">A·y − c·s₂</span>
+	<span class="sm">右端和 A·y 只差一个"小"向量 c·s₂</span>
+</div>
+
+<p>所以验证者能算出"几乎就是 <span class="m">A·y</span>"的东西。问题在于取整：少数系数的值恰好落在取整边界附近，被 <span class="m">c·s₂</span> 一推就跨过去了，导致高位的判断出错。</p>
+
+<p><span class="m">h</span>（hint）就是一张<strong>修正表</strong>：标出哪些位置需要 +1。它的长度受 <span class="m">ω</span> 约束（ML-DSA-44 是 80），编码成 <span class="m">ω + k = 84</span> 字节。</p>
+
+<h2 data-n="7.6">尺寸账：2420 字节是怎么来的</h2>
+
+<div class="tw">
+<table>
+<caption>ML-DSA-44 的签名解剖（全部可复算）</caption>
+<thead><tr><th>段</th><th>含义</th><th class="num">公式</th><th class="num">字节</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">c̃</span></td><td>挑战的哈希（32 字节种子）</td><td class="num">32</td><td class="num">32</td></tr>
+<tr><td><span class="mono">z</span></td><td>回应向量，每个系数 18 比特</td><td class="num">l·n·18/8 = 4·256·18/8</td><td class="num">2 304</td></tr>
+<tr><td><span class="mono">h</span></td><td>取整修正表</td><td class="num">ω + k = 80 + 4</td><td class="num">84</td></tr>
+<tr><td colspan="2"><b>合计</b></td><td class="num">—</td><td class="num hi">2 420</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>三组参数全部能这样算出来：</p>
+
+<div class="tw">
+<table>
+<caption>三组 ML-DSA 参数（FIPS 204 Table 1）</caption>
+<thead><tr><th>参数组</th><th class="num">(k,l)</th><th class="num">η</th><th class="num">τ / β</th><th class="num">γ₁</th><th class="num">公钥</th><th class="num">签名</th></tr></thead>
+<tbody>
+<tr><td>ML-DSA-44</td><td class="num">4 × 4</td><td class="num">2</td><td class="num">39 / 78</td><td class="num">2¹⁷</td><td class="num">1 312</td><td class="num hi">2 420</td></tr>
+<tr><td>ML-DSA-65</td><td class="num">6 × 5</td><td class="num">4</td><td class="num">49 / 196</td><td class="num">2¹⁹</td><td class="num">1 952</td><td class="num">3 309</td></tr>
+<tr><td>ML-DSA-87</td><td class="num">8 × 7</td><td class="num">2</td><td class="num">60 / 120</td><td class="num">2¹⁹</td><td class="num">2 592</td><td class="num">4 627</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 data-n="7.7">两条路的正面比较</h2>
+
+<p>现在可以诚实地把两者放在一起了。它们不是"新旧"，是<strong>两种不同的赌注</strong>。</p>
+
+<div class="tw">
+<table>
+<caption>哈希族 vs 格族：同一份文档，两种价格</caption>
+<thead><tr><th></th><th>SLH-DSA-128s</th><th>ML-DSA-44</th></tr></thead>
+<tbody>
+<tr><td>安全假设</td><td class="hi">只有哈希函数（30 年未破）</td><td>Module-LWE / MSIS（约 10 年公开分析）</td></tr>
+<tr><td>签名</td><td>7 856 B</td><td class="hi">2 420 B（3.2 倍小）</td></tr>
+<tr><td>公钥</td><td class="hi">32 B</td><td>1 312 B</td></tr>
+<tr><td>签名耗时</td><td>极慢（千万次哈希级）</td><td class="hi">快（毫秒级）</td></tr>
+<tr><td>验证耗时</td><td>慢（数千次哈希，但可预编译）</td><td class="hi">快（NTT 主导）</td></tr>
+<tr><td>状态</td><td>无</td><td>无</td></tr>
+<tr><td>实现风险</td><td>低（错了就是验证不过）</td><td class="hi">高（拒绝采样错了照样能跑）</td></tr>
+<tr><td>链上成熟度</td><td>无预编译提案</td><td class="hi">EIP-8051 已在推（gas 4 500）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="pull">选 SLH-DSA 是在赌"<strong>哈希不会破</strong>"。选 ML-DSA 是在赌"<strong>格问题在十年内不会被算法突破，且我们的实现不会写错拒绝采样</strong>"。</div>
+
+<p>这两个赌注都合理，但性质不同：前者是<strong>数学上的确定性</strong>，后者是<strong>工程与时间上的信心</strong>。对一条打算活五十年的链，这个区别很重；对一条下个季度就要支持抗量子交易的链，另一边的差别也很重。</p>
+
+<p>还有第三条路：<strong>两个都签</strong>（hybrid）。签名里同时带 ECDSA 和 ML-DSA，只要一个没破就安全。代价是字节翻倍——但迁移期本来就是拿字节换时间的生意。下一章把它算成 gas。</p>

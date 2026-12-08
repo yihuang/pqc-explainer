@@ -1,0 +1,43 @@
+<div class="cover">
+	<div class="kicker">面向区块链工程师</div>
+	<h1>后量子签名<br>从一次一签到<em>超树</em></h1>
+	<p class="sub">如果某天早上，你能用的密码学工具只剩一个哈希函数——你还能造出数字签名吗？<br>
+	答案是能。这条路走了四十五年，终点叫 SLH-DSA，代价是 <span class="m">7 856</span> 字节。<br>
+	这份材料带你从一枚比特出发，一路把它推出来。</p>
+
+	<div class="meta">
+		<div><b>8 章 · 10 张分步图</b>每张图都可单步播放</div>
+		<div><b>只用哈希起步</b>Lamport → WOTS⁺ → XMSS → SLH-DSA</div>
+		<div><b>所有数字可复算</b>FIPS 204 / 205 的参数全部给公式</div>
+	</div>
+
+	<div class="go"><a href="ch0.html">从第一章开始 →</a></div>
+</div>
+
+<h2 data-n="目录">这条路的形状</h2>
+
+<p>下面的章节不是并列的知识点，而是一条因果链。<strong>每一章的算法，都是被上一章的失败逼出来的。</strong>读的时候留意每章结尾那个"还欠什么"。</p>
+
+<ol class="toc-list">
+	<li><a href="ch0.html"><span class="tt">你手里的私钥，正在过期<span class="dd">Shor 为什么不是"参数不够大"，签名与加密的威胁形状差在哪，2030 与 2035 两个日期。</span></span><span class="mm">威胁模型</span></a></li>
+	<li><a href="ch1.html"><span class="tt">签名到底在证明什么<span class="dd">EUF-CMA 游戏、"假设预算"、以及"承诺的打开"这个关键视角。</span></span><span class="mm">定义</span></a></li>
+	<li><a href="ch2.html"><span class="tt">Lamport：把不可伪造拆成比特<span class="dd">两把密钥一个比特。以及为什么"只用一次"不是建议而是前提。</span></span><span class="mm">8 192 B</span></a></li>
+	<li><a href="ch3.html"><span class="tt">Winternitz：哈希链就是计数器<span class="dd">一次哈希能证明一个 0–15 的数字。以及为什么必须加校验和。</span></span><span class="mm">2 144 B</span></a></li>
+	<li><a href="ch4.html"><span class="tt">Merkle 树与状态的诅咒<span class="dd">树解决了次数，却让签名者必须记住"用到了第几个"——而这在分布式系统里做不到。</span></span><span class="mm">有状态</span></a></li>
+	<li><a href="ch5.html"><span class="tt">SLH-DSA：把状态彻底扔掉<span class="dd">种子 + 随机数 + FORS + 超树。最后把 7 856 推导出来，并对上 FIPS 205 全部六组参数。</span></span><span class="mm">7 856 B</span></a></li>
+	<li><a href="ch6.html"><span class="tt">ML-DSA：另一个宇宙<span class="dd">格、拒绝采样、以及那个 84 字节的 hint 修正表。2 420 B 的价格是什么。</span></span><span class="mm">2 420 B</span></a></li>
+	<li><a href="ch7.html"><span class="tt">那么，你的链该选哪个<span class="dd">把一切折算成 gas，给一个可以自己拖动的成本模型，以及三段式迁移路径。</span></span><span class="mm">决策</span></a></li>
+</ol>
+
+<h2 data-n="阅读方式">三个约定</h2>
+
+<div class="terms">
+	<div class="term"><b>图可以单步播放</b><span>每张可视化下方有「下一步」，图内也可以按 <kbd>←</kbd> <kbd>→</kbd>。最后一步是完整形态，适合截图。<span class="mono">?still=9</span> 可以直接定格任意一步。</span></div>
+	<div class="term"><b>数字都能自己核对</b><span>所有尺寸都给到公式级别（<span class="mono">len₂ = ⌊log_w(len₁·(w−1))⌋+1</span> 这种），你可以拿计算器验。<a href="../docs/facts.md">事实卡与出处</a>在仓库里。</span></div>
+	<div class="term"><b>诚实标注简化</b><span>示意图里的 <span class="mono">k=14</span> 常被画成 4 棵树，<span class="mono">256 位</span>常被画成 4 位。每处简化都会标出来——被简化的只有规模，不是机制。</span></div>
+</div>
+
+<div class="note chain"><span class="t">这份材料的立场</span>
+<p>它不会告诉你"应该用 SLH-DSA"或"应该用 ML-DSA"。它会告诉你<strong>每个选择的账单长什么样</strong>，以及这笔账在什么条件下划算。</p>
+<p>因为最终的判断依赖你链的约束——而那个只有你知道。</p>
+</div>

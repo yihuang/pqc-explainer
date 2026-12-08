@@ -1,0 +1,9 @@
+build/
+.DS_Store
+__pycache__/
+video/out/seg/
+video/out/silent.mp4
+video/out/*.wav
+video/out/tts/
+video/out/tts_ds/
+video/web/film.mp4

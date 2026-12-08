@@ -1,0 +1,105 @@
+<div class="eyebrow">第一部 · 第一章</div>
+<h1>你手里的私钥，<em>正在过期</em></h1>
+
+<p class="lede">先别急着看算法。这一章只做一件事：把"后量子签名"这个模糊的焦虑，拆成三个可以被工程判断的问题——威胁什么时候到、它打的是谁、以及为什么"把密钥加长一点"这条路走不通。</p>
+
+<h2 data-n="1.1">一笔转账的签名，靠什么成立</h2>
+
+<p>你在钱包里点"确认"，本地私钥对交易哈希签名，得到一对 32 字节的 <span class="m">(r, s)</span>。全网节点用你的公钥验证它。这套流程的安全性，最后落在一句话上：</p>
+
+<div class="pull">已知 <span class="m">(r, s)</span> 和消息，<strong>没有多项式时间的算法</strong>能从公钥反推出私钥 <span class="m">d</span>。</div>
+
+<p>这句话在经典计算模型下是被广泛相信的——secp256k1 上的离散对数问题，目前最好的算法（Pollard's rho）是 <span class="m">O(√n) ≈ 2¹²⁸</span> 次操作。128 位安全，需要 2¹²⁸ 次椭圆曲线加法。这个数字大到没有物理意义。</p>
+
+<p>问题在于，"没有多项式时间的算法"这个断言，只对<strong>某一种计算模型</strong>成立。</p>
+
+<h2 data-n="1.2">Shor：这不是参数问题，是复杂度类问题</h2>
+
+<p>1994 年，Peter Shor 给出了两个算法：整数分解和离散对数，都能在量子计算机上用<strong>多项式时间</strong>求解。注意这个词——多项式。</p>
+
+<p>这是本节唯一需要你记住的东西。想象有人跟你说"我们被攻破了，把密钥从 256 位升到 512 位"。对经典攻击这是有效的：搜索空间从 <span class="m">2¹²⁸</span> 变到 <span class="m">2²⁵⁶</span>，攻击成本<strong>指数级</strong>上升。但对 Shor，成本随密钥长度只增长<strong>多项式</strong>级别——你升到 1024 位，攻击可能只慢十倍。</p>
+
+<div class="eq">
+	要让 Shor 跑不动，你得把曲线选到<br>
+	<span class="hl">物理上不存在的参数规模</span>
+	<span class="sm">加密可以靠"加长"续命（Grover 只带来开方级加速），签名不能——因为签名依赖的是结构化难题，而结构化难题正是 Shor 的目标。</span>
+</div>
+
+<p>顺手记一个推论，第二章会用上：Grover 算法对<strong>无结构搜索</strong>只给开方级加速。所以 256 位的哈希在量子敌手面前相当于 128 位——这正好够用，也正好解释了为什么 SLH-DSA 的 128 位参数组用的是 SHA-256，而 256 位参数组必须换成 SHA-512。</p>
+
+<h2 data-n="1.3">签名和加密，威胁的形状完全不同</h2>
+
+<p>这一点几乎所有科普都会说错，而它对架构判断很关键。</p>
+
+<p>对<strong>加密</strong>，"先收集、后解密"（harvest now, decrypt later）是真实威胁：攻击者今天录下你的密文，等量子计算机成熟再解。数据有长期保密价值，所以风险是<strong>立即</strong>的。</p>
+
+<p>对<strong>签名</strong>，这个逻辑不成立——签名不是机密，已经确认上链的交易也不会因为签名被破解而回滚。真正的威胁形状是：<strong>公钥已经在链上暴露、而资金还没有被花掉</strong>的那些输出。等到能造出量子计算机的那一天，这些输出可以被伪造签名直接花掉。</p>
+
+<div class="tw">
+<table>
+<caption>同一把量子计算机，对不同资产类别的威胁强度</caption>
+<thead><tr><th>暴露形态</th><th>公钥何时可见</th><th>风险窗口</th></tr></thead>
+<tbody>
+<tr><td>已花费过的 EOA</td><td>第一次发出交易后，永久暴露</td><td class="hi">高 · 余额一直可被伪造转走</td></tr>
+<tr><td>从未动过的 EOA</td><td>只有地址哈希，公钥未暴露</td><td>低 · 但一旦你为了迁移而动它，就暴露了</td></tr>
+<tr><td>地址复用 / 铭文 / 公开的收款地址</td><td>长期暴露</td><td class="hi">高</td></tr>
+<tr><td>P2PK 输出（早期比特币）</td><td>公钥直接写在 scriptPubKey 里</td><td class="hi">最高 · 从第一天就暴露</td></tr>
+<tr><td>合约里存的公钥或验证器</td><td>随合约状态长期可见</td><td class="hi">高 · 且无法靠用户自觉迁移</td></tr>
+<tr><td>一次性地址、静默支付</td><td>未使用前不可见</td><td>低</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>这张表的工程含义是：<strong>迁移不是"某天升级一下"</strong>。你需要让持有人在不暴露旧公钥的前提下把资产搬到新地址——这是一个<strong>协议层</strong>问题，不是密码库问题。这也正是比特币社区为 BIP-360（P2QRH）争论的焦点：它要给链加一种抗量子的输出类型，而真正的难点在于几十万持有旧输出的用户怎么安全搬过去。</p>
+
+<h2 data-n="1.4">时间表：2030 与 2035</h2>
+
+<p>不是"也许有一天"。NIST 在 2026 年 10 月定稿的 <em>IR 8547</em>（Transition to Post-Quantum Cryptography Standards）给出了明确口径：</p>
+
+<div class="terms">
+	<div class="term"><b>2030 之后 · 弃用</b><span>所有可被量子计算机攻破的公钥算法（RSA、ECDSA、EdDSA、DH……）被标记为 deprecated，<strong>不论密钥长度</strong>。注意定稿版收紧了范围：2024 年的草案只弃用 112 位强度那一档，定稿版把 RSA-3072、P-256、Ed25519 一并纳入。</span></div>
+	<div class="term"><b>2035 之后 · 禁止</b><span>在 NIST 标准与指南覆盖的用途中被 disallow。</span></div>
+	<div class="term"><b>联邦高价值系统更早</b><span>密钥建立不迟于 2030 年底，数字签名不迟于 2031 年底完成迁移。</span></div>
+</div>
+
+<p>2024 年 8 月，NIST 已经发布了三个终版标准：<strong>FIPS 203</strong>（ML-KEM，密钥封装）、<strong>FIPS 204</strong>（ML-DSA，格签名）、<strong>FIPS 205</strong>（SLH-DSA，哈希签名）。第四个 <strong>FN-DSA</strong>（FIPS 206，基于 Falcon）草案 2025 年 8 月提交，终版仍在路上。</p>
+
+<div class="note"><span class="t">对工程师的实际含义</span>
+<p>签名方案的迁移周期以"年"计：钱包固件、硬件签名器、合约、索引器、审计工具、合规文档，每一层都要动。所以<strong>决策点不在 2030，而在现在</strong>——你需要现在就知道自己会选哪个算法，因为选型会渗进地址格式和交易结构，改起来比换库贵得多。</p>
+</div>
+
+<h2 data-n="1.5">于是只剩两条路，以及三个数字</h2>
+
+<p>去掉椭圆曲线之后，能用的数学只剩几族。经过 NIST 八年的公开竞争与破译，活下来的主流是两条：</p>
+
+<p><strong>哈希族</strong>——只用哈希函数。你已知的全部工具是 <span class="m">H(x)</span>，它单向、抗碰撞。仅此而已。<strong>格族</strong>——基于高维格上的最短向量/学习带误差问题，需要新的数学机器。</p>
+
+<p>它们各自付出的代价，可以用三个数字概括：</p>
+
+<figure class="fig" data-steps="4" data-label="图 1.1"
+        data-claim="三个数字：64 字节、2 420 字节、7 856 字节。它们不是实现差异，而是三种设计哲学的指纹。">
+<!--FIG:sizes-->
+</figure>
+
+<p>64 字节、2420 字节、7856 字节。这三个数不是"实现差异"，而是<strong>三种设计哲学的指纹</strong>：椭圆曲线把安全压缩进 64 字节，是因为它信任一个精巧的代数结构；哈希族不敢信任任何结构，于是只能把"证明"摊开写成数据；格族试图在两者之间取一个位置。</p>
+
+<div class="note key"><span class="t">整部材料要回答的问题</span>
+<p>如果我们手上只剩一个哈希函数 <span class="m">H</span>，怎么造出一个签名方案？而且——为了不让签名变成几兆字节——每一步我们要扔掉什么、换来什么？</p>
+<p>答案是四个台阶：<strong>Lamport → Winternitz → Merkle/XMSS → SLH-DSA</strong>。每一级都是被上一级的缺陷逼出来的。走完这条路，SLH-DSA 的参数表就不再是需要背的数字，而是可以手推的结论。</p>
+</div>
+
+<h2 data-n="1.6">这份材料怎么读</h2>
+
+<p>后面的章节是按因果顺序排的，不是按重要性：</p>
+
+<ul>
+<li><strong>第 2–5 章（第二部）</strong>是主线。从 Lamport 一路推到 SLH-DSA，全程只用哈希。每一章结尾都会留下一个无法解决的缺陷，下一章的任务就是消掉它。</li>
+<li><strong>第 6 章</strong>是岔路。格族的 ML-DSA 用完全不同的方式回答同一个问题，其中"拒绝采样"那一段是整个方案里最反直觉、也最容易被实现者写错的地方。</li>
+<li><strong>第 7 章</strong>是落点。把前面所有代价换算成你链上的 gas、字节和运维约束。</li>
+</ul>
+
+<p>每张图都可以点"下一步"逐步点亮，也可以在图上按 <kbd>←</kbd> <kbd>→</kbd>。图的最后一步是完整形态，适合截图存档。</p>
+
+<div class="note chain"><span class="t">阅读约定</span>
+<p><span class="m">n</span> 是哈希输出的字节数（128 位安全用 <span class="m">n=16</span>，256 位用 <span class="m">n=32</span>）。<span class="m">w</span> 是 Winternitz 参数。<span class="m">H</span> 是任意一个抗量子哈希，<span class="m">PRF</span> 是伪随机函数——在 SLH-DSA 里这两者都从同一个底层哈希实例化出来。所有尺寸都给公式，你可以拿计算器复核。</p>
+</div>

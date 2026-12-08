@@ -1,0 +1,88 @@
+<svg id="f-euf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+
+  <rect width="1040" height="420" fill="#0e131c"/>
+
+  <defs>
+    <marker id="ar-euf-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="ar-euf-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FC6255"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="40" font-size="13" font-weight="600" fill="#dde6f2">EUF-CMA：不可伪造是一个游戏</text>
+  <text x="40" y="60" font-size="11" fill="#7c8da3">EUF-CMA = 选择消息攻击下的存在性不可伪造</text>
+
+  <!-- ============ 左：挑战者 ============ -->
+  <rect x="40" y="90" width="252" height="250" rx="10" fill="#121a26" stroke="#58C4DD" stroke-opacity=".55"/>
+  <text x="64" y="118" font-size="13" font-weight="600" fill="#58C4DD">挑战者 Challenger</text>
+  <text x="64" y="137" font-size="10.5" fill="#7c8da3">握着密钥，也负责验证</text>
+
+  <g data-at="1" class="lift">
+    <rect x="64" y="152" width="204" height="46" rx="7" fill="#1c2434" stroke="#F0AC5F" stroke-width="1.3"/>
+    <text x="80" y="172" font-size="12" font-weight="600" fill="#F0AC5F" font-family="ui-monospace, Menlo, monospace">sk</text>
+    <text x="80" y="187" font-size="10" fill="#7c8da3">签名私钥 · 从不外泄</text>
+
+    <rect x="64" y="206" width="204" height="46" rx="7" fill="#131c28" stroke="#58C4DD" stroke-width="1.3"/>
+    <text x="80" y="226" font-size="12" font-weight="600" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">pk</text>
+    <text x="80" y="241" font-size="10" fill="#7c8da3">公钥 · 第 1 步交给 A</text>
+  </g>
+
+  <text x="64" y="274" font-size="10.5" fill="#a9b8cc" font-family="ui-monospace, Menlo, monospace">KeyGen() → (sk, pk)</text>
+  <text x="64" y="292" font-size="10.5" fill="#7c8da3">签名用 sk 算，验证用 pk 算</text>
+
+  <g data-at="2" class="lift">
+    <rect x="64" y="306" width="204" height="28" rx="14" fill="rgba(88,196,221,.10)" stroke="#58C4DD" stroke-dasharray="3 3"/>
+    <text x="166" y="324" font-size="10.5" fill="#58C4DD" text-anchor="middle">此处扮演：签名预言机</text>
+  </g>
+
+  <!-- ============ 右：敌手 ============ -->
+  <rect x="748" y="90" width="252" height="250" rx="10" fill="#121a26" stroke="#FC6255" stroke-opacity=".55"/>
+  <text x="772" y="118" font-size="13" font-weight="600" fill="#FC6255">敌手 A</text>
+  <text x="772" y="137" font-size="10.5" fill="#7c8da3">任何多项式时间的算法</text>
+
+  <circle cx="781" cy="166" r="2.5" fill="#58C4DD"/>
+  <text x="791" y="170" font-size="11.5" fill="#a9b8cc">看得见：公钥 pk</text>
+  <circle cx="781" cy="192" r="2.5" fill="#FC6255"/>
+  <text x="791" y="196" font-size="11.5" fill="#a9b8cc">能问：任意多次签名</text>
+  <circle cx="781" cy="218" r="2.5" fill="#F0AC5F"/>
+  <text x="791" y="222" font-size="11.5" fill="#a9b8cc">拿不到：私钥 sk</text>
+
+  <text x="772" y="272" font-size="10.5" fill="#7c8da3">全部信息来源 = pk + 预言机的回答</text>
+
+  <g data-at="3" class="lift">
+    <rect x="772" y="306" width="204" height="28" rx="14" fill="rgba(252,98,85,.10)" stroke="#FC6255" stroke-dasharray="3 3"/>
+    <text x="874" y="324" font-size="10.5" fill="#FC6255" text-anchor="middle">重复旧签名不算赢</text>
+  </g>
+
+  <!-- ============ 中间：游戏的三次交锋 ============ -->
+  <g data-at="1" class="lift">
+    <line x1="300" y1="140" x2="740" y2="140" stroke="#58C4DD" stroke-width="1.6" marker-end="url(#ar-euf-b)"/>
+    <text x="520" y="132" font-size="9.5" fill="#7c8da3" text-anchor="middle" letter-spacing="1">SETUP</text>
+    <text x="520" y="157" font-size="12" fill="#58C4DD" text-anchor="middle">公钥 pk</text>
+  </g>
+
+  <g data-at="2" class="lift">
+    <line x1="740" y1="204" x2="300" y2="204" stroke="#FC6255" stroke-width="1.6" marker-end="url(#ar-euf-r)"/>
+    <text x="520" y="196" font-size="9.5" fill="#7c8da3" text-anchor="middle" letter-spacing="1">SIGNING ORACLE · 查询</text>
+    <text x="520" y="221" font-size="12" fill="#FC6255" text-anchor="middle">帮我签 m₁, m₂, …<tspan dx="8" font-size="10.5" fill="#7c8da3">不限次数</tspan></text>
+
+    <line x1="300" y1="252" x2="740" y2="252" stroke="#58C4DD" stroke-width="1.6" marker-end="url(#ar-euf-b)"/>
+    <text x="520" y="244" font-size="9.5" fill="#7c8da3" text-anchor="middle" letter-spacing="1">SIGNING ORACLE · 应答</text>
+    <text x="520" y="269" font-size="12" fill="#58C4DD" text-anchor="middle">σ₁, σ₂, …</text>
+  </g>
+
+  <g data-at="3" class="lift">
+    <line x1="740" y1="316" x2="300" y2="316" stroke="#FC6255" stroke-width="1.6" marker-end="url(#ar-euf-r)"/>
+    <text x="520" y="308" font-size="9.5" fill="#7c8da3" text-anchor="middle" letter-spacing="1">FORGERY</text>
+    <text x="520" y="333" font-size="12" fill="#FC6255" text-anchor="middle">(m*, σ*)<tspan dx="8" font-size="10.5" fill="#7c8da3">m* 是没问过的新消息</tspan></text>
+  </g>
+
+  <!-- ============ 第 4 步：判定 ============ -->
+  <g data-at="4" class="lift">
+    <rect x="40" y="356" width="960" height="48" rx="8" fill="rgba(255,216,102,.07)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="376" font-size="13" font-weight="600" fill="#FFD866" text-anchor="middle">若 σ* 能通过验证，A 就赢了</text>
+    <text x="520" y="395" font-size="10.5" fill="#FFD866" text-anchor="middle">EUF-CMA = 任何多项式时间的 A 都赢不了这个游戏</text>
+  </g>
+</svg>

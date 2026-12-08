@@ -1,0 +1,106 @@
+<svg id="f-forge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 452" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="452" fill="#0e131c"/>
+
+  <text x="24" y="34" font-size="12" fill="#7c8da3">一个 4 位摘要的玩具版本（真实是 256 位）。每个位是一对秘密，签一次只交出其中一个。</text>
+
+  <!-- ===== 行标签 ===== -->
+  <text x="24" y="96" font-size="11" fill="#7c8da3">消息 m₁ 摘要</text>
+  <text x="24" y="144" font-size="11" fill="#F0AC5F">0 号秘密</text>
+  <text x="24" y="192" font-size="11" fill="#F0AC5F">1 号秘密</text>
+  <text x="24" y="240" font-size="11" fill="#7c8da3">消息 m₂ 摘要</text>
+
+  <!-- ===== 列标题 ===== -->
+  <text x="295" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 0</text>
+  <text x="467" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 1</text>
+  <text x="639" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 2</text>
+  <text x="811" y="69" font-size="10" fill="#2e4054" text-anchor="middle">位 3</text>
+
+  <!-- ===== d1 摘要徽标 ===== -->
+  <g data-at="2">
+    <rect x="220" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="295" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="392" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="467" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="564" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="639" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="736" y="88" width="150" height="26" rx="5" fill="#1a2434" stroke="#58C4DD"/>
+    <text x="811" y="106" font-size="12" fill="#58C4DD" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+  </g>
+
+  <!-- ===== 底格：全部未泄露 ===== -->
+  <g stroke="#2e4054" fill="#151d29" stroke-dasharray="4 4">
+    <rect x="220" y="126" width="150" height="34" rx="6"/>
+    <rect x="392" y="126" width="150" height="34" rx="6"/>
+    <rect x="564" y="126" width="150" height="34" rx="6"/>
+    <rect x="736" y="126" width="150" height="34" rx="6"/>
+    <rect x="220" y="174" width="150" height="34" rx="6"/>
+    <rect x="392" y="174" width="150" height="34" rx="6"/>
+    <rect x="564" y="174" width="150" height="34" rx="6"/>
+    <rect x="736" y="174" width="150" height="34" rx="6"/>
+  </g>
+  <g font-size="11.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">
+    <text x="295" y="148">sk₀</text><text x="467" y="148">sk₀</text><text x="639" y="148">sk₀</text><text x="811" y="148">sk₀</text>
+    <text x="295" y="196">sk₁</text><text x="467" y="196">sk₁</text><text x="639" y="196">sk₁</text><text x="811" y="196">sk₁</text>
+  </g>
+
+  <!-- ===== 第一次签名交出的 4 个 ===== -->
+  <g data-at="3">
+    <rect x="220" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="295" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="392" y="126" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="467" y="148" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="564" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="639" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="736" y="174" width="150" height="34" rx="6" fill="#241d12" stroke="#F0AC5F" stroke-width="1.6"/>
+    <text x="811" y="196" font-size="11.5" fill="#F0AC5F" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <text x="902" y="196" font-size="10.5" fill="#F0AC5F">签名 #1</text>
+    <text x="902" y="211" font-size="10" fill="#7c8da3">交出这 4 个</text>
+  </g>
+
+  <!-- ===== d2 摘要徽标 ===== -->
+  <g data-at="4">
+    <rect x="220" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="295" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="392" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="467" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1</text>
+    <rect x="564" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="639" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <rect x="736" y="222" width="150" height="26" rx="5" fill="#241a1a" stroke="#FC6255"/>
+    <text x="811" y="240" font-size="12" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+    <text x="902" y="240" font-size="10.5" fill="#FC6255">签名 #2</text>
+  </g>
+
+  <!-- ===== 第二次签名：另外 4 个也补齐 ===== -->
+  <g data-at="4">
+    <rect x="220" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="295" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="392" y="174" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="467" y="196" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₁</text>
+    <rect x="564" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="639" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <rect x="736" y="126" width="150" height="34" rx="6" fill="#2a1716" stroke="#FC6255" stroke-width="1.6"/>
+    <text x="811" y="148" font-size="11.5" fill="#FC6255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">sk₀</text>
+    <text x="24" y="272" font-size="11" fill="#FC6255">8 个秘密，全部出现在两条签名里。</text>
+  </g>
+
+  <!-- ===== 伪造 ===== -->
+  <g data-at="5">
+    <rect x="24" y="292" width="992" height="88" rx="9" fill="#121a26" stroke="#2e4054"/>
+    <text x="44" y="316" font-size="11.5" fill="#7c8da3">攻击者现在想伪造一条新消息 m*，摘要 d* = 0 0 1 1：</text>
+    <text x="470" y="316" font-size="11" fill="#7c8da3">需要的 4 个秘密 →</text>
+    <g font-size="11" fill="#83C167" font-family="ui-monospace, Menlo, monospace">
+      <text x="620" y="316">位0: sk₀ ✓</text>
+      <text x="720" y="316">位1: sk₁ ✓</text>
+      <text x="820" y="316">位2: sk₀ ✓</text>
+      <text x="920" y="316">位3: sk₀ ✓</text>
+    </g>
+    <text x="44" y="348" font-size="12" fill="#FC6255">全部命中。从这里开始，<tspan fill="#dde6f2">这个公钥能签出任意消息</tspan>——不需要任何计算，直接抄。</text>
+    <text x="44" y="368" font-size="10.5" fill="#7c8da3">注：真实 256 位摘要要让某两位正好互补需要 2²⁵⁶ 次尝试。但复用的代价是指数级的，见正文。</text>
+  </g>
+
+  <!-- ===== 结论 ===== -->
+  <g data-at="6">
+    <rect x="24" y="396" width="992" height="40" rx="8" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="421" font-size="12.5" fill="#FFD866" text-anchor="middle">Lamport 的正确性证明里，"只用一次"不是一个建议——它是整个证明的前提。</text>
+  </g>
+</svg>

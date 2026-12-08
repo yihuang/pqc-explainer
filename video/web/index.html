@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Signature From Nothing — hash-based signatures</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#111621; --line:#1e2633; --text:#ecebe6; --dim:#8b96a8;
+    --blue:#58c4dd; --yellow:#ffd866; --purple:#b181db; --green:#83c167; --red:#fc6255;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif)}
+  body{min-height:100vh;background:
+      radial-gradient(1200px 600px at 50% -10%, #131a26 0%, transparent 60%),
+      linear-gradient(180deg,#0b0e14,#0d1118 40%,#0b0e14);}
+  header{max-width:1560px;margin:0 auto;padding:38px 34px 18px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  h1{font-size:clamp(28px,3.4vw,48px);font-weight:500;letter-spacing:-.01em;margin:10px 0 8px}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap}
+  .meta b{color:var(--text);font-weight:400}
+  main{max-width:1560px;margin:0 auto;padding:8px 34px 60px;display:grid;
+       grid-template-columns:minmax(0,1fr) 380px;gap:26px;align-items:start}
+  .stage{min-width:0}
+  .player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);
+          border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  video{width:100%;height:100%;display:block;background:#000}
+  .captionband{min-height:76px;display:flex;align-items:center;justify-content:center;
+        padding:12px 8px 2px}
+  .subs{text-align:center;max-width:1000px;transition:opacity .18s}
+  .subs span{display:inline-block;padding:.25em .4em;
+        font-size:clamp(14px,1.25vw,19px);line-height:1.4;color:#e9e7e1}
+  .subs.hidden{opacity:0}
+  .chapname{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+        color:#6f7c90;margin:14px 0 8px;height:14px}
+  .chapters{display:flex;gap:3px;margin:0}
+  .chapters button{flex:1;height:26px;border:0;background:#1a2230;border-radius:4px;cursor:pointer;
+        position:relative;overflow:hidden;padding:0}
+  .chapters button:hover{background:#243044}
+  .chapters button.on{background:#31405c}
+  .chapters button i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);opacity:.55;width:0}
+  .chapters button.done i{opacity:.8}
+  .chapters button span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+        font-family:var(--mono);font-size:10px;color:#aab6c8;letter-spacing:.06em}
+  .bar{display:flex;align-items:center;gap:12px;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .bar .grow{flex:1}
+  button.ctl{background:#151c28;border:1px solid var(--line);color:var(--text);border-radius:7px;
+        height:32px;min-width:34px;padding:0 10px;cursor:pointer;font-family:var(--mono);font-size:12px}
+  button.ctl:hover{border-color:#31405c;background:#1b2434}
+  button.ctl.on{color:var(--yellow);border-color:#3a4560}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;
+        background:#26303f;outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;
+        background:var(--yellow);border:0}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--yellow);border:0}
+  aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+        position:sticky;top:20px;display:flex;flex-direction:column;max-height:calc(100vh - 40px)}
+  .thead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;
+        border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;
+        letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .thead button{background:none;border:1px solid var(--line);color:var(--dim);border-radius:6px;
+        padding:5px 9px;font-family:var(--mono);font-size:10px;cursor:pointer}
+  .thead button:hover{color:var(--text);border-color:#31405c}
+  #lines{overflow:auto;padding:6px 0 14px;flex:1 1 auto;min-height:0}
+  .ln{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 16px;cursor:pointer;
+        border-left:2px solid transparent}
+  .ln:hover{background:#151c28}
+  .ln .t{font-family:var(--mono);font-size:10.5px;color:#5f6b7e;padding-top:3px}
+  .ln .x{font-size:14.5px;line-height:1.42;color:#c7ccd6}
+  .ln.on{background:#151d2b;border-left-color:var(--yellow)}
+  .ln.on .x{color:#f2f0ea}
+  .ln.on .t{color:var(--yellow)}
+  .foot{max-width:1560px;margin:0 auto;padding:0 34px 50px;font-family:var(--mono);
+        font-size:11px;color:#5f6b7e;line-height:1.7}
+  .foot a{color:#7d8ba0}
+  @media (max-width:1120px){
+    main{grid-template-columns:1fr}
+    aside{position:static;max-height:420px}
+    header,main,.foot{padding-left:18px;padding-right:18px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">hash-based cryptography · from first principles</div>
+  <h1>A Signature From Nothing</h1>
+  <div class="meta">
+    <span><b>10:25</b> runtime</span>
+    <span><b>11</b> chapters</span>
+    <span><b>88</b> narrated lines</span>
+    <span>1920×1080 · 30 fps</span>
+  </div>
+</header>
+<main>
+  <section class="stage">
+    <div class="player" id="player">
+      <video id="v" src="film.mp4" poster="poster.png" preload="metadata" playsinline></video>
+    </div>
+    <div class="captionband"><div class="subs" id="subs"><span id="subtxt"></span></div></div>
+    <div class="chapname"><span id="chapname"></span></div>
+    <div class="chapters" id="chapters"></div>
+    <div class="bar">
+      <button class="ctl" id="play" aria-label="play">▶</button>
+      <span id="clock">0:00 / 10:25</span>
+      <span class="grow"></span>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="seek" style="width:38%">
+      <button class="ctl on" id="cc" aria-label="subtitles">CC</button>
+      <button class="ctl" id="rate" aria-label="speed">1×</button>
+      <button class="ctl" id="fs" aria-label="fullscreen">⛶</button>
+    </div>
+  </section>
+  <aside>
+    <div class="thead"><span>Transcript</span>
+      <span><button id="copy">copy</button> <button id="vtt">.vtt</button></span>
+    </div>
+    <div id="lines"></div>
+  </aside>
+</main>
+<div class="foot">
+  Source: FIPS 205 (SLH-DSA), RFC 8391 (XMSS), Lamport 1979, Merkle 1979.
+  &nbsp;·&nbsp; <a href="film.mp4" download>download the film</a>
+  &nbsp;·&nbsp; space play/pause · ← → ±5 s · C subtitles · F fullscreen · 0–9 chapters
+</div>
+<script>
+const CHAPTERS = [{"n": "I", "t": "THE CONSTRUCTION", "s": 0.0, "d": 25.02}, {"n": "II", "t": "THE COMMITMENT", "s": 29.62, "d": 29.54}, {"n": "III", "t": "ONE BIT", "s": 59.16, "d": 42.42}, {"n": "IV", "t": "LAMPORT", "s": 101.58, "d": 60.94}, {"n": "V", "t": "CHAINS", "s": 162.52, "d": 117.26}, {"n": "VI", "t": "TREES", "s": 279.78, "d": 65.24}, {"n": "VII", "t": "STATE", "s": 345.02, "d": 47.76}, {"n": "VIII", "t": "HYPERTREE", "s": 392.78, "d": 79.14}, {"n": "IX", "t": "THE SIGNATURE", "s": 471.92, "d": 78.92}, {"n": "X", "t": "THE BILL", "s": 550.84, "d": 44.44}, {"n": "XI", "t": "CLOSE", "s": 595.28, "d": 27.8}];
+const LINES = [{"s": 0.0, "d": 5.91, "x": "This is a film about one construction: a digital signature built from nothing but a hash function."}, {"s": 6.06, "d": 12.27, "x": "We start with Lamport's idea from 1979, one bit at a time, and end with S-L-H-D-S-A, the scheme NIST standardized in 2024."}, {"s": 18.48, "d": 5.39, "x": "Each step exists because the previous one failed. Nothing here is arbitrary."}, {"s": 29.62, "d": 4.43, "x": "A hash function does more than hide. It lets you commit."}, {"s": 34.2, "d": 6.35, "x": "Announce the hash of a secret today. Reveal the secret tomorrow. Anyone can check that you did not change your mind."}, {"s": 40.7, "d": 3.47, "x": "You are locked in, but you were never exposed."}, {"s": 44.32, "d": 7.51, "x": "A signature is a commitment with two extra demands: only you could have made it, and it opens to exactly one message."}, {"s": 51.98, "d": 6.03, "x": "Everything else in this film is a way of meeting those two demands using nothing but hashes."}, {"s": 59.16, "d": 4.59, "x": "So start as small as possible. Can you sign a single bit?"}, {"s": 63.9, "d": 4.63, "x": "Pick two secrets. Hash each one. Publish both hashes."}, {"s": 68.68, "d": 4.63, "x": "The two hashes are the public key. The two secrets are the private key."}, {"s": 73.46, "d": 4.99, "x": "To sign a one, reveal the second secret. To sign a zero, reveal the first."}, {"s": 78.6, "d": 5.71, "x": "The verifier hashes what you sent, and compares it with the public key."}, {"s": 84.46, "d": 9.99, "x": "To forge the other bit, someone would need a secret that hashes to the other public value. That is a preimage — the one thing a hash will not give you."}, {"s": 94.6, "d": 5.83, "x": "One bit, signed. The message carried no secrets. It chose which lock you opened."}, {"s": 101.58, "d": 7.67, "x": "Now do it for every bit. Two secrets per bit. Five hundred twelve secrets. Sixteen kilobytes of public key."}, {"s": 109.4, "d": 7.71, "x": "To sign, reveal one secret per column. Two hundred fifty-six values. Eight kilobytes."}, {"s": 117.26, "d": 6.99, "x": "The verifier hashes each one, and checks its column. Two hundred fifty-six hashes."}, {"s": 124.4, "d": 4.47, "x": "This is Lamport's one-time signature. Still the cleanest idea in the field."}, {"s": 129.02, "d": 5.11, "x": "But the name is a warning. Sign one zero one one. Four secrets are out."}, {"s": 134.28, "d": 6.03, "x": "Now sign zero one zero zero. Four more. Every secret is out."}, {"s": 140.46, "d": 6.23, "x": "Nothing was inverted. No hash was broken. You simply handed over the other half."}, {"s": 146.84, "d": 6.79, "x": "With all eight secrets, anyone can sign anything. The signature did not fail. It was used twice."}, {"s": 153.78, "d": 7.59, "x": "So one-time is not a suggestion. It is the hypothesis. Everything that follows is a way of honoring it."}, {"s": 162.52, "d": 6.31, "x": "The first problem is size. Sixteen kilobytes to sign once is not something you can put on a blockchain."}, {"s": 168.98, "d": 3.95, "x": "So replace two secrets per bit with one chain per digit."}, {"s": 173.08, "d": 5.55, "x": "Hash a value to step forward. Hash it again, and step again."}, {"s": 178.78, "d": 7.95, "x": "The start of the chain is the secret. The end is the public key. Everything between is a signature waiting to be chosen."}, {"s": 186.88, "d": 8.03, "x": "To sign the digit nine, reveal the value at nine. The verifier walks the remaining six steps, and checks the end."}, {"s": 195.06, "d": 6.79, "x": "One value signs a four-bit digit. Sixty-four chains, instead of five hundred twelve secrets."}, {"s": 202.0, "d": 6.75, "x": "A four-bit digit is exactly a hexadecimal digit, and fifteen steps is exactly its range."}, {"s": 208.9, "d": 5.03, "x": "But the signature now leaks something new: the ability to move forward."}, {"s": 214.08, "d": 9.63, "x": "Anyone who sees the value at nine can compute ten, eleven, twelve. A signature at nine is also a signature at every larger digit."}, {"s": 223.86, "d": 5.87, "x": "A forgery would need a larger digit in every position. So we add a checksum."}, {"s": 229.88, "d": 7.95, "x": "Each digit is paired with a correction, so that the message digits plus the checksum digits always sum to nine hundred sixty."}, {"s": 237.98, "d": 6.99, "x": "With sixty-four digits, that total is nine hundred sixty. The checksum is the number that makes up the difference."}, {"s": 245.12, "d": 11.35, "x": "Say a forger wants to change a nine into a ten. The checksum has to drop by one. In hexadecimal, zero one three zero becomes zero one two F."}, {"s": 256.62, "d": 11.47, "x": "The last digit goes up, from zero to F. That is easy: it only needs more hashing. But the middle digit goes down, from three to two. That means walking a chain backwards."}, {"s": 268.24, "d": 10.39, "x": "So forgery implies a preimage. Not probably — necessarily. This is WOTS: Winternitz one-time signatures."}, {"s": 279.78, "d": 10.31, "x": "Still one-time. To sign twice, you need two keys. To sign a billion times, you would need a billion keys. And a signature scheme cannot ask you to publish them all."}, {"s": 290.24, "d": 5.59, "x": "Merkle's answer: put the public keys at the leaves of a tree, and hash upward."}, {"s": 295.98, "d": 7.31, "x": "Each parent is the hash of its two children. At the top, one value: the root. Thirty-two bytes."}, {"s": 303.44, "d": 5.95, "x": "The root is the public key. It commits to every leaf at once, and it never changes size."}, {"s": 309.54, "d": 4.79, "x": "The verifier never needs the other leaves. Only the ones on the path."}, {"s": 314.48, "d": 6.83, "x": "To sign with leaf three, send its one-time signature, and the three sibling hashes on the path up."}, {"s": 321.46, "d": 7.07, "x": "The verifier rebuilds the leaf, hashes upward three times, and compares the result with the root."}, {"s": 328.68, "d": 4.35, "x": "The signature grew by ninety-six bytes, not by a new key."}, {"s": 333.18, "d": 5.07, "x": "One more level doubles the number of signatures, and adds only thirty-two bytes."}, {"s": 338.4, "d": 5.47, "x": "Height ten gives one thousand twenty-four signatures, and a two and a half kilobyte signature."}, {"s": 345.02, "d": 4.15, "x": "But the tree has a cost that has nothing to do with size."}, {"s": 349.32, "d": 5.71, "x": "To sign with leaf three, the signer has to remember that leaf three is the next unused one."}, {"s": 355.18, "d": 5.59, "x": "The key is no longer just data. It is data, plus a position."}, {"s": 360.92, "d": 4.31, "x": "The key is deterministic. The index is not."}, {"s": 365.38, "d": 6.55, "x": "Now restore from a backup. Clone a container. Run two signers behind a load balancer."}, {"s": 372.08, "d": 5.27, "x": "Both think the next leaf is three. Both sign. Both use leaf three."}, {"s": 377.5, "d": 4.43, "x": "And you already know what happens when a one-time key signs twice."}, {"s": 382.08, "d": 9.55, "x": "This is why X-M-S-S is excellent for firmware, and terrible for a public account. Nothing cryptographic failed. The bookkeeping failed."}, {"s": 392.78, "d": 10.35, "x": "To escape, remove the memory. The signer must derive any key on demand. The verifier must learn which key was used, without being told."}, {"s": 403.28, "d": 5.71, "x": "Derive every secret from one seed and an address. A few bytes in. A secret out."}, {"s": 409.14, "d": 6.35, "x": "The seed never leaves the signer. The address is public: a tree index, and a leaf index."}, {"s": 415.64, "d": 5.99, "x": "Take the address from the message itself. The verifier can recompute it. Nothing needs to be remembered."}, {"s": 421.78, "d": 6.23, "x": "The tree can now be enormous, because you never build all of it. Only the path you use."}, {"s": 428.16, "d": 10.07, "x": "But a single tree still has a limit. Two to the sixty-three leaves would give two to the sixty-three signatures, and computing its root would cost two to the sixty-three hashes."}, {"s": 438.38, "d": 5.63, "x": "No machine will ever compute that root. So the tree has to be small."}, {"s": 444.16, "d": 6.39, "x": "Nine levels. Five hundred twelve leaves. The top tree takes milliseconds to build."}, {"s": 450.7, "d": 7.39, "x": "Its root is sixteen bytes, and sixteen bytes is exactly what one one-time key can sign."}, {"s": 458.24, "d": 5.95, "x": "So put a second small tree above the first, and let one of its leaves sign the lower root."}, {"s": 464.34, "d": 6.43, "x": "Repeat that seven times. Each layer certifies the one below it. The top root is the public key."}, {"s": 471.92, "d": 5.67, "x": "At the bottom, the message also has to be compressed to sixteen bytes. That is FORS."}, {"s": 477.74, "d": 7.47, "x": "Split the message digest into fourteen chunks of twelve bits. Each chunk picks one leaf in its own small tree."}, {"s": 485.36, "d": 6.43, "x": "Open one path per tree. The fourteen roots hash into sixteen bytes. Call it F."}, {"s": 491.94, "d": 7.03, "x": "Now layer zero signs F. Its signature, plus a nine-node path, produces R zero."}, {"s": 499.12, "d": 9.71, "x": "Layer one signs R zero. Its signature, plus a path, produces R one. And so on, seven times, up to the public key."}, {"s": 508.98, "d": 10.15, "x": "To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, and compare the last one with the public key."}, {"s": 519.28, "d": 9.75, "x": "Count the bytes: sixteen of randomness, fourteen FORS paths of thirteen nodes, and seven layers of a WOTS signature plus a nine-node path."}, {"s": 529.18, "d": 9.23, "x": "Sixteen times one, plus fourteen times thirteen, plus seven times forty-four. Seven thousand eight hundred fifty-six bytes."}, {"s": 538.56, "d": 6.15, "x": "This is S-L-H-D-S-A, the small variant. And there is no counter anywhere."}, {"s": 544.86, "d": 4.83, "x": "Sign the same message twice, from two machines, and nothing leaks."}, {"s": 550.84, "d": 7.03, "x": "The price is size and time. Seven thousand eight hundred fifty-six bytes, against sixty-four."}, {"s": 558.02, "d": 7.55, "x": "Signing costs hundreds of thousands of hashes. Verification costs thousands. Both are predictable."}, {"s": 565.72, "d": 7.07, "x": "In exchange, the assumption shrinks to almost nothing: that this hash resists preimages and collisions."}, {"s": 572.94, "d": 7.07, "x": "Grover's algorithm halves it, so a two hundred fifty-six bit digest still gives a hundred twenty-eight bits of quantum security."}, {"s": 580.16, "d": 5.75, "x": "Compare that with lattices: faster, smaller, and resting on a younger assumption."}, {"s": 586.06, "d": 8.07, "x": "Hash-based signatures are not the fastest, or the smallest. They are the ones you can still believe when everything else is in question."}, {"s": 595.28, "d": 8.95, "x": "Look at what we built. A secret, hashed. Many secrets, chained. Many chains, treed. Many trees, stacked."}, {"s": 604.38, "d": 7.47, "x": "A signature is not a proof of who you are. It is a set of openings that walk from a message to a public root."}, {"s": 612.0, "d": 5.87, "x": "No new mathematics. Only the oldest one-way function we have, used with enough care."}, {"s": 618.02, "d": 3.91, "x": "That is hash-based cryptography. Thank you for watching."}];
+const DURATION = 625.28;
+
+const v = document.getElementById('v');
+const subs = document.getElementById('subs');
+const subtxt = document.getElementById('subtxt');
+const playBtn = document.getElementById('play');
+const clock = document.getElementById('clock');
+const scrub = document.getElementById('scrub');
+const ccBtn = document.getElementById('cc');
+const rateBtn = document.getElementById('rate');
+const fsBtn = document.getElementById('fs');
+const linesBox = document.getElementById('lines');
+const chaptersBox = document.getElementById('chapters');
+
+const fmt = s => { s = Math.max(0, s|0); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+const findLine = t => {
+  let lo = 0, hi = LINES.length - 1, k = -1;
+  while (lo <= hi) { const m = (lo+hi)>>1; if (LINES[m].s <= t) { k = m; lo = m+1; } else hi = m-1; }
+  return k;
+};
+
+// chapters ------------------------------------------------------------------
+CHAPTERS.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.title = c.n + '. ' + c.t;
+  b.style.flexGrow = c.d;
+  b.innerHTML = '<i></i><span>' + (i+1) + '</span>';
+  b.onclick = () => { v.currentTime = c.s + 0.01; v.play(); };
+  chaptersBox.appendChild(b);
+});
+const chapBtns = [...chaptersBox.children];
+
+// transcript ----------------------------------------------------------------
+LINES.forEach((l, i) => {
+  const d = document.createElement('div');
+  d.className = 'ln'; d.dataset.i = i;
+  d.innerHTML = '<span class="t">' + fmt(l.s) + '</span><span class="x"></span>';
+  d.querySelector('.x').textContent = l.x;
+  d.onclick = () => { v.currentTime = l.s + 0.02; v.play(); };
+  linesBox.appendChild(d);
+});
+const lineEls = [...linesBox.children];
+let userScrollUntil = 0;
+linesBox.addEventListener('wheel', () => userScrollUntil = performance.now() + 4000, {passive:true});
+linesBox.addEventListener('touchmove', () => userScrollUntil = performance.now() + 4000, {passive:true});
+
+let cur = -2, curChap = -1;
+function tick() {
+  const t = v.currentTime;
+  const i = findLine(t);
+  if (i !== cur) {
+    cur = i;
+    lineEls.forEach((el, j) => el.classList.toggle('on', j === i));
+    if (i >= 0 && t < LINES[i].s + LINES[i].d + 0.4) {
+      subtxt.textContent = LINES[i].x;
+      subs.classList.toggle('hidden', !ccOn || t > LINES[i].s + LINES[i].d + 0.4);
+    } else {
+      subs.classList.add('hidden');
+    }
+    if (i >= 0 && performance.now() > userScrollUntil) {
+      const el = lineEls[i];
+      const box = linesBox.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      linesBox.scrollTop += (r.top - box.top) - (box.height - r.height) / 2;
+    }
+  }
+  // chapter progress
+  let ci = 0;
+  for (let k=0;k<CHAPTERS.length;k++) if (t >= CHAPTERS[k].s) ci = k;
+  if (ci !== curChap) {
+    curChap = ci;
+    chapBtns.forEach((b,j)=>b.classList.toggle('on', j===ci));
+    document.getElementById('chapname').textContent = CHAPTERS[ci].n + ' · ' + CHAPTERS[ci].t;
+  }
+  chapBtns.forEach((b,j) => {
+    const c = CHAPTERS[j];
+    const p = Math.min(1, Math.max(0, (t - c.s) / c.d));
+    b.querySelector('i').style.width = (p*100) + '%';
+    b.classList.toggle('done', p >= 1);
+  });
+  clock.textContent = fmt(t) + ' / ' + fmt(DURATION);
+  scrub.value = (t / DURATION) * 1000;
+  requestAnimationFrame(tick);
+}
+
+let ccOn = true;
+playBtn.onclick = () => v.paused ? v.play() : v.pause();
+v.onplay = () => playBtn.textContent = '❚❚';
+v.onpause = () => playBtn.textContent = '▶';
+v.onclick = () => v.paused ? v.play() : v.pause();
+v.ontimeupdate = () => { if (Math.abs(scrub.value/1000*DURATION - v.currentTime) > 1) scrub.value = v.currentTime/DURATION*1000; };
+scrub.oninput = () => { v.currentTime = scrub.value/1000 * DURATION; };
+ccBtn.onclick = () => { ccOn = !ccOn; ccBtn.classList.toggle('on', ccOn); subs.classList.toggle('hidden', !ccOn); };
+const rates = [1, 1.25, 1.5, 0.75];
+let ri = 0;
+rateBtn.onclick = () => { ri = (ri+1) % rates.length; v.playbackRate = rates[ri]; rateBtn.textContent = rates[ri] + '×'; };
+fsBtn.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.getElementById('player').requestFullscreen(); };
+
+// deep link: index.html?t=176 opens at 2:56
+const Q = new URLSearchParams(location.search);
+if (Q.has('t')) {
+  const go = () => { v.currentTime = Math.max(0, Math.min(DURATION, parseFloat(Q.get('t')) || 0)); };
+  v.addEventListener('loadedmetadata', go);
+  go();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  if (e.code === 'ArrowLeft') v.currentTime = Math.max(0, v.currentTime - 5);
+  if (e.code === 'ArrowRight') v.currentTime = Math.min(DURATION, v.currentTime + 5);
+  if (e.code === 'KeyJ') v.currentTime = Math.max(0, v.currentTime - 10);
+  if (e.code === 'KeyL') v.currentTime = Math.min(DURATION, v.currentTime + 10);
+  if (e.code === 'KeyC') ccBtn.click();
+  if (e.code === 'KeyF') fsBtn.click();
+  if (/^Digit[0-9]$/.test(e.code)) { const k = +e.code.slice(5); if (CHAPTERS[k]) { v.currentTime = CHAPTERS[k].s + 0.01; v.play(); } }
+});
+
+document.getElementById('copy').onclick = async () => {
+  const txt = LINES.map(l => '[' + fmt(l.s) + '] ' + l.x).join('\n\n');
+  try { await navigator.clipboard.writeText(txt); document.getElementById('copy').textContent = 'copied'; }
+  catch(e) { document.getElementById('copy').textContent = 'ctrl+c'; }
+  setTimeout(()=>document.getElementById('copy').textContent='copy', 1400);
+};
+document.getElementById('vtt').onclick = () => {
+  const pad = n => String(n).padStart(2,'0');
+  const t = s => `00:${pad(Math.floor(s/60))}:${pad(Math.floor(s%60))}.${String(Math.floor(s%1*1000)).padStart(3,'0')}`;
+  let out = 'WEBVTT\n\n';
+  LINES.forEach(l => { out += t(l.s) + ' --> ' + t(l.s + l.d) + '\n' + l.x + '\n\n'; });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out], {type:'text/vtt'}));
+  a.download = 'a-signature-from-nothing.vtt'; a.click();
+};
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

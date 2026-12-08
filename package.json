@@ -1,0 +1,10 @@
+{
+  "name": "pqc-explainer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "qa": "python3 tools/qa.py"
+  }
+}

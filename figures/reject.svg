@@ -1,0 +1,68 @@
+<svg id="f-reject" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 408" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-rj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="408" fill="#0e131c"/>
+  <text x="28" y="28" font-size="12" fill="#7c8da3">一维示意：真实世界里 y、z、s₁ 都是 256 维向量，但"为什么必须拒绝"在一维就看得很清楚。</text>
+
+  <!-- 主轴：120 = −γ₁，525 = 0，930 = +γ₁ -->
+  <line x1="120" y1="88" x2="930" y2="88" stroke="#2e4054" stroke-width="1.4"/>
+  <line x1="120" y1="82" x2="120" y2="94" stroke="#2e4054"/><line x1="930" y1="82" x2="930" y2="94" stroke="#2e4054"/>
+  <line x1="525" y1="82" x2="525" y2="94" stroke="#2e4054"/>
+  <text x="120" y="76" font-size="10" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">−γ₁</text>
+  <text x="525" y="76" font-size="10" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0</text>
+  <text x="930" y="76" font-size="10" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">+γ₁</text>
+
+  <!-- 第 1 步：y -->
+  <g data-at="1">
+    <circle cx="700" cy="88" r="6" fill="#58C4DD"/>
+    <text x="700" y="110" font-size="10.5" fill="#58C4DD" text-anchor="middle">y 在这一段里均匀抽取</text>
+  </g>
+
+  <!-- 第 2 步：z = y + c·s1 -->
+  <g data-at="2">
+    <line x1="706" y1="88" x2="726" y2="88" stroke="#FFD866" stroke-width="1.6" marker-end="url(#ar-rj)"/>
+    <circle cx="732" cy="88" r="6" fill="#FFD866"/>
+    <text x="748" y="84" font-size="10.5" fill="#FFD866">z = y + c·s₁</text>
+    <text x="748" y="70" font-size="10" fill="#7c8da3">平移量很小，量级 β = τ·η</text>
+  </g>
+
+  <!-- 第 3 步：分布区间随 s₁ 平移 -->
+  <g data-at="3">
+    <text x="120" y="132" font-size="10.5" fill="#a9b8cc">不做处理时，z 的分布区间会整体跟着 s₁ 平移：</text>
+    <rect x="120" y="142" width="810" height="15" rx="3" fill="rgba(88,196,221,.28)" stroke="#58C4DD"/>
+    <text x="938" y="154" font-size="10" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">s₁ = a</text>
+    <rect x="136" y="163" width="810" height="15" rx="3" fill="rgba(240,172,95,.28)" stroke="#F0AC5F"/>
+    <text x="954" y="175" font-size="10" fill="#F0AC5F" font-family="ui-monospace, Menlo, monospace">s₁ = b</text>
+    <line x1="930" y1="136" x2="930" y2="184" stroke="#FC6255" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="120" y="198" font-size="10.5" fill="#FC6255">两条边界错开的那一点点，就是 s₁ 泄露出来的信息</text>
+  </g>
+
+  <!-- 第 4 步：拒绝区间 -->
+  <g data-at="4">
+    <rect x="136" y="218" width="778" height="16" rx="3" fill="rgba(131,193,103,.16)" stroke="#83C167" stroke-dasharray="4 3"/>
+    <rect x="136" y="218" width="16" height="16" rx="3" fill="rgba(252,98,85,.25)" stroke="#FC6255"/>
+    <rect x="898" y="218" width="16" height="16" rx="3" fill="rgba(252,98,85,.25)" stroke="#FC6255"/>
+    <text x="525" y="230" font-size="10" fill="#83C167" text-anchor="middle">接受区间：|z| ≤ γ₁ − β</text>
+    <text x="144" y="252" font-size="10" fill="#FC6255" text-anchor="middle">拒绝</text>
+    <text x="906" y="252" font-size="10" fill="#FC6255" text-anchor="middle">拒绝</text>
+    <text x="525" y="252" font-size="10.5" fill="#a9b8cc" text-anchor="middle">掉出去就整条作废，换一个新的 y 从头再来</text>
+  </g>
+
+  <!-- 第 5 步：拒绝后分布一致 -->
+  <g data-at="5">
+    <text x="120" y="284" font-size="10.5" fill="#83C167">拒绝之后，两条分布完全重合：</text>
+    <rect x="136" y="294" width="778" height="16" rx="3" fill="rgba(88,196,221,.30)" stroke="#58C4DD"/>
+    <rect x="136" y="294" width="778" height="16" rx="3" fill="none" stroke="#F0AC5F" stroke-dasharray="5 4"/>
+    <text x="525" y="332" font-size="11" fill="#83C167" text-anchor="middle">攻击者拿到的 z 里<tspan fill="#dde6f2">不含 s₁ 的任何信息</tspan></text>
+    <text x="525" y="350" font-size="10" fill="#7c8da3" text-anchor="middle">这就是拒绝采样（rejection sampling）：牺牲重试次数，换来"签名不泄露密钥"</text>
+  </g>
+
+  <!-- 结论 -->
+  <g data-at="6">
+    <rect x="28" y="366" width="984" height="34" rx="7" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="388" font-size="11.5" fill="#FFD866" text-anchor="middle">签名者平均要重来约 4 次。"签一次"其实是"抽一次，通过了才算"。</text>
+  </g>
+</svg>

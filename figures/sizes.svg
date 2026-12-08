@@ -1,0 +1,64 @@
+<svg id="f-sizes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="400" fill="#0e131c"/>
+
+  <!-- ============ 坐标轴：log 刻度 ============ -->
+  <g>
+    <line x1="342.5" y1="96" x2="342.5" y2="310" stroke="#22303f"/>
+    <line x1="495" y1="96" x2="495" y2="310" stroke="#22303f"/>
+    <line x1="647.5" y1="96" x2="647.5" y2="310" stroke="#22303f"/>
+    <line x1="800" y1="96" x2="800" y2="310" stroke="#22303f"/>
+    <line x1="190" y1="96" x2="190" y2="310" stroke="#2e4054"/>
+
+    <line x1="190" y1="310" x2="800" y2="310" stroke="#2e4054" stroke-width="1.2"/>
+
+    <text x="190" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">10 B</text>
+    <text x="342.5" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">100 B</text>
+    <text x="495" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1 KB</text>
+    <text x="647.5" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">10 KB</text>
+    <text x="800" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">100 KB</text>
+
+    <text x="190" y="84" font-size="11" fill="#7c8da3">横轴：签名字节数（对数刻度，每格 ×10）</text>
+  </g>
+
+  <!-- ============ 第 1 步：现状 ============ -->
+  <g data-at="1" class="lift">
+    <rect x="190" y="112" width="123" height="24" rx="3" fill="#7c8da3" fill-opacity=".3" stroke="#7c8da3" stroke-width="1.4"/>
+    <text x="178" y="120" font-size="12.5" font-weight="600" fill="#dde6f2" text-anchor="end">ECDSA</text>
+    <text x="178" y="134" font-size="10" fill="#7c8da3" text-anchor="end">secp256k1 · 现状</text>
+    <text x="305" y="128" font-size="11" font-weight="600" fill="#a9b8cc" text-anchor="end" font-family="ui-monospace, Menlo, monospace">64 B</text>
+    <rect x="318" y="114" width="272" height="22" fill="#0e131c"/>
+    <text x="327" y="128" font-size="11.5" fill="#a9b8cc">今天：64 字节，一个格子都填不满</text>
+  </g>
+
+  <!-- ============ 第 2 步：格 ============ -->
+  <g data-at="2" class="lift">
+    <rect x="190" y="156" width="363.5" height="22" rx="3" fill="#B181DB" fill-opacity=".3" stroke="#B181DB" stroke-width="1.4"/>
+    <rect x="190" y="186" width="384.3" height="22" rx="3" fill="#B181DB" fill-opacity=".3" stroke="#B181DB" stroke-width="1.4"/>
+    <text x="178" y="171" font-size="12" fill="#dde6f2" text-anchor="end">ML-DSA-44<tspan dx="4" font-size="10" fill="#B181DB">格</tspan></text>
+    <text x="178" y="201" font-size="12" fill="#dde6f2" text-anchor="end">ML-DSA-65<tspan dx="4" font-size="10" fill="#B181DB">格</tspan></text>
+    <text x="545.5" y="172" font-size="11" font-weight="600" fill="#B181DB" text-anchor="end" font-family="ui-monospace, Menlo, monospace">2 420 B</text>
+    <text x="566.3" y="202" font-size="11" font-weight="600" fill="#B181DB" text-anchor="end" font-family="ui-monospace, Menlo, monospace">3 309 B</text>
+    <rect x="582" y="170" width="196" height="22" fill="#0e131c"/>
+    <text x="588" y="185" font-size="11.5" fill="#B181DB">格：2.4–4.6 KB，约 <tspan font-weight="600">38 倍</tspan></text>
+  </g>
+
+  <!-- ============ 第 3 步：哈希 ============ -->
+  <g data-at="3" class="lift">
+    <rect x="190" y="240" width="441.5" height="22" rx="3" fill="#58C4DD" fill-opacity=".3" stroke="#58C4DD" stroke-width="1.4"/>
+    <rect x="190" y="270" width="530" height="22" rx="3" fill="#58C4DD" fill-opacity=".3" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="178" y="255" font-size="12" fill="#dde6f2" text-anchor="end">SLH-DSA-128s<tspan dx="4" font-size="10" fill="#58C4DD">哈希</tspan></text>
+    <text x="178" y="285" font-size="12" fill="#dde6f2" text-anchor="end">SLH-DSA-256s<tspan dx="4" font-size="10" fill="#58C4DD">哈希</tspan></text>
+    <text x="623.5" y="256" font-size="11" font-weight="600" fill="#58C4DD" text-anchor="end" font-family="ui-monospace, Menlo, monospace">7 856 B</text>
+    <text x="712" y="286" font-size="11" font-weight="600" fill="#58C4DD" text-anchor="end" font-family="ui-monospace, Menlo, monospace">29 792 B</text>
+    <rect x="728" y="254" width="212" height="22" fill="#0e131c"/>
+    <text x="734" y="270" font-size="11.5" fill="#58C4DD">哈希：7.9–29.8 KB，约 <tspan font-weight="600">123–465 倍</tspan></text>
+  </g>
+
+  <!-- ============ 第 4 步：结论 ============ -->
+  <g data-at="4" class="lift">
+    <rect x="24" y="16" width="992" height="44" rx="8" fill="rgba(255,216,102,.07)" stroke="rgba(255,216,102,.42)"/>
+    <text x="520" y="43" font-size="13" font-weight="600" fill="#FFD866" text-anchor="middle">尺寸不是细节，它决定了这笔交易能不能上链</text>
+  </g>
+
+  <text x="190" y="358" font-size="10" fill="#7c8da3">数据：FIPS 204（ML-DSA）、FIPS 205（SLH-DSA）标准参数集；ECDSA 按 secp256k1 的 (r, s) 共 64 B 计</text>
+</svg>

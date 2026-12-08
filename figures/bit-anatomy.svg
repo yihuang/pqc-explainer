@@ -1,0 +1,103 @@
+<svg id="f-bit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ar-bit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="ar-bit-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FFD866"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="400" fill="#0e131c"/>
+
+  <!-- ============ 左：密钥对 ============ -->
+  <rect x="24" y="26" width="452" height="348" rx="10" fill="#121a26" stroke="#22303f"/>
+  <text x="48" y="56" font-size="13" font-weight="600" fill="#dde6f2">① 密钥生成</text>
+  <text x="48" y="76" font-size="11" fill="#7c8da3">对消息摘要的第 i 位而言</text>
+
+  <!-- sk 两个 -->
+  <g data-at="1" class="lift">
+    <rect x="56" y="96" width="182" height="42" rx="7" fill="#1c2434" stroke="#F0AC5F" stroke-width="1.4"/>
+    <text x="147" y="116" font-size="12.5" fill="#F0AC5F" text-anchor="middle" font-weight="600">sk₀⁽ⁱ⁾</text>
+    <text x="147" y="131" font-size="10" fill="#7c8da3" text-anchor="middle">32 字节随机数</text>
+
+    <rect x="266" y="96" width="182" height="42" rx="7" fill="#1c2434" stroke="#F0AC5F" stroke-width="1.4"/>
+    <text x="357" y="116" font-size="12.5" fill="#F0AC5F" text-anchor="middle" font-weight="600">sk₁⁽ⁱ⁾</text>
+    <text x="357" y="131" font-size="10" fill="#7c8da3" text-anchor="middle">32 字节随机数</text>
+  </g>
+
+  <!-- H 箭头 -->
+  <g data-at="2">
+    <line x1="147" y1="138" x2="147" y2="182" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+    <line x1="357" y1="138" x2="357" y2="182" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+    <text x="156" y="166" font-size="11.5" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">H</text>
+    <text x="366" y="166" font-size="11.5" fill="#58C4DD" font-family="ui-monospace, Menlo, monospace">H</text>
+  </g>
+
+  <!-- pk 两个 -->
+  <g data-at="2" class="lift">
+    <rect x="56" y="188" width="182" height="42" rx="7" fill="#131c28" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="147" y="208" font-size="12" fill="#58C4DD" text-anchor="middle" font-weight="600">pk₀⁽ⁱ⁾ = H(sk₀⁽ⁱ⁾)</text>
+    <text x="147" y="223" font-size="10" fill="#7c8da3" text-anchor="middle">单向：看不出 sk</text>
+
+    <rect x="266" y="188" width="182" height="42" rx="7" fill="#131c28" stroke="#58C4DD" stroke-width="1.4"/>
+    <text x="357" y="208" font-size="12" fill="#58C4DD" text-anchor="middle" font-weight="600">pk₁⁽ⁱ⁾ = H(sk₁⁽ⁱ⁾)</text>
+    <text x="357" y="223" font-size="10" fill="#7c8da3" text-anchor="middle">单向：看不出 sk</text>
+  </g>
+
+  <g data-at="2">
+    <text x="56" y="258" font-size="11" fill="#83C167">公钥里没有秘密，只有两个哈希值。</text>
+    <text x="56" y="276" font-size="11" fill="#7c8da3">全世界都可以拿它来验证，而无法反推。</text>
+  </g>
+
+  <!-- 第 5 步：谁泄露、谁还锁着 -->
+  <g data-at="5">
+    <rect x="56" y="292" width="182" height="30" rx="15" fill="rgba(131,193,103,.10)" stroke="#83C167" stroke-dasharray="3 3"/>
+    <text x="147" y="311" font-size="10.5" fill="#83C167" text-anchor="middle">始终没有离开签名者</text>
+    <rect x="266" y="292" width="182" height="30" rx="15" fill="rgba(255,216,102,.10)" stroke="#FFD866"/>
+    <text x="357" y="311" font-size="10.5" fill="#FFD866" text-anchor="middle">被写进了签名</text>
+  </g>
+
+  <!-- ============ 右：签名与验证 ============ -->
+  <rect x="500" y="26" width="516" height="348" rx="10" fill="#121a26" stroke="#22303f"/>
+  <text x="524" y="56" font-size="13" font-weight="600" fill="#dde6f2">② 签名与验证</text>
+  <text x="524" y="76" font-size="11" fill="#7c8da3">摘要这一位是 1，就只交出 sk₁⁽ⁱ⁾</text>
+
+  <!-- 摘要位 -->
+  <g data-at="3" class="lift">
+    <rect x="524" y="96" width="164" height="46" rx="7" fill="#1a2434" stroke="#8b9bb4"/>
+    <text x="606" y="115" font-size="10" fill="#7c8da3" text-anchor="middle">摘要 d 的第 i 位</text>
+    <text x="606" y="134" font-size="17" fill="#FFD866" text-anchor="middle" font-weight="700" font-family="ui-monospace, Menlo, monospace">1</text>
+
+    <line x1="688" y1="119" x2="742" y2="119" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+
+    <rect x="748" y="96" width="244" height="46" rx="7" fill="#1c2434" stroke="#FFD866" stroke-width="1.4"/>
+    <text x="870" y="115" font-size="10.5" fill="#7c8da3" text-anchor="middle">签名 = ( … , 这一项 , … )</text>
+    <text x="870" y="134" font-size="12.5" fill="#FFD866" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, monospace">sig[i] = sk₁⁽ⁱ⁾</text>
+  </g>
+
+  <!-- 验证 -->
+  <g data-at="4" class="lift">
+    <rect x="524" y="188" width="204" height="52" rx="7" fill="#131c28" stroke="#58C4DD"/>
+    <text x="626" y="209" font-size="11.5" fill="#58C4DD" text-anchor="middle" font-weight="600">验证者手算一次</text>
+    <text x="626" y="227" font-size="11.5" fill="#dde6f2" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">H(sig[i]) = ?</text>
+
+    <line x1="736" y1="214" x2="788" y2="214" stroke="#58C4DD" stroke-width="1.5" marker-end="url(#ar-bit)"/>
+
+    <rect x="794" y="188" width="198" height="52" rx="7" fill="rgba(131,193,103,.08)" stroke="#83C167"/>
+    <text x="893" y="209" font-size="11.5" fill="#83C167" text-anchor="middle" font-weight="600">与 pk₁⁽ⁱ⁾ 比对</text>
+    <text x="893" y="227" font-size="11.5" fill="#83C167" text-anchor="middle">一致 ✓ 接受</text>
+  </g>
+
+  <g data-at="4">
+    <text x="524" y="266" font-size="11" fill="#7c8da3">不一致就拒绝。验证者不需要知道 sk，</text>
+    <text x="524" y="283" font-size="11" fill="#7c8da3">只需要相信「H 是单向的」。</text>
+  </g>
+
+  <!-- 第 5 步结语 -->
+  <g data-at="5">
+    <rect x="524" y="296" width="468" height="42" rx="8" fill="rgba(255,216,102,.06)" stroke="rgba(255,216,102,.4)"/>
+    <text x="758" y="314" font-size="11" fill="#FFD866" text-anchor="middle">一位的秘密只交出 1 个 → 这个位置「用掉了一半」</text>
+    <text x="758" y="330" font-size="10.5" fill="#7c8da3" text-anchor="middle">若再用同一个密钥签另一个摘要，某些位会要求另一位秘密</text>
+  </g>
+</svg>
