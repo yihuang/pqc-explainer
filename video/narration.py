@@ -165,17 +165,22 @@ ACTS = [
         "lines": [
             "The variant we build is the small one: sixteen-byte values, one hundred twenty-eight bits. "
             "So its one-time keys sign sixteen bytes: thirty-two message chains, plus three checksum chains.",
-            "But the message can be any length. So it has to be compressed to sixteen bytes first.",
-            "Hash the message. Two hundred fifty-six bits. Sixty-four hexadecimal digits.",
+            "The obvious thing is to hash the message down to sixteen bytes, and sign that. It does not work.",
+            "WOTS can only move forward along a chain. A signature shows one point per chain. "
+            "So an attacker can grind messages until every digit is at least as large as the one you revealed.",
+            "About four billion tries, and he has a forgery. The value we sign must not be something "
+            "he can grind and then use directly.",
+            "FORS fixes this. Each chunk of the digest gets its own tree of four thousand ninety-six leaves. "
+            "The root commits to all of them; opening one leaf proves which one the chunk chose.",
+            "So hash the message: two hundred fifty-six bits.",
             "Take the first one hundred sixty-eight bits, and cut them into fourteen chunks of twelve.",
             "Twelve bits is an index from zero to four thousand ninety-five. "
-            "Each chunk gets its own tree, with that many leaves.",
-            "Read the twelve bits as twelve left-or-right choices. That walks you to one leaf. "
-            "Open that leaf, and the twelve sibling hashes on the way up.",
-            "Fourteen chunks, fourteen paths. The fourteen roots hash into sixteen bytes. This is F. "
+            "Read the twelve bits as twelve left-or-right choices: that walks you to one leaf.",
+            "Open that leaf, and the twelve sibling hashes on the way up. Thirteen values prove one chunk.",
+            "Fourteen chunks, fourteen paths. The fourteen roots hash into sixteen bytes: F. "
             "And F is what layer zero signs.",
-            "This is FORS. It is few-time, not one-time. Sign again, and you open more leaves. "
-            "The parameters allow a few signatures, not many.",
+            "A forged F, ground out from the digest, is useless without the fourteen paths. "
+            "That is why FORS is here. It is few-time, not one-time: another signature opens more leaves.",
         ],
     },
     {

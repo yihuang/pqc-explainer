@@ -891,6 +891,7 @@ def act_fors(g, t, L):
     dig = hashlib.sha256(b"message").hexdigest()
     chunk = dig[0:3]
     val = int(chunk, 16)
+    y16 = dig[0:32]
 
     # ---------------- 0. which parameter set -----------------------------
     a0 = ramp(t, 0.0, 0.8) * (1 - ramp(t, L(1) - 0.5, L(1) + 0.2))
@@ -902,7 +903,6 @@ def act_fors(g, t, L):
         g.text(445, 480, "n = 32 B", 34, DIM, a0, "center")
         g.text(445, 530, "64 + 3 = 67 values", 21, DIM, a0, "center")
         g.text(445, 572, "2 144 B", 21, DIM, a0, "center")
-
         g.rect(1080, 370, 590, 250, mix(BG, YELLOW, 0.07), a0, 10)
         g.frame(1080, 370, 590, 250, YELLOW, 1.6, a0, 10)
         g.text(1375, 420, "SLH-DSA-128s", 20, YELLOW, a0, "center")
@@ -911,23 +911,63 @@ def act_fors(g, t, L):
         g.text(1375, 572, "560 B per one-time key", 21, YELLOW, a0, "center")
         g.arrow(680, 495, 1060, 495, FAINT, 1.6, 12, a0 * 0.6, dash=(9, 6), phase=-t * 40)
 
-    # ---------------- A. why: anything -> 16 bytes -----------------------
-    aA = ramp(t, L(1) - 0.3, L(1) + 0.5) * (1 - ramp(t, L(2) - 0.4, L(2) + 0.4))
-    if aA > 0.01:
-        g.rect(180, 400, 320, 220, mix(BG, TEXT, 0.03), aA, 10)
-        g.frame(180, 400, 320, 220, FAINT, 1.4, aA, 10)
-        for i, w in enumerate([240, 280, 210, 260, 190, 240]):
-            g.rect(210, 440 + i * 28, w, 8, mix(BG, DIM, 0.5), aA, 4)
-        g.text(340, 660, "message, any length", 22, DIM, aA, "center")
-        g.rect(1180, 470, 220, 64, mix(BG, BLUE, 0.12), aA, 8)
-        g.frame(1180, 470, 220, 64, BLUE, 1.6, aA, 8)
-        g.text(1290, 512, "16 bytes", 26, BLUE, aA, "center")
-        g.text(1290, 440, "what layer 0 can sign", 19, DIM, aA, "center")
-        g.arrow(520, 502, 1140, 502, FAINT, 1.6, 12, aA * 0.6, dash=(9, 6), phase=-t * 40)
-        g.text(830, 460, "compress", 22, SOFT, aA, "center")
+    # ---------------- 1. the obvious idea -------------------------------
+    a1 = ramp(t, L(1) - 0.3, L(1) + 0.4) * (1 - ramp(t, L(2) - 0.4, L(2) + 0.2))
+    if a1 > 0.01:
+        g.rect(210, 380, 240, 120, mix(BG, TEXT, 0.03), a1, 8)
+        g.frame(210, 380, 240, 120, FAINT, 1.2, a1, 8)
+        for i, w in enumerate([190, 210, 160, 190]):
+            g.rect(230, 406 + i * 22, w, 6, mix(BG, DIM, 0.5), a1, 3)
+        g.text(330, 530, "message", 19, DIM, a1, "center")
+        S.hashbox(g, 540, 440, 72, a1, BLUE, "h", 0.04)
+        g.arrow(460, 440, 502, 440, BLUE, 1.6, 10, a1, dash=(8, 6), phase=-t * 50)
+        g.rect(660, 408, 260, 64, mix(BG, BLUE, 0.12), a1, 8)
+        g.frame(660, 408, 260, 64, BLUE, 1.6, a1, 8)
+        g.text(790, 450, "y = 16 B", 24, BLUE, a1, "center")
+        g.arrow(602, 440, 650, 440, BLUE, 1.6, 10, a1, dash=(8, 6), phase=-t * 50)
+        g.text(960, 330, "the obvious idea: hash to 16 bytes, then sign it", 24, SOFT, a1, "center")
+        g.text(960, 560, "one WOTS key, one signature", 20, DIM, a1, "center")
 
-    # ---------------- B. hash to 256 bits --------------------------------
-    aB = ramp(t, L(2) - 0.2, L(2) + 0.6) * (1 - ramp(t, L(4) - 0.6, L(4) + 0.2))
+    # ---------------- 2. why that fails ---------------------------------
+    a2 = ramp(t, L(2) - 0.2, L(2) + 0.6) * (1 - ramp(t, L(4) - 0.5, L(4) + 0.1))
+    if a2 > 0.01:
+        rng = random.Random(3)
+        x0, cell = 250, 44
+        for i in range(32):
+            d = int(y16[i], 16)
+            dp = min(15, d + rng.choice([1, 1, 2, 3]))
+            g.rect(x0 + i * cell, 430, cell - 4, 44, mix(BG, TEXT, 0.05), a2, 3)
+            g.text(x0 + i * cell + (cell - 4) / 2, 460, "%X" % d, 17, SOFT, a2, "center")
+            st = ramp(t, L(2) + 0.8 + i * 0.03, L(2) + 1.1 + i * 0.03) * a2
+            g.rect(x0 + i * cell, 560, cell - 4, 44, mix(BG, GREEN, 0.10), st, 3)
+            g.text(x0 + i * cell + (cell - 4) / 2, 590, "%X" % dp, 17, GREEN, st, "center")
+        g.text(220, 410, "your digest", 18, DIM, a2)
+        g.text(220, 544, "the attacker's digest", 18, GREEN, a2)
+        g.arrow(220, 520, 220, 552, GREEN, 1.4, 8, a2 * 0.7)
+        g.text(960, 650, "every digit ≥ yours  ·  WOTS only moves forward", 22, GREEN, a2, "center")
+        a_cnt = ramp(t, L(3) - 0.2, L(3) + 0.5) * a2
+        if a_cnt > 0.01:
+            g.text(960, 710, "≈ 2$^{32}$ messages to find one", 26, YELLOW, a_cnt, "center")
+
+    # ---------------- 3. so a bare digest is a forgery ------------------
+    a3 = ramp(t, L(3) - 0.1, L(3) + 0.6) * (1 - ramp(t, L(4) - 0.4, L(4) + 0.2))
+    if a3 > 0.01:
+        g.frame(150, 400, 1620, 240, RED, 1.6, a3, 10)
+        g.text(960, 790, "a ground-out digest is already a forgery", 28, RED, a3, "center")
+
+    # ---------------- 4. what FORS does instead -------------------------
+    a4 = ramp(t, L(4) - 0.2, L(4) + 0.7) * (1 - ramp(t, L(5) - 0.6, L(5) + 0.1))
+    if a4 > 0.01:
+        _draw_tree(g, 980, 380, 700, 700, a4 * 0.85, PURPLE, lit=5, depth=3)
+        g.rect(880, 336, 200, 52, mix(BG, YELLOW, 0.10), a4, 7)
+        g.frame(880, 336, 200, 52, YELLOW, 1.5, a4, 7)
+        g.text(980, 372, "root  R", 22, YELLOW, a4, "center")
+        g.text(980, 780, "one tree per chunk  ·  4096 leaves", 22, DIM, a4, "center")
+        g.text(980, 830, "the root commits to all of them", 24, PURPLE, a4, "center")
+
+    # ---------------- 5. hash to 256 bits -------------------------------
+    x0, cw = 660, 34
+    aB = ramp(t, L(5) - 0.2, L(5) + 0.6) * (1 - ramp(t, L(7) - 0.8, L(7) - 0.1))
     if aB > 0.01:
         g.rect(180, 440, 240, 110, mix(BG, TEXT, 0.03), aB, 8)
         g.frame(180, 440, 240, 110, FAINT, 1.2, aB, 8)
@@ -936,36 +976,32 @@ def act_fors(g, t, L):
         g.text(300, 590, "message", 20, DIM, aB, "center")
         S.hashbox(g, 540, 495, 76, aB, BLUE, "h", 0.04)
         g.arrow(430, 495, 496, 495, BLUE, 1.6, 10, aB, dash=(8, 6), phase=-t * 50)
-        x0, cw = 660, 34
         for i in range(32):
-            st = ramp(t, L(2) + 0.2 + i * 0.02, L(2) + 0.5 + i * 0.02) * aB
+            st = ramp(t, L(5) + 0.2 + i * 0.02, L(5) + 0.5 + i * 0.02) * aB
             g.rect(x0 + i * cw, 472, cw - 3, 46, mix(BG, PURPLE, 0.10), st, 3)
             g.text(x0 + i * cw + (cw - 3) / 2, 504, dig[i * 2:i * 2 + 2], 15, PURPLE, st, "center")
         g.text(960, 440, "256 bits  ·  32 bytes  ·  64 hex digits", 20, DIM, aB, "center")
 
-    # ---------------- C. 168 bits -> 14 chunks ---------------------------
-    aC = ramp(t, L(3) - 0.2, L(3) + 0.6) * (1 - ramp(t, L(4) - 0.8, L(4) + 0.1))
+    # ---------------- 6. 168 bits -> 14 chunks --------------------------
+    aC = ramp(t, L(6) - 0.2, L(6) + 0.6) * (1 - ramp(t, L(7) - 0.8, L(7) + 0.1))
     if aC > 0.01:
-        # highlight the first 21 bytes
         g.frame(656, 466, 21 * cw - 2, 58, YELLOW, 1.6, aC * 0.9, 4)
         g.line(660, 540, 660 + 21 * cw - 4, 540, YELLOW, 1.2, aC * 0.6)
         g.text(660 + 10.5 * cw, 566, "168 bits  ·  21 bytes", 18, YELLOW, aC, "center")
-        # 14 chunks
         bx0, bw = 196, 110
         for i in range(14):
-            st = ramp(t, L(3) + 0.3 + i * 0.06, L(3) + 0.7 + i * 0.06) * aC
+            st = ramp(t, L(6) + 0.3 + i * 0.06, L(6) + 0.7 + i * 0.06) * aC
             g.rect(bx0 + i * bw, 660, 96, 52, mix(BG, PURPLE, 0.13), st, 5)
             g.frame(bx0 + i * bw, 660, 96, 52, PURPLE, 1.2, st * 0.8, 5)
             g.text(bx0 + i * bw + 48, 695, dig[i * 3:i * 3 + 3].upper(), 19, PURPLE, st, "center")
         g.text(960, 750, "14 chunks × 12 bits = 168 bits", 20, DIM, aC, "center")
 
-    # ---------------- D/E. twelve bits walk down a tree ------------------
-    aD = ramp(t, L(4) - 0.2, L(4) + 0.6) * (1 - ramp(t, L(6) - 0.8, L(6) - 0.1))
+    # ---------------- 7/8. twelve bits walk down a tree -----------------
+    aD = ramp(t, L(7) - 0.2, L(7) + 0.6) * (1 - ramp(t, L(9) - 0.8, L(9) - 0.1))
     if aD > 0.01:
         bits = [int(b) for b in format(val, "012b")]
         g.text(200, 250, "chunk 0 = 0x%s = %d" % (chunk.upper(), val), 24, YELLOW, aD)
         g.text(200, 288, "twelve bits, twelve choices", 19, DIM, aD)
-
         cx, cy, w, step = 1120, 330, 620, 38
         x, half = cx, w
         path = [(x, cy)]
@@ -977,40 +1013,34 @@ def act_fors(g, t, L):
             sibs.append((xs, y))
             g.line(x, y - step, xs, y, PURPLE, 1.0, aD * 0.25)
             g.circle(xs, y, 3.0, PURPLE, aD * 0.45)
-            g.line(x, y - step, xc, y, YELLOW, 1.6, aD * 0.9 if k < 12 else aD * 0.4)
+            g.line(x, y - step, xc, y, YELLOW, 1.6, aD * 0.9)
             g.circle(xc, y, 4.4, YELLOW, aD)
             path.append((xc, y))
             x, half = xc, half / 2
         g.circle(cx, cy, 5, YELLOW, aD)
         g.text(cx + 16, cy + 6, "root", 18, YELLOW, aD)
-        # the leaf
         g.rect(path[-1][0] - 60, path[-1][1] + 10, 120, 40, mix(BG, YELLOW, 0.10), aD, 6)
         g.frame(path[-1][0] - 60, path[-1][1] + 10, 120, 40, YELLOW, 1.4, aD, 6)
         g.text(path[-1][0], path[-1][1] + 37, "leaf", 17, YELLOW, aD, "center")
-
-        # bit chips on the left
         for k, b in enumerate(bits):
             y = cy + (k + 1) * step
-            lit = ramp(t, L(4) + 0.5 + k * 0.18, L(4) + 0.7 + k * 0.18) * aD
+            lit = ramp(t, L(7) + 0.5 + k * 0.18, L(7) + 0.7 + k * 0.18) * aD
             g.rect(340, y - 14, 120, 28, mix(BG, TEXT, 0.04), aD, 4)
             g.frame(340, y - 14, 120, 28, FAINT, 1.0, aD * 0.3, 4)
             g.text(364, y + 6, str(b), 16, YELLOW, lit, "center")
-            g.text(408, y + 6, "right" if b else "left", 15,
-                   YELLOW if b else BLUE, lit)
-
-        # the auth path
-        a5 = ramp(t, L(5) - 0.2, L(5) + 0.6) * aD
+            g.text(408, y + 6, "right" if b else "left", 15, YELLOW if b else BLUE, lit)
+        a5 = ramp(t, L(8) - 0.2, L(8) + 0.6) * aD
         if a5 > 0.01:
             for (xs, y) in sibs:
                 g.ring(xs, y, 8, PURPLE, 1.6, a5 * 0.9)
                 g.circle(xs, y, 3.2, PURPLE, a5)
             g.text(660, 890, "open the leaf, plus the twelve siblings: 13 values", 21, PURPLE, a5)
 
-    # ---------------- F. fourteen roots -> F ----------------------------
-    aF = ramp(t, L(6) - 0.2, L(6) + 0.7) * (1 - ramp(t, end - 1.0, end - 0.2))
+    # ---------------- 9. fourteen roots -> F ----------------------------
+    aF = ramp(t, L(9) - 0.2, L(9) + 0.7) * (1 - ramp(t, end - 1.2, end - 0.3))
     if aF > 0.01:
         for i in range(14):
-            st = ramp(t, L(6) + 0.1 + i * 0.05, L(6) + 0.5 + i * 0.05) * aF
+            st = ramp(t, L(9) + 0.1 + i * 0.05, L(9) + 0.5 + i * 0.05) * aF
             _draw_tree(g, 230 + i * 105, 500, 610, 86, st * 0.8, PURPLE, lit=i % 4, depth=2)
         g.line(200, 660, 1600, 660, FAINT, 1.2, aF * 0.5)
         g.arrow(900, 674, 900, 716, BLUE, 1.8, 12, aF * 0.9)
@@ -1019,13 +1049,13 @@ def act_fors(g, t, L):
         g.text(900, 758, "F  ·  16 B", 21, BLUE, aF, "center")
         g.text(960, 820, "fourteen roots, hashed together", 20, DIM, aF, "center")
 
-    # ---------------- G. few-time ---------------------------------------
-    aG = ramp(t, L(7) - 0.2, L(7) + 0.7)
+    # ---------------- 10. few-time --------------------------------------
+    aG = ramp(t, L(10) - 0.2, L(10) + 0.7)
     if aG > 0.01:
         g.circle(230 + 11, 610, 4.4, YELLOW, aG)
         g.circle(230 + 43, 610, 4.4, ORANGE, aG)
         g.frame(196, 586, 92, 52, ORANGE, 1.2, aG * 0.8, 5)
-        g.text(242, 700, "one more signature, one more leaf", 16, ORANGE, aG, "center")
+        g.text(242, 700, "another signature, another leaf", 16, ORANGE, aG, "center")
         g.text(960, 890, "few-time: a few signatures, not many", 24, ORANGE, aG, "center")
 
 
