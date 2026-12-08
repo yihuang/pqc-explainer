@@ -84,7 +84,8 @@ ACTS = [
             "Everything between is a signature waiting to be chosen.",
             "To sign the digit nine, reveal the value at nine. "
             "The verifier walks the remaining six steps, and checks the end.",
-            "One value signs a four-bit digit. Sixty-four chains, instead of five hundred twelve secrets.",
+            "One value signs a four-bit digit. With thirty-two-byte values, that is sixty-four chains, "
+            "instead of five hundred twelve secrets.",
             "A four-bit digit is exactly a hexadecimal digit, and fifteen steps is exactly its range.",
             "But the signature now leaks something new: the ability to move forward.",
             "Anyone who sees the value at nine can compute ten, eleven, twelve. "
@@ -162,8 +163,9 @@ ACTS = [
         "num": "IX",
         "title": "FORS",
         "lines": [
-            "Layer zero can only sign sixteen bytes. But the message can be any length. "
-            "So the message has to be compressed to sixteen bytes first.",
+            "The variant we build is the small one: sixteen-byte values, one hundred twenty-eight bits. "
+            "So its one-time keys sign sixteen bytes: thirty-two message chains, plus three checksum chains.",
+            "But the message can be any length. So it has to be compressed to sixteen bytes first.",
             "Hash the message. Two hundred fifty-six bits. Sixty-four hexadecimal digits.",
             "Take the first one hundred sixty-eight bits, and cut them into fourteen chunks of twelve.",
             "Twelve bits is an index from zero to four thousand ninety-five. "

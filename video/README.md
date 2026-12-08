@@ -4,7 +4,7 @@ An English, 3blue1brown-style film about **hash-based signatures** — built fro
 hash function alone, following one construction from Lamport (1979) to
 SLH-DSA (FIPS 205, 2024).
 
-- `out/hash-based-signatures.mp4` — 1920×1080, 30 fps, 11:02, H.264 + AAC
+- `out/hash-based-signatures.mp4` — 1920×1080, 30 fps, 11:13, H.264 + AAC
 - `out/script.md` — narration with timestamps
 - `out/poster.png` — 120 s frame
 - `web/index.html` — **web edition**: same film, live subtitles, chapters,
