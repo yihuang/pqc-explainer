@@ -1,0 +1,1941 @@
+{
+ "clips": {
+  "02178f6610e2d6da4391": {
+   "bytes": 187620,
+   "dur": 4.161542,
+   "engine": "say",
+   "file": "cache/tts/say/02178f6610e2d6da4391.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=027 chains",
+   "text": "Hash a value to step forward. Hash it again, and step again.",
+   "voice": "Daniel"
+  },
+  "034405bf479fc6a8bb72": {
+   "bytes": 231944,
+   "dur": 5.166621,
+   "engine": "say",
+   "file": "cache/tts/say/034405bf479fc6a8bb72.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=067 hypertree",
+   "text": "So put a second small tree above the first, and let one of its leaves sign the lower root.",
+   "voice": "Daniel"
+  },
+  "06672af223bc1e3320d8": {
+   "bytes": 457004,
+   "dur": 9.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/06672af223bc1e3320d8.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=002 intro",
+   "text": "We start with Lamport's idea from 1979, one bit at a time, and end with S-L-H-D-S-A, the scheme NIST standardized in 2024.",
+   "voice": "stella"
+  },
+  "06d8b202446d895d9d7f": {
+   "at": "2026-12-08T09:52:49Z",
+   "bytes": 576400,
+   "dur": 12.977415,
+   "engine": "say",
+   "file": "cache/tts/say/06d8b202446d895d9d7f.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "The variant we build is the small one: sixteen-byte values, one hundred twenty-eight bits. So its one-time keys sign sixteen bytes: thirty-two message chains, plus three checksum chains.",
+   "voice": "Daniel"
+  },
+  "07a98ee410907011e331": {
+   "bytes": 253484,
+   "dur": 5.28,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/07a98ee410907011e331.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=091 bill",
+   "text": "Compare that with lattices: faster, smaller, and resting on a younger assumption.",
+   "voice": "stella"
+  },
+  "0868a2b06a1358a95eb3": {
+   "bytes": 277646,
+   "dur": 6.202948,
+   "engine": "say",
+   "file": "cache/tts/say/0868a2b06a1358a95eb3.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=086 close",
+   "text": "A signature is not a proof of who you are. It is a set of openings that walk from a message to a public root.",
+   "voice": "Daniel"
+  },
+  "09d25cb237df15f0a9c0": {
+   "bytes": 265004,
+   "dur": 5.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/09d25cb237df15f0a9c0.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=059 hypertree",
+   "text": "Derive every secret from one seed and an address. A few bytes in. A secret out.",
+   "voice": "stella"
+  },
+  "0a8436e400672877ba84": {
+   "bytes": 234284,
+   "dur": 4.88,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/0a8436e400672877ba84.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=055 state",
+   "text": "Both think the next leaf is three. Both sign. Both use leaf three.",
+   "voice": "stella"
+  },
+  "0b962ded2f4017f624f9": {
+   "bytes": 178604,
+   "dur": 3.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/0b962ded2f4017f624f9.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=009 onebit",
+   "text": "So start as small as possible. Can you sign a single bit?",
+   "voice": "stella"
+  },
+  "0de44d922f2331c04dbd": {
+   "bytes": 142950,
+   "dur": 3.148617,
+   "engine": "say",
+   "file": "cache/tts/say/0de44d922f2331c04dbd.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=050 state",
+   "text": "But the tree has a cost that has nothing to do with size.",
+   "voice": "Daniel"
+  },
+  "0e4e70ccb1faef73de8e": {
+   "at": "2026-12-08T09:52:59Z",
+   "bytes": 390694,
+   "dur": 8.766395,
+   "engine": "say",
+   "file": "cache/tts/say/0e4e70ccb1faef73de8e.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "Sixteen times one, plus fourteen times thirteen, plus seven times forty-four. Seven thousand eight hundred fifty-six bytes.",
+   "voice": "Daniel"
+  },
+  "0f390d34b733788eb400": {
+   "bytes": 252546,
+   "dur": 5.633787,
+   "engine": "say",
+   "file": "cache/tts/say/0f390d34b733788eb400.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=087 close",
+   "text": "No new mathematics. Only the oldest one-way function we have, used with enough care.",
+   "voice": "Daniel"
+  },
+  "0f54601ef69983d8202f": {
+   "bytes": 332204,
+   "dur": 6.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/0f54601ef69983d8202f.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=094 close",
+   "text": "A signature is not a proof of who you are. It is a set of openings that walk from a message to a public root.",
+   "voice": "stella"
+  },
+  "1005d80915262aabd762": {
+   "bytes": 395160,
+   "dur": 8.867664,
+   "engine": "say",
+   "file": "cache/tts/say/1005d80915262aabd762.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=057 state",
+   "text": "This is why X-M-S-S is excellent for firmware, and terrible for a public account. Nothing cryptographic failed. The bookkeeping failed.",
+   "voice": "Daniel"
+  },
+  "12a0b0a8cfd3bd4759b7": {
+   "bytes": 242274,
+   "dur": 5.400862,
+   "engine": "say",
+   "file": "cache/tts/say/12a0b0a8cfd3bd4759b7.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=012 onebit",
+   "text": "To sign a one, reveal the second secret. To sign a zero, reveal the first.",
+   "voice": "Daniel"
+  },
+  "167e636defea09380175": {
+   "bytes": 387292,
+   "dur": 8.689252,
+   "engine": "say",
+   "file": "cache/tts/say/167e636defea09380175.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=033 chains",
+   "text": "Anyone who sees the value at nine can compute ten, eleven, twelve. A signature at nine is also a signature at every larger digit.",
+   "voice": "Daniel"
+  },
+  "18bd18bc66528a932ca3": {
+   "bytes": 444520,
+   "dur": 9.986939,
+   "engine": "say",
+   "file": "cache/tts/say/18bd18bc66528a932ca3.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=063 hypertree",
+   "text": "But a single tree still has a limit. Two to the sixty-three leaves would give two to the sixty-three signatures, and computing its root would cost two to the sixty-three hashes.",
+   "voice": "Daniel"
+  },
+  "19dbdcf74b5dd4c01cf0": {
+   "bytes": 247550,
+   "dur": 5.520499,
+   "engine": "say",
+   "file": "cache/tts/say/19dbdcf74b5dd4c01cf0.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=049 trees",
+   "text": "Height ten gives one thousand twenty-four signatures, and a two and a half kilobyte signature.",
+   "voice": "Daniel"
+  },
+  "1ccd555cd507bf9442ec": {
+   "bytes": 478124,
+   "dur": 9.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/1ccd555cd507bf9442ec.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=079 fors",
+   "text": "A forged F, ground out from the digest, is useless without the fourteen paths. That is why FORS is here. It is few-time, not one-time: another signature opens more leaves.",
+   "voice": "stella"
+  },
+  "1f80bb51aa33f1d2c9f2": {
+   "bytes": 236204,
+   "dur": 4.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/1f80bb51aa33f1d2c9f2.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=085 signature",
+   "text": "This is S-L-H-D-S-A, the small variant. And there is no counter anywhere.",
+   "voice": "stella"
+  },
+  "1f91b6e3911cda964feb": {
+   "bytes": 189328,
+   "dur": 4.200272,
+   "engine": "say",
+   "file": "cache/tts/say/1f91b6e3911cda964feb.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=044 trees",
+   "text": "The verifier never needs the other leaves. Only the ones on the path.",
+   "voice": "Daniel"
+  },
+  "20448884dc8ea8f40fdf": {
+   "bytes": 410924,
+   "dur": 8.56,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/20448884dc8ea8f40fdf.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=084 signature",
+   "text": "Sixteen times one, plus fourteen times thirteen, plus seven times forty-four. Seven thousand eight hundred fifty-six bytes.",
+   "voice": "stella"
+  },
+  "223d7d0bc8b4448ba439": {
+   "bytes": 193020,
+   "dur": 4.283991,
+   "engine": "say",
+   "file": "cache/tts/say/223d7d0bc8b4448ba439.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=052 state",
+   "text": "The key is no longer just data. It is data, plus a position.",
+   "voice": "Daniel"
+  },
+  "2281ff8931470032fb60": {
+   "bytes": 466604,
+   "dur": 9.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/2281ff8931470032fb60.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=033 chains",
+   "text": "Anyone who sees the value at nine can compute ten, eleven, twelve. A signature at nine is also a signature at every larger digit.",
+   "voice": "stella"
+  },
+  "229a4d1521175c8501a3": {
+   "bytes": 340610,
+   "dur": 7.630703,
+   "engine": "say",
+   "file": "cache/tts/say/229a4d1521175c8501a3.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=016 lamport",
+   "text": "Now do it for every bit. Two secrets per bit. Five hundred twelve secrets. Sixteen kilobytes of public key.",
+   "voice": "Daniel"
+  },
+  "2432419f64dfd343d78e": {
+   "bytes": 218218,
+   "dur": 4.855374,
+   "engine": "say",
+   "file": "cache/tts/say/2432419f64dfd343d78e.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=055 state",
+   "text": "Both think the next leaf is three. Both sign. Both use leaf three.",
+   "voice": "Daniel"
+  },
+  "245ffc38f789aa31a93f": {
+   "bytes": 294438,
+   "dur": 6.583719,
+   "engine": "say",
+   "file": "cache/tts/say/245ffc38f789aa31a93f.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=080 bill",
+   "text": "Signing costs hundreds of thousands of hashes. Verification costs thousands. Both are predictable.",
+   "voice": "Daniel"
+  },
+  "25b6e078aaf2395ed5ed": {
+   "bytes": 326444,
+   "dur": 6.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/25b6e078aaf2395ed5ed.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=070 fors",
+   "text": "The obvious thing is to hash the message down to sixteen bytes, and sign that. It does not work.",
+   "voice": "stella"
+  },
+  "277d9d0ebafe2a89faad": {
+   "bytes": 183950,
+   "dur": 4.078322,
+   "engine": "say",
+   "file": "cache/tts/say/277d9d0ebafe2a89faad.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=056 state",
+   "text": "And you already know what happens when a one-time key signs twice.",
+   "voice": "Daniel"
+  },
+  "27a1e01e345887747a6f": {
+   "bytes": 289964,
+   "dur": 6.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/27a1e01e345887747a6f.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=023 lamport",
+   "text": "With all eight secrets, anyone can sign anything. The signature did not fail. It was used twice.",
+   "voice": "stella"
+  },
+  "29e31f8967fa63196573": {
+   "bytes": 281170,
+   "dur": 6.282857,
+   "engine": "say",
+   "file": "cache/tts/say/29e31f8967fa63196573.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=017 lamport",
+   "text": "To sign, reveal one secret per column. Two hundred fifty-six values. Eight kilobytes.",
+   "voice": "Daniel"
+  },
+  "29ee2440dfcbd0b63b9b": {
+   "bytes": 169004,
+   "dur": 3.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/29ee2440dfcbd0b63b9b.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=004 commit",
+   "text": "A hash function does more than hide. It lets you commit.",
+   "voice": "stella"
+  },
+  "2cb0e55a747b8fcb4171": {
+   "bytes": 306786,
+   "dur": 6.863719,
+   "engine": "say",
+   "file": "cache/tts/say/2cb0e55a747b8fcb4171.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=036 chains",
+   "text": "With sixty-four digits, that total is nine hundred sixty. The checksum is the number that makes up the difference.",
+   "voice": "Daniel"
+  },
+  "2d35e829a7447965bf46": {
+   "bytes": 263084,
+   "dur": 5.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/2d35e829a7447965bf46.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=045 trees",
+   "text": "To sign with leaf three, send its one-time signature, and the three sibling hashes on the path up.",
+   "voice": "stella"
+  },
+  "2faf6b6524b14d9098bd": {
+   "bytes": 180524,
+   "dur": 3.76,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/2faf6b6524b14d9098bd.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=044 trees",
+   "text": "The verifier never needs the other leaves. Only the ones on the path.",
+   "voice": "stella"
+  },
+  "35f6a4aa9518b570bcb8": {
+   "bytes": 188520,
+   "dur": 4.18195,
+   "engine": "say",
+   "file": "cache/tts/say/35f6a4aa9518b570bcb8.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=032 chains",
+   "text": "But the signature now leaks something new: the ability to move forward.",
+   "voice": "Daniel"
+  },
+  "36ca9984525eee137335": {
+   "bytes": 153608,
+   "dur": 3.390295,
+   "engine": "say",
+   "file": "cache/tts/say/36ca9984525eee137335.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=026 chains",
+   "text": "So replace two secrets per bit with one chain per digit.",
+   "voice": "Daniel"
+  },
+  "37db4bc39dcebdba968a": {
+   "bytes": 245804,
+   "dur": 5.12,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/37db4bc39dcebdba968a.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=052 state",
+   "text": "The key is no longer just data. It is data, plus a position.",
+   "voice": "stella"
+  },
+  "380b538b1880d7b0cc82": {
+   "bytes": 241964,
+   "dur": 5.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/380b538b1880d7b0cc82.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=012 onebit",
+   "text": "To sign a one, reveal the second secret. To sign a zero, reveal the first.",
+   "voice": "stella"
+  },
+  "3842a87246f5dec6bbf5": {
+   "bytes": 240044,
+   "dur": 5.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/3842a87246f5dec6bbf5.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=043 trees",
+   "text": "The root is the public key. It commits to every leaf at once, and it never changes size.",
+   "voice": "stella"
+  },
+  "386830d157fdb8ee7e07": {
+   "bytes": 236204,
+   "dur": 4.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/386830d157fdb8ee7e07.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=020 lamport",
+   "text": "But the name is a warning. Sign one zero one one. Four secrets are out.",
+   "voice": "stella"
+  },
+  "392071e01a191dcddffe": {
+   "bytes": 239714,
+   "dur": 5.342812,
+   "engine": "say",
+   "file": "cache/tts/say/392071e01a191dcddffe.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=051 state",
+   "text": "To sign with leaf three, the signer has to remember that leaf three is the next unused one.",
+   "voice": "Daniel"
+  },
+  "398d210f73abda230c9e": {
+   "bytes": 153232,
+   "dur": 3.381769,
+   "engine": "say",
+   "file": "cache/tts/say/398d210f73abda230c9e.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=004 commit",
+   "text": "A hash function does more than hide. It lets you commit.",
+   "voice": "Daniel"
+  },
+  "3d1d0aeb4a4730514858": {
+   "bytes": 195472,
+   "dur": 4.339592,
+   "engine": "say",
+   "file": "cache/tts/say/3d1d0aeb4a4730514858.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=013 onebit",
+   "text": "The verifier hashes what you sent, and compares it with the public key.",
+   "voice": "Daniel"
+  },
+  "3d44971e55fd7f25106b": {
+   "bytes": 241964,
+   "dur": 5.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/3d44971e55fd7f25106b.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=041 trees",
+   "text": "Merkle's answer: put the public keys at the leaves of a tree, and hash upward.",
+   "voice": "stella"
+  },
+  "3e944dc4a713d662a871": {
+   "bytes": 514604,
+   "dur": 10.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/3e944dc4a713d662a871.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=040 trees",
+   "text": "Still one-time. To sign twice, you need two keys. To sign a billion times, you would need a billion keys. And a signature scheme cannot ask you to publish them all.",
+   "voice": "stella"
+  },
+  "3fe74108499a54ff142a": {
+   "bytes": 193964,
+   "dur": 4.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/3fe74108499a54ff142a.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=006 commit",
+   "text": "You are locked in, but you were never exposed.",
+   "voice": "stella"
+  },
+  "42e376ea301f2a383ef6": {
+   "at": "2026-12-08T09:53:03Z",
+   "bytes": 337636,
+   "dur": 7.563265,
+   "engine": "say",
+   "file": "cache/tts/say/42e376ea301f2a383ef6.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "Hash-based signatures are not the fastest, or the smallest. They are the ones you can still believe when everything else is in question.",
+   "voice": "Daniel"
+  },
+  "4358467a6a52032fc418": {
+   "bytes": 318764,
+   "dur": 6.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/4358467a6a52032fc418.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=095 close",
+   "text": "No new mathematics. Only the oldest one-way function we have, used with enough care.",
+   "voice": "stella"
+  },
+  "438a0229327b87227020": {
+   "bytes": 284204,
+   "dur": 5.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/438a0229327b87227020.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=062 hypertree",
+   "text": "The tree can now be enormous, because you never build all of it. Only the path you use.",
+   "voice": "stella"
+  },
+  "44d4fae10a6c8be7ff18": {
+   "at": "2026-12-08T09:52:55Z",
+   "bytes": 239528,
+   "dur": 5.338594,
+   "engine": "say",
+   "file": "cache/tts/say/44d4fae10a6c8be7ff18.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "Take the first one hundred sixty-eight bits, and cut them into fourteen chunks of twelve.",
+   "voice": "Daniel"
+  },
+  "458e9de110edfafffa82": {
+   "bytes": 172552,
+   "dur": 3.819864,
+   "engine": "say",
+   "file": "cache/tts/say/458e9de110edfafffa82.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=009 onebit",
+   "text": "So start as small as possible. Can you sign a single bit?",
+   "voice": "Daniel"
+  },
+  "474c0e0c8a743378ccd6": {
+   "bytes": 182444,
+   "dur": 3.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/474c0e0c8a743378ccd6.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=027 chains",
+   "text": "Hash a value to step forward. Hash it again, and step again.",
+   "voice": "stella"
+  },
+  "497c200de4f4c65d36b1": {
+   "bytes": 334124,
+   "dur": 6.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/497c200de4f4c65d36b1.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=089 bill",
+   "text": "In exchange, the assumption shrinks to almost nothing: that this hash resists preimages and collisions.",
+   "voice": "stella"
+  },
+  "4b698ee3ce3ef0de26bd": {
+   "bytes": 284204,
+   "dur": 5.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/4b698ee3ce3ef0de26bd.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=054 state",
+   "text": "Now restore from a backup. Clone a container. Run two signers behind a load balancer.",
+   "voice": "stella"
+  },
+  "4c7f361dbc53453dfc91": {
+   "bytes": 194044,
+   "dur": 4.307211,
+   "engine": "say",
+   "file": "cache/tts/say/4c7f361dbc53453dfc91.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=011 onebit",
+   "text": "The two hashes are the public key. The two secrets are the private key.",
+   "voice": "Daniel"
+  },
+  "4d5827942815d6b661df": {
+   "bytes": 201644,
+   "dur": 4.2,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/4d5827942815d6b661df.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=034 chains",
+   "text": "A forgery would need a larger digit in every position. So we add a checksum.",
+   "voice": "stella"
+  },
+  "4fcfea685ee6fcdd281c": {
+   "bytes": 449324,
+   "dur": 9.36,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/4fcfea685ee6fcdd281c.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=039 chains",
+   "text": "So forgery implies a preimage. Not probably \u2014 necessarily. This is WOTS: Winternitz one-time signatures.",
+   "voice": "stella"
+  },
+  "4fedd34a2be56c9eca39": {
+   "bytes": 287526,
+   "dur": 6.426984,
+   "engine": "say",
+   "file": "cache/tts/say/4fedd34a2be56c9eca39.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=042 trees",
+   "text": "Each parent is the hash of its two children. At the top, one value: the root. Thirty-two bytes.",
+   "voice": "Daniel"
+  },
+  "50322e1e9cea45e3e332": {
+   "bytes": 232364,
+   "dur": 4.84,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/50322e1e9cea45e3e332.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=064 hypertree",
+   "text": "No machine will ever compute that root. So the tree has to be small.",
+   "voice": "stella"
+  },
+  "525f7011ad5c67b46461": {
+   "bytes": 253030,
+   "dur": 5.644762,
+   "engine": "say",
+   "file": "cache/tts/say/525f7011ad5c67b46461.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=015 onebit",
+   "text": "One bit, signed. The message carried no secrets. It chose which lock you opened.",
+   "voice": "Daniel"
+  },
+  "5368a63ecd9f5306c656": {
+   "at": "2026-12-08T09:52:54Z",
+   "bytes": 158734,
+   "dur": 3.506531,
+   "engine": "say",
+   "file": "cache/tts/say/5368a63ecd9f5306c656.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "So hash the message: two hundred fifty-six bits.",
+   "voice": "Daniel"
+  },
+  "545f19725d9c3f4191ec": {
+   "bytes": 284204,
+   "dur": 5.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/545f19725d9c3f4191ec.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=087 bill",
+   "text": "The price is size and time. Seven thousand eight hundred fifty-six bytes, against sixty-four.",
+   "voice": "stella"
+  },
+  "5492bd7b7f36438d29a3": {
+   "bytes": 553004,
+   "dur": 11.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/5492bd7b7f36438d29a3.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=038 chains",
+   "text": "The last digit goes up, from zero to F. That is easy: it only needs more hashing. But the middle digit goes down, from three to two. That means walking a chain backwards.",
+   "voice": "stella"
+  },
+  "57fa0027c87173103b54": {
+   "bytes": 241964,
+   "dur": 5.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/57fa0027c87173103b54.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=049 trees",
+   "text": "Height ten gives one thousand twenty-four signatures, and a two and a half kilobyte signature.",
+   "voice": "stella"
+  },
+  "59178f837d8ff444d7d1": {
+   "bytes": 278434,
+   "dur": 6.220816,
+   "engine": "say",
+   "file": "cache/tts/say/59178f837d8ff444d7d1.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=079 bill",
+   "text": "The price is size and time. Seven thousand eight hundred fifty-six bytes, against sixty-four.",
+   "voice": "Daniel"
+  },
+  "5983859acaa659c249c2": {
+   "bytes": 260504,
+   "dur": 5.81424,
+   "engine": "say",
+   "file": "cache/tts/say/5983859acaa659c249c2.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=001 intro",
+   "text": "This is a film about one construction: a digital signature built from nothing but a hash function.",
+   "voice": "Daniel"
+  },
+  "59ac8a44cebd7afa2dc4": {
+   "bytes": 263084,
+   "dur": 5.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/59ac8a44cebd7afa2dc4.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=021 lamport",
+   "text": "Now sign zero one zero zero. Four more. Every secret is out.",
+   "voice": "stella"
+  },
+  "59b10f7d38f3739a5bf5": {
+   "bytes": 243326,
+   "dur": 5.424717,
+   "engine": "say",
+   "file": "cache/tts/say/59b10f7d38f3739a5bf5.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=054 state",
+   "text": "Now restore from a backup. Clone a container. Run two signers behind a load balancer.",
+   "voice": "Daniel"
+  },
+  "59e9ac0c427762e271cc": {
+   "bytes": 123498,
+   "dur": 2.707528,
+   "engine": "say",
+   "file": "cache/tts/say/59e9ac0c427762e271cc.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=006 commit",
+   "text": "You are locked in, but you were never exposed.",
+   "voice": "Daniel"
+  },
+  "5d9f1a6605e5df6b5160": {
+   "bytes": 276524,
+   "dur": 5.76,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/5d9f1a6605e5df6b5160.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=018 lamport",
+   "text": "The verifier hashes each one, and checks its column. Two hundred fifty-six hashes.",
+   "voice": "stella"
+  },
+  "6090af6a1d0d0c14fb75": {
+   "bytes": 218754,
+   "dur": 4.867528,
+   "engine": "say",
+   "file": "cache/tts/say/6090af6a1d0d0c14fb75.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=021 lamport",
+   "text": "Now sign zero one zero zero. Four more. Every secret is out.",
+   "voice": "Daniel"
+  },
+  "61c7e2d1ed3731d1dc2c": {
+   "bytes": 183938,
+   "dur": 4.07805,
+   "engine": "say",
+   "file": "cache/tts/say/61c7e2d1ed3731d1dc2c.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=064 hypertree",
+   "text": "No machine will ever compute that root. So the tree has to be small.",
+   "voice": "Daniel"
+  },
+  "64294ac4e7036848a5f6": {
+   "bytes": 220844,
+   "dur": 4.6,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/64294ac4e7036848a5f6.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=019 lamport",
+   "text": "This is Lamport's one-time signature. Still the cleanest idea in the field.",
+   "voice": "stella"
+  },
+  "6444d53806aa0e765923": {
+   "bytes": 409202,
+   "dur": 9.186077,
+   "engine": "say",
+   "file": "cache/tts/say/6444d53806aa0e765923.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=085 close",
+   "text": "Look at what we built. A secret, hashed. Many secrets, chained. Many chains, treed. Many trees, stacked.",
+   "voice": "Daniel"
+  },
+  "64a0da1295099ac27c11": {
+   "bytes": 295724,
+   "dur": 6.16,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/64a0da1295099ac27c11.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=051 state",
+   "text": "To sign with leaf three, the signer has to remember that leaf three is the next unused one.",
+   "voice": "stella"
+  },
+  "64a1585f8eb98c4c97e2": {
+   "bytes": 157484,
+   "dur": 3.28,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/64a1585f8eb98c4c97e2.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=050 state",
+   "text": "But the tree has a cost that has nothing to do with size.",
+   "voice": "stella"
+  },
+  "676d692b8321d26c9775": {
+   "bytes": 313340,
+   "dur": 7.012336,
+   "engine": "say",
+   "file": "cache/tts/say/676d692b8321d26c9775.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=028 chains",
+   "text": "The start of the chain is the secret. The end is the public key. Everything between is a signature waiting to be chosen.",
+   "voice": "Daniel"
+  },
+  "68d8b22131bce0d5c97a": {
+   "bytes": 219766,
+   "dur": 4.890476,
+   "engine": "say",
+   "file": "cache/tts/say/68d8b22131bce0d5c97a.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=041 trees",
+   "text": "Merkle's answer: put the public keys at the leaves of a tree, and hash upward.",
+   "voice": "Daniel"
+  },
+  "697bb5de5062c6d94687": {
+   "bytes": 293986,
+   "dur": 6.573469,
+   "engine": "say",
+   "file": "cache/tts/say/697bb5de5062c6d94687.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=030 chains",
+   "text": "One value signs a four-bit digit. With thirty-two-byte values, that is sixty-four chains, instead of five hundred twelve secrets.",
+   "voice": "Daniel"
+  },
+  "69cf1a1e18cf488a1492": {
+   "bytes": 481964,
+   "dur": 10.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/69cf1a1e18cf488a1492.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=081 signature",
+   "text": "Layer one signs R zero. Its signature, plus a path, produces R one. And so on, seven times, up to the public key.",
+   "voice": "stella"
+  },
+  "6b60878afeba17547138": {
+   "bytes": 207404,
+   "dur": 4.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/6b60878afeba17547138.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=056 state",
+   "text": "And you already know what happens when a one-time key signs twice.",
+   "voice": "stella"
+  },
+  "6e4155f11b847297a3d1": {
+   "bytes": 218924,
+   "dur": 4.56,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/6e4155f11b847297a3d1.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=003 intro",
+   "text": "Each step exists because the previous one failed. Nothing here is arbitrary.",
+   "voice": "stella"
+  },
+  "6e61b5e36ac2212f0261": {
+   "bytes": 357164,
+   "dur": 7.44,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/6e61b5e36ac2212f0261.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=029 chains",
+   "text": "To sign the digit nine, reveal the value at nine. The verifier walks the remaining six steps, and checks the end.",
+   "voice": "stella"
+  },
+  "6f2226d6b58226e4eb28": {
+   "at": "2026-12-08T09:52:58Z",
+   "bytes": 526990,
+   "dur": 11.857007,
+   "engine": "say",
+   "file": "cache/tts/say/6f2226d6b58226e4eb28.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "A forged F, ground out from the digest, is useless without the fourteen paths. That is why FORS is here. It is few-time, not one-time: another signature opens more leaves.",
+   "voice": "Daniel"
+  },
+  "717a87a6f802d53125fe": {
+   "bytes": 334124,
+   "dur": 6.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/717a87a6f802d53125fe.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=015 onebit",
+   "text": "One bit, signed. The message carried no secrets. It chose which lock you opened.",
+   "voice": "stella"
+  },
+  "722f8c53b64b05bf8868": {
+   "bytes": 345096,
+   "dur": 7.732426,
+   "engine": "say",
+   "file": "cache/tts/say/722f8c53b64b05bf8868.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=039 chains",
+   "text": "So forgery implies a preimage. Not probably \u2014 necessarily. This is WOTS: Winternitz one-time signatures.",
+   "voice": "Daniel"
+  },
+  "72819f7825ad2f7da09a": {
+   "bytes": 318606,
+   "dur": 7.131746,
+   "engine": "say",
+   "file": "cache/tts/say/72819f7825ad2f7da09a.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=007 commit",
+   "text": "A signature is a commitment with two extra demands: only you could have made it, and it opens to exactly one message.",
+   "voice": "Daniel"
+  },
+  "7316cc43d4600a7c713e": {
+   "bytes": 203564,
+   "dur": 4.24,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/7316cc43d4600a7c713e.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=013 onebit",
+   "text": "The verifier hashes what you sent, and compares it with the public key.",
+   "voice": "stella"
+  },
+  "737011cb00e76bcb988d": {
+   "bytes": 359084,
+   "dur": 7.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/737011cb00e76bcb988d.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=057 state",
+   "text": "This is why X-M-S-S is excellent for firmware, and terrible for a public account. Nothing cryptographic failed. The bookkeeping failed.",
+   "voice": "stella"
+  },
+  "745568be44f760529346": {
+   "bytes": 560684,
+   "dur": 11.68,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/745568be44f760529346.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=069 fors",
+   "text": "The variant we build is the small one: sixteen-byte values, one hundred twenty-eight bits. So its one-time keys sign sixteen bytes: thirty-two message chains, plus three checksum chains.",
+   "voice": "stella"
+  },
+  "748a3f955c262fdecd23": {
+   "bytes": 330284,
+   "dur": 6.88,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/748a3f955c262fdecd23.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=042 trees",
+   "text": "Each parent is the hash of its two children. At the top, one value: the root. Thirty-two bytes.",
+   "voice": "stella"
+  },
+  "74fdd8d72df447746004": {
+   "bytes": 318764,
+   "dur": 6.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/74fdd8d72df447746004.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=088 bill",
+   "text": "Signing costs hundreds of thousands of hashes. Verification costs thousands. Both are predictable.",
+   "voice": "stella"
+  },
+  "752fe7fe1520272f96bb": {
+   "at": "2026-12-08T09:52:52Z",
+   "bytes": 342158,
+   "dur": 7.665805,
+   "engine": "say",
+   "file": "cache/tts/say/752fe7fe1520272f96bb.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "About four billion tries, and he has a forgery. The value we sign must not be something he can grind and then use directly.",
+   "voice": "Daniel"
+  },
+  "759a275913cc9a901630": {
+   "bytes": 210016,
+   "dur": 4.669388,
+   "engine": "say",
+   "file": "cache/tts/say/759a275913cc9a901630.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=048 trees",
+   "text": "One more level doubles the number of signatures, and adds only thirty-two bytes.",
+   "voice": "Daniel"
+  },
+  "7a49a457d1569a3be869": {
+   "bytes": 242292,
+   "dur": 5.40127,
+   "engine": "say",
+   "file": "cache/tts/say/7a49a457d1569a3be869.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=059 hypertree",
+   "text": "Derive every secret from one seed and an address. A few bytes in. A secret out.",
+   "voice": "Daniel"
+  },
+  "7b090edac3a952d02321": {
+   "bytes": 451244,
+   "dur": 9.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/7b090edac3a952d02321.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=058 hypertree",
+   "text": "To escape, remove the memory. The signer must derive any key on demand. The verifier must learn which key was used, without being told.",
+   "voice": "stella"
+  },
+  "7c48c413f8080e1c9e51": {
+   "bytes": 349484,
+   "dur": 7.28,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/7c48c413f8080e1c9e51.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=024 lamport",
+   "text": "So one-time is not a suggestion. It is the hypothesis. Everything that follows is a way of honoring it.",
+   "voice": "stella"
+  },
+  "7d5dec6e6273063abb82": {
+   "bytes": 435884,
+   "dur": 9.08,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/7d5dec6e6273063abb82.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=078 fors",
+   "text": "Fourteen chunks, fourteen paths. The fourteen roots hash into sixteen bytes: F. And F is what layer zero signs.",
+   "voice": "stella"
+  },
+  "80d7a6ddaf3f00040ea4": {
+   "bytes": 236540,
+   "dur": 5.270839,
+   "engine": "say",
+   "file": "cache/tts/say/80d7a6ddaf3f00040ea4.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=062 hypertree",
+   "text": "The tree can now be enormous, because you never build all of it. Only the path you use.",
+   "voice": "Daniel"
+  },
+  "80fd692c4b570b8d076f": {
+   "bytes": 258448,
+   "dur": 5.767619,
+   "engine": "say",
+   "file": "cache/tts/say/80fd692c4b570b8d076f.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=018 lamport",
+   "text": "The verifier hashes each one, and checks its column. Two hundred fifty-six hashes.",
+   "voice": "Daniel"
+  },
+  "814dc1335838874ec497": {
+   "bytes": 341804,
+   "dur": 7.12,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/814dc1335838874ec497.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=005 commit",
+   "text": "Announce the hash of a secret today. Reveal the secret tomorrow. Anyone can check that you did not change your mind.",
+   "voice": "stella"
+  },
+  "8365d3af792bb1702e0f": {
+   "at": "2026-12-08T09:52:50Z",
+   "bytes": 274852,
+   "dur": 6.139592,
+   "engine": "say",
+   "file": "cache/tts/say/8365d3af792bb1702e0f.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "The obvious thing is to hash the message down to sixteen bytes, and sign that. It does not work.",
+   "voice": "Daniel"
+  },
+  "83d13f907a45cc82d5b0": {
+   "bytes": 238124,
+   "dur": 4.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/83d13f907a45cc82d5b0.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=011 onebit",
+   "text": "The two hashes are the public key. The two secrets are the private key.",
+   "voice": "stella"
+  },
+  "8401d4c351871998abd4": {
+   "bytes": 253484,
+   "dur": 5.28,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/8401d4c351871998abd4.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=008 commit",
+   "text": "Everything else in this film is a way of meeting those two demands using nothing but hashes.",
+   "voice": "stella"
+  },
+  "8442024fc204283bc7a6": {
+   "bytes": 384610,
+   "dur": 8.628435,
+   "engine": "say",
+   "file": "cache/tts/say/8442024fc204283bc7a6.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=014 onebit",
+   "text": "To forge the other bit, someone would need a secret that hashes to the other public value. That is a preimage \u2014 the one thing a hash will not give you.",
+   "voice": "Daniel"
+  },
+  "86a140fa88ac6ad6a7fd": {
+   "bytes": 299564,
+   "dur": 6.24,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/86a140fa88ac6ad6a7fd.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=025 chains",
+   "text": "The first problem is size. Sixteen kilobytes to sign once is not something you can put on a blockchain.",
+   "voice": "stella"
+  },
+  "895e8fd88726ecf109f0": {
+   "bytes": 424364,
+   "dur": 8.84,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/895e8fd88726ecf109f0.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=030 chains",
+   "text": "One value signs a four-bit digit. With thirty-two-byte values, that is sixty-four chains, instead of five hundred twelve secrets.",
+   "voice": "stella"
+  },
+  "8acfe9366b9eee3034dc": {
+   "bytes": 261164,
+   "dur": 5.44,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/8acfe9366b9eee3034dc.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=065 hypertree",
+   "text": "Nine levels. Five hundred twelve leaves. The top tree takes milliseconds to build.",
+   "voice": "stella"
+  },
+  "8bd55a9472593ed26f7d": {
+   "bytes": 209550,
+   "dur": 4.658821,
+   "engine": "say",
+   "file": "cache/tts/say/8bd55a9472593ed26f7d.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=034 chains",
+   "text": "A forgery would need a larger digit in every position. So we add a checksum.",
+   "voice": "Daniel"
+  },
+  "8bf00be19906b4a55720": {
+   "bytes": 467042,
+   "dur": 10.497642,
+   "engine": "say",
+   "file": "cache/tts/say/8bf00be19906b4a55720.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=002 intro",
+   "text": "We start with Lamport's idea from 1979, one bit at a time, and end with S-L-H-D-S-A, the scheme NIST standardized in 2024.",
+   "voice": "Daniel"
+  },
+  "8d0ec12b02f47b783aa5": {
+   "bytes": 195072,
+   "dur": 4.330522,
+   "engine": "say",
+   "file": "cache/tts/say/8d0ec12b02f47b783aa5.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=010 onebit",
+   "text": "Pick two secrets. Hash each one. Publish both hashes.",
+   "voice": "Daniel"
+  },
+  "8f50db681f804ee5e68f": {
+   "bytes": 163224,
+   "dur": 3.608345,
+   "engine": "say",
+   "file": "cache/tts/say/8f50db681f804ee5e68f.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=088 close",
+   "text": "That is hash-based cryptography. Thank you for watching.",
+   "voice": "Daniel"
+  },
+  "93410e4eb0320f02a5ec": {
+   "bytes": 251564,
+   "dur": 5.24,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/93410e4eb0320f02a5ec.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=067 hypertree",
+   "text": "So put a second small tree above the first, and let one of its leaves sign the lower root.",
+   "voice": "stella"
+  },
+  "94a8b86cda14e18a461e": {
+   "bytes": 435884,
+   "dur": 9.08,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/94a8b86cda14e18a461e.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=063 hypertree",
+   "text": "But a single tree still has a limit. Two to the sixty-three leaves would give two to the sixty-three signatures, and computing its root would cost two to the sixty-three hashes.",
+   "voice": "stella"
+  },
+  "9550db876b6f094a08ab": {
+   "bytes": 291848,
+   "dur": 6.524989,
+   "engine": "say",
+   "file": "cache/tts/say/9550db876b6f094a08ab.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=024 lamport",
+   "text": "So one-time is not a suggestion. It is the hypothesis. Everything that follows is a way of honoring it.",
+   "voice": "Daniel"
+  },
+  "974e3d45091fa2b4233c": {
+   "bytes": 247724,
+   "dur": 5.16,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/974e3d45091fa2b4233c.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=075 fors",
+   "text": "Take the first one hundred sixty-eight bits, and cut them into fourteen chunks of twelve.",
+   "voice": "stella"
+  },
+  "9761a17be2e642a7a251": {
+   "bytes": 320684,
+   "dur": 6.68,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/9761a17be2e642a7a251.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=046 trees",
+   "text": "The verifier rebuilds the leaf, hashes upward three times, and compares the result with the root.",
+   "voice": "stella"
+  },
+  "9b542381805bc49c9d78": {
+   "at": "2026-12-08T09:52:55Z",
+   "bytes": 383354,
+   "dur": 8.599955,
+   "engine": "say",
+   "file": "cache/tts/say/9b542381805bc49c9d78.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "Twelve bits is an index from zero to four thousand ninety-five. Read the twelve bits as twelve left-or-right choices: that walks you to one leaf.",
+   "voice": "Daniel"
+  },
+  "9e6d9ee69f392b170754": {
+   "bytes": 266380,
+   "dur": 5.947483,
+   "engine": "say",
+   "file": "cache/tts/say/9e6d9ee69f392b170754.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=066 hypertree",
+   "text": "Its root is sixteen bytes, and sixteen bytes is exactly what one one-time key can sign.",
+   "voice": "Daniel"
+  },
+  "9fdc4e79c74d2c191b94": {
+   "bytes": 228524,
+   "dur": 4.76,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/9fdc4e79c74d2c191b94.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=026 chains",
+   "text": "So replace two secrets per bit with one chain per digit.",
+   "voice": "stella"
+  },
+  "a3b9473838136f35d4f1": {
+   "bytes": 318764,
+   "dur": 6.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/a3b9473838136f35d4f1.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=080 signature",
+   "text": "Now layer zero signs F. Its signature, plus a nine-node path, produces R zero.",
+   "voice": "stella"
+  },
+  "a504e08bb1286d1fed7b": {
+   "bytes": 184364,
+   "dur": 3.84,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/a504e08bb1286d1fed7b.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=096 close",
+   "text": "That is hash-based cryptography. Thank you for watching.",
+   "voice": "stella"
+  },
+  "a592e25f2f3e7698d987": {
+   "at": "2026-12-08T09:53:02Z",
+   "bytes": 241230,
+   "dur": 5.377188,
+   "engine": "say",
+   "file": "cache/tts/say/a592e25f2f3e7698d987.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "Compare that with lattices: faster, smaller, and resting on a younger assumption.",
+   "voice": "Daniel"
+  },
+  "a67ab9bc738970fba3f5": {
+   "at": "2026-12-08T09:52:53Z",
+   "bytes": 486808,
+   "dur": 10.94585,
+   "engine": "say",
+   "file": "cache/tts/say/a67ab9bc738970fba3f5.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "FORS fixes this. Each chunk of the digest gets its own tree of four thousand ninety-six leaves. The root commits to all of them; opening one leaf proves which one the chunk chose.",
+   "voice": "Daniel"
+  },
+  "a7f85c8636c982e34dc9": {
+   "bytes": 222314,
+   "dur": 4.948254,
+   "engine": "say",
+   "file": "cache/tts/say/a7f85c8636c982e34dc9.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=020 lamport",
+   "text": "But the name is a warning. Sign one zero one one. Four secrets are out.",
+   "voice": "Daniel"
+  },
+  "a93a06ab27e93702c801": {
+   "bytes": 209310,
+   "dur": 4.653379,
+   "engine": "say",
+   "file": "cache/tts/say/a93a06ab27e93702c801.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=019 lamport",
+   "text": "This is Lamport's one-time signature. Still the cleanest idea in the field.",
+   "voice": "Daniel"
+  },
+  "aaeed4ccc20ba8608c9d": {
+   "bytes": 284802,
+   "dur": 6.365215,
+   "engine": "say",
+   "file": "cache/tts/say/aaeed4ccc20ba8608c9d.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=068 hypertree",
+   "text": "Repeat that seven times. Each layer certifies the one below it. The top root is the public key.",
+   "voice": "Daniel"
+  },
+  "aaf8466ad4e0ceda74bc": {
+   "bytes": 321420,
+   "dur": 7.195556,
+   "engine": "say",
+   "file": "cache/tts/say/aaf8466ad4e0ceda74bc.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=035 chains",
+   "text": "Each digit is paired with a correction, so that the message digits plus the checksum digits always sum to nine hundred sixty.",
+   "voice": "Daniel"
+  },
+  "ad2c9c367f3a3400aa7a": {
+   "bytes": 278670,
+   "dur": 6.226168,
+   "engine": "say",
+   "file": "cache/tts/say/ad2c9c367f3a3400aa7a.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=031 chains",
+   "text": "A four-bit digit is exactly a hexadecimal digit, and fifteen steps is exactly its range.",
+   "voice": "Daniel"
+  },
+  "ad5447ed40e8681ab233": {
+   "bytes": 165164,
+   "dur": 3.44,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/ad5447ed40e8681ab233.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=074 fors",
+   "text": "So hash the message: two hundred fifty-six bits.",
+   "voice": "stella"
+  },
+  "ae4c7e5adadd2a4c705c": {
+   "bytes": 477722,
+   "dur": 10.739819,
+   "engine": "say",
+   "file": "cache/tts/say/ae4c7e5adadd2a4c705c.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=040 trees",
+   "text": "Still one-time. To sign twice, you need two keys. To sign a billion times, you would need a billion keys. And a signature scheme cannot ask you to publish them all.",
+   "voice": "Daniel"
+  },
+  "b09a10fc042e717363de": {
+   "at": "2026-12-08T09:53:00Z",
+   "bytes": 234910,
+   "dur": 5.233878,
+   "engine": "say",
+   "file": "cache/tts/say/b09a10fc042e717363de.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "This is S-L-H-D-S-A, the small variant. And there is no counter anywhere.",
+   "voice": "Daniel"
+  },
+  "b0d7a2b5557120ed10a5": {
+   "bytes": 374444,
+   "dur": 7.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/b0d7a2b5557120ed10a5.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=090 bill",
+   "text": "Grover's algorithm halves it, so a two hundred fifty-six bit digest still gives a hundred twenty-eight bits of quantum security.",
+   "voice": "stella"
+  },
+  "b17f6a69810b23998594": {
+   "bytes": 259480,
+   "dur": 5.79102,
+   "engine": "say",
+   "file": "cache/tts/say/b17f6a69810b23998594.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=043 trees",
+   "text": "The root is the public key. It commits to every leaf at once, and it never changes size.",
+   "voice": "Daniel"
+  },
+  "b3aa41a993687a625f2a": {
+   "bytes": 226604,
+   "dur": 4.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/b3aa41a993687a625f2a.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=010 onebit",
+   "text": "Pick two secrets. Hash each one. Publish both hashes.",
+   "voice": "stella"
+  },
+  "b42635296dc97998786f": {
+   "bytes": 207404,
+   "dur": 4.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/b42635296dc97998786f.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=032 chains",
+   "text": "But the signature now leaks something new: the ability to move forward.",
+   "voice": "stella"
+  },
+  "b805a6ed8befb0f5241a": {
+   "bytes": 345706,
+   "dur": 7.746259,
+   "engine": "say",
+   "file": "cache/tts/say/b805a6ed8befb0f5241a.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=082 bill",
+   "text": "Grover's algorithm halves it, so a two hundred fifty-six bit digest still gives a hundred twenty-eight bits of quantum security.",
+   "voice": "Daniel"
+  },
+  "b88636bef2311c94f6b3": {
+   "bytes": 305250,
+   "dur": 6.828889,
+   "engine": "say",
+   "file": "cache/tts/say/b88636bef2311c94f6b3.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=023 lamport",
+   "text": "With all eight secrets, anyone can sign anything. The signature did not fail. It was used twice.",
+   "voice": "Daniel"
+  },
+  "b9c037ac46f6573aaa3c": {
+   "bytes": 291742,
+   "dur": 6.522585,
+   "engine": "say",
+   "file": "cache/tts/say/b9c037ac46f6573aaa3c.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=025 chains",
+   "text": "The first problem is size. Sixteen kilobytes to sign once is not something you can put on a blockchain.",
+   "voice": "Daniel"
+  },
+  "ba5fb7444dbb1d2835d5": {
+   "bytes": 233602,
+   "dur": 5.204218,
+   "engine": "say",
+   "file": "cache/tts/say/ba5fb7444dbb1d2835d5.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=022 lamport",
+   "text": "Nothing was inverted. No hash was broken. You simply handed over the other half.",
+   "voice": "Daniel"
+  },
+  "bb9c2456371bbcfd371e": {
+   "at": "2026-12-08T09:52:56Z",
+   "bytes": 269176,
+   "dur": 6.010884,
+   "engine": "say",
+   "file": "cache/tts/say/bb9c2456371bbcfd371e.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "Open that leaf, and the twelve sibling hashes on the way up. Thirteen values prove one chunk.",
+   "voice": "Daniel"
+  },
+  "bdf180af296bb9b1ebdc": {
+   "bytes": 303404,
+   "dur": 6.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/bdf180af296bb9b1ebdc.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=060 hypertree",
+   "text": "The seed never leaves the signer. The address is public: a tree index, and a leaf index.",
+   "voice": "stella"
+  },
+  "bf0f178566e5a38b28ea": {
+   "bytes": 284204,
+   "dur": 5.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/bf0f178566e5a38b28ea.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=031 chains",
+   "text": "A four-bit digit is exactly a hexadecimal digit, and fifteen steps is exactly its range.",
+   "voice": "stella"
+  },
+  "bf7c1ce905d8c01813bf": {
+   "bytes": 317070,
+   "dur": 7.096916,
+   "engine": "say",
+   "file": "cache/tts/say/bf7c1ce905d8c01813bf.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=005 commit",
+   "text": "Announce the hash of a secret today. Reveal the secret tomorrow. Anyone can check that you did not change your mind.",
+   "voice": "Daniel"
+  },
+  "c25b18fbbaccc9cd193a": {
+   "bytes": 376364,
+   "dur": 7.84,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/c25b18fbbaccc9cd193a.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=007 commit",
+   "text": "A signature is a commitment with two extra demands: only you could have made it, and it opens to exactly one message.",
+   "voice": "stella"
+  },
+  "c43968a36c74d1e9db8c": {
+   "bytes": 334434,
+   "dur": 7.490658,
+   "engine": "say",
+   "file": "cache/tts/say/c43968a36c74d1e9db8c.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=029 chains",
+   "text": "To sign the digit nine, reveal the value at nine. The verifier walks the remaining six steps, and checks the end.",
+   "voice": "Daniel"
+  },
+  "c44d61231be995f9d09a": {
+   "bytes": 178684,
+   "dur": 3.958912,
+   "engine": "say",
+   "file": "cache/tts/say/c44d61231be995f9d09a.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=047 trees",
+   "text": "The signature grew by ninety-six bytes, not by a new key.",
+   "voice": "Daniel"
+  },
+  "c46b04eb6310a699a768": {
+   "bytes": 477196,
+   "dur": 10.727891,
+   "engine": "say",
+   "file": "cache/tts/say/c46b04eb6310a699a768.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=038 chains",
+   "text": "The last digit goes up, from zero to F. That is easy: it only needs more hashing. But the middle digit goes down, from three to two. That means walking a chain backwards.",
+   "voice": "Daniel"
+  },
+  "c5a5cd1a1cea4e06a5f3": {
+   "bytes": 419440,
+   "dur": 9.418231,
+   "engine": "say",
+   "file": "cache/tts/say/c5a5cd1a1cea4e06a5f3.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=073 signature",
+   "text": "Layer one signs R zero. Its signature, plus a path, produces R one. And so on, seven times, up to the public key.",
+   "voice": "Daniel"
+  },
+  "c5e0f0d8a68a2a6484b0": {
+   "bytes": 263294,
+   "dur": 5.877506,
+   "engine": "say",
+   "file": "cache/tts/say/c5e0f0d8a68a2a6484b0.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=072 signature",
+   "text": "Now layer zero signs F. Its signature, plus a nine-node path, produces R zero.",
+   "voice": "Daniel"
+  },
+  "c6268ffff413ca0e14da": {
+   "bytes": 470444,
+   "dur": 9.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/c6268ffff413ca0e14da.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=076 fors",
+   "text": "Twelve bits is an index from zero to four thousand ninety-five. Read the twelve bits as twelve left-or-right choices: that walks you to one leaf.",
+   "voice": "stella"
+  },
+  "ca03b1b0fe4590924be8": {
+   "bytes": 289964,
+   "dur": 6.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/ca03b1b0fe4590924be8.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=066 hypertree",
+   "text": "Its root is sixteen bytes, and sixteen bytes is exactly what one one-time key can sign.",
+   "voice": "stella"
+  },
+  "caf8d16751010315093e": {
+   "bytes": 355244,
+   "dur": 7.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/caf8d16751010315093e.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=016 lamport",
+   "text": "Now do it for every bit. Two secrets per bit. Five hundred twelve secrets. Sixteen kilobytes of public key.",
+   "voice": "stella"
+  },
+  "cc6baa80b3b3ff7661aa": {
+   "bytes": 269410,
+   "dur": 6.01619,
+   "engine": "say",
+   "file": "cache/tts/say/cc6baa80b3b3ff7661aa.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=045 trees",
+   "text": "To sign with leaf three, send its one-time signature, and the three sibling hashes on the path up.",
+   "voice": "Daniel"
+  },
+  "cdcc762912ca7d9ce9f5": {
+   "bytes": 384594,
+   "dur": 8.628073,
+   "engine": "say",
+   "file": "cache/tts/say/cdcc762912ca7d9ce9f5.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=058 hypertree",
+   "text": "To escape, remove the memory. The signer must derive any key on demand. The verifier must learn which key was used, without being told.",
+   "voice": "Daniel"
+  },
+  "cf4afb47bc973a98edec": {
+   "bytes": 503084,
+   "dur": 10.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/cf4afb47bc973a98edec.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=082 signature",
+   "text": "To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, and compare the last one with the public key.",
+   "voice": "stella"
+  },
+  "cf4f52b3e959e65b271b": {
+   "bytes": 432140,
+   "dur": 9.706213,
+   "engine": "say",
+   "file": "cache/tts/say/cf4f52b3e959e65b271b.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=037 chains",
+   "text": "Say a forger wants to change a nine into a ten. The checksum has to drop by one. In hexadecimal, zero one three zero becomes zero one two F.",
+   "voice": "Daniel"
+  },
+  "d041b75085c36a78f74a": {
+   "bytes": 522284,
+   "dur": 10.88,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d041b75085c36a78f74a.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=083 signature",
+   "text": "Count the bytes: sixteen of randomness, fourteen FORS paths of thirteen nodes, and seven layers of a WOTS signature plus a nine-node path.",
+   "voice": "stella"
+  },
+  "d07c32d2ddd5136aeb45": {
+   "bytes": 218406,
+   "dur": 4.859637,
+   "engine": "say",
+   "file": "cache/tts/say/d07c32d2ddd5136aeb45.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=003 intro",
+   "text": "Each step exists because the previous one failed. Nothing here is arbitrary.",
+   "voice": "Daniel"
+  },
+  "d122a472d12f29d806e2": {
+   "bytes": 478124,
+   "dur": 9.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d122a472d12f29d806e2.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=071 fors",
+   "text": "WOTS can only move forward along a chain. A signature shows one point per chain. So an attacker can grind messages until every digit is at least as large as the one you revealed.",
+   "voice": "stella"
+  },
+  "d15fe417b4cf37ae6810": {
+   "bytes": 531884,
+   "dur": 11.08,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d15fe417b4cf37ae6810.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=037 chains",
+   "text": "Say a forger wants to change a nine into a ten. The checksum has to drop by one. In hexadecimal, zero one three zero becomes zero one two F.",
+   "voice": "stella"
+  },
+  "d3ede036d94d7d831283": {
+   "bytes": 408572,
+   "dur": 9.171791,
+   "engine": "say",
+   "file": "cache/tts/say/d3ede036d94d7d831283.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=075 signature",
+   "text": "Count the bytes: sixteen of randomness, fourteen FORS paths of thirteen nodes, and seven layers of a WOTS signature plus a nine-node path.",
+   "voice": "Daniel"
+  },
+  "d4d471b160d1b8caa03a": {
+   "bytes": 215084,
+   "dur": 4.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d4d471b160d1b8caa03a.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=086 signature",
+   "text": "Sign the same message twice, from two machines, and nothing leaks.",
+   "voice": "stella"
+  },
+  "d5ae377940b96d59bd9f": {
+   "bytes": 414764,
+   "dur": 8.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d5ae377940b96d59bd9f.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=014 onebit",
+   "text": "To forge the other bit, someone would need a secret that hashes to the other public value. That is a preimage \u2014 the one thing a hash will not give you.",
+   "voice": "stella"
+  },
+  "d600575e9150be7a88dc": {
+   "bytes": 403244,
+   "dur": 8.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d600575e9150be7a88dc.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=072 fors",
+   "text": "About four billion tries, and he has a forgery. The value we sign must not be something he can grind and then use directly.",
+   "voice": "stella"
+  },
+  "d99dc7969bd7d1481aeb": {
+   "bytes": 288044,
+   "dur": 6.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d99dc7969bd7d1481aeb.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=001 intro",
+   "text": "This is a film about one construction: a digital signature built from nothing but a hash function.",
+   "voice": "stella"
+  },
+  "da64779d93ea8be94257": {
+   "bytes": 359084,
+   "dur": 7.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/da64779d93ea8be94257.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=035 chains",
+   "text": "Each digit is paired with a correction, so that the message digits plus the checksum digits always sum to nine hundred sixty.",
+   "voice": "stella"
+  },
+  "e237e324ce7ea53dadd5": {
+   "bytes": 307244,
+   "dur": 6.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e237e324ce7ea53dadd5.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=068 hypertree",
+   "text": "Repeat that seven times. Each layer certifies the one below it. The top root is the public key.",
+   "voice": "stella"
+  },
+  "e240713e5ce481474d2b": {
+   "bytes": 229008,
+   "dur": 5.100045,
+   "engine": "say",
+   "file": "cache/tts/say/e240713e5ce481474d2b.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=008 commit",
+   "text": "Everything else in this film is a way of meeting those two demands using nothing but hashes.",
+   "voice": "Daniel"
+  },
+  "e27db32cf9884f055bbe": {
+   "at": "2026-12-08T09:52:51Z",
+   "bytes": 472164,
+   "dur": 10.613787,
+   "engine": "say",
+   "file": "cache/tts/say/e27db32cf9884f055bbe.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "WOTS can only move forward along a chain. A signature shows one point per chain. So an attacker can grind messages until every digit is at least as large as the one you revealed.",
+   "voice": "Daniel"
+  },
+  "e3609d59aa6db3d73385": {
+   "at": "2026-12-08T09:53:01Z",
+   "bytes": 215590,
+   "dur": 4.795782,
+   "engine": "say",
+   "file": "cache/tts/say/e3609d59aa6db3d73385.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "Sign the same message twice, from two machines, and nothing leaks.",
+   "voice": "Daniel"
+  },
+  "e3b04020d3777f629a1c": {
+   "bytes": 273296,
+   "dur": 6.104308,
+   "engine": "say",
+   "file": "cache/tts/say/e3b04020d3777f629a1c.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=046 trees",
+   "text": "The verifier rebuilds the leaf, hashes upward three times, and compares the result with the root.",
+   "voice": "Daniel"
+  },
+  "e567de4619baee6c4531": {
+   "bytes": 355244,
+   "dur": 7.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e567de4619baee6c4531.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=017 lamport",
+   "text": "To sign, reveal one secret per column. Two hundred fifty-six values. Eight kilobytes.",
+   "voice": "stella"
+  },
+  "e8b28dd4ab1360527709": {
+   "bytes": 418604,
+   "dur": 8.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e8b28dd4ab1360527709.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=093 close",
+   "text": "Look at what we built. A secret, hashed. Many secrets, chained. Many chains, treed. Many trees, stacked.",
+   "voice": "stella"
+  },
+  "e8dba4c52f540f5f146f": {
+   "bytes": 172844,
+   "dur": 3.6,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e8dba4c52f540f5f146f.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=047 trees",
+   "text": "The signature grew by ninety-six bytes, not by a new key.",
+   "voice": "stella"
+  },
+  "e97b0f4536bb8161af61": {
+   "bytes": 289964,
+   "dur": 6.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e97b0f4536bb8161af61.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=061 hypertree",
+   "text": "Take the address from the message itself. The verifier can recompute it. Nothing needs to be remembered.",
+   "voice": "stella"
+  },
+  "ebbbb7ebd965b8683d84": {
+   "bytes": 281512,
+   "dur": 6.290612,
+   "engine": "say",
+   "file": "cache/tts/say/ebbbb7ebd965b8683d84.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=061 hypertree",
+   "text": "Take the address from the message itself. The verifier can recompute it. Nothing needs to be remembered.",
+   "voice": "Daniel"
+  },
+  "eddd907cd2174e34c8fd": {
+   "bytes": 135060,
+   "dur": 2.969705,
+   "engine": "say",
+   "file": "cache/tts/say/eddd907cd2174e34c8fd.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=053 state",
+   "text": "The key is deterministic. The index is not.",
+   "voice": "Daniel"
+  },
+  "eee24d53579b4320263f": {
+   "bytes": 245890,
+   "dur": 5.482857,
+   "engine": "say",
+   "file": "cache/tts/say/eee24d53579b4320263f.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=065 hypertree",
+   "text": "Nine levels. Five hundred twelve leaves. The top tree takes milliseconds to build.",
+   "voice": "Daniel"
+  },
+  "ef0a017a769064a6c52b": {
+   "bytes": 165164,
+   "dur": 3.44,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/ef0a017a769064a6c52b.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=053 state",
+   "text": "The key is deterministic. The index is not.",
+   "voice": "stella"
+  },
+  "f0a75f600c8b9b4873fe": {
+   "bytes": 318764,
+   "dur": 6.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f0a75f600c8b9b4873fe.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=036 chains",
+   "text": "With sixty-four digits, that total is nine hundred sixty. The checksum is the number that makes up the difference.",
+   "voice": "stella"
+  },
+  "f18c81a4b24d552a6a96": {
+   "bytes": 243884,
+   "dur": 5.08,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f18c81a4b24d552a6a96.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=022 lamport",
+   "text": "Nothing was inverted. No hash was broken. You simply handed over the other half.",
+   "voice": "stella"
+  },
+  "f1e52429092e90c0a34b": {
+   "bytes": 326444,
+   "dur": 6.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f1e52429092e90c0a34b.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=077 fors",
+   "text": "Open that leaf, and the twelve sibling hashes on the way up. Thirteen values prove one chunk.",
+   "voice": "stella"
+  },
+  "f2e381a02a312fed9c8a": {
+   "bytes": 401324,
+   "dur": 8.36,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f2e381a02a312fed9c8a.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=092 bill",
+   "text": "Hash-based signatures are not the fastest, or the smallest. They are the ones you can still believe when everything else is in question.",
+   "voice": "stella"
+  },
+  "f401e52f42ffb7d7ec4e": {
+   "at": "2026-12-08T09:52:57Z",
+   "bytes": 366758,
+   "dur": 8.223628,
+   "engine": "say",
+   "file": "cache/tts/say/f401e52f42ffb7d7ec4e.aiff",
+   "rate": 155,
+   "source": "synth",
+   "text": "Fourteen chunks, fourteen paths. The fourteen roots hash into sixteen bytes: F. And F is what layer zero signs.",
+   "voice": "Daniel"
+  },
+  "f74127399bcd16b70d7b": {
+   "bytes": 292492,
+   "dur": 6.539592,
+   "engine": "say",
+   "file": "cache/tts/say/f74127399bcd16b70d7b.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=081 bill",
+   "text": "In exchange, the assumption shrinks to almost nothing: that this hash resists preimages and collisions.",
+   "voice": "Daniel"
+  },
+  "f8c2c32498f6b4b5eb31": {
+   "bytes": 228524,
+   "dur": 4.76,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f8c2c32498f6b4b5eb31.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=048 trees",
+   "text": "One more level doubles the number of signatures, and adds only thirty-two bytes.",
+   "voice": "stella"
+  },
+  "fa33c5426d1ef9d912a7": {
+   "bytes": 589484,
+   "dur": 12.28,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/fa33c5426d1ef9d912a7.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=073 fors",
+   "text": "FORS fixes this. Each chunk of the digest gets its own tree of four thousand ninety-six leaves. The root commits to all of them; opening one leaf proves which one the chunk chose.",
+   "voice": "stella"
+  },
+  "fae9d972050f0e00ec84": {
+   "bytes": 253948,
+   "dur": 5.665578,
+   "engine": "say",
+   "file": "cache/tts/say/fae9d972050f0e00ec84.aiff",
+   "rate": 155,
+   "source": "migrated WORKING idx=060 hypertree",
+   "text": "The seed never leaves the signer. The address is public: a tree index, and a leaf index.",
+   "voice": "Daniel"
+  },
+  "fbc2907d0cd17ca86d7f": {
+   "bytes": 376364,
+   "dur": 7.84,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/fbc2907d0cd17ca86d7f.wav",
+   "rate": 155,
+   "source": "migrated WORKING idx=028 chains",
+   "text": "The start of the chain is the secret. The end is the public key. Everything between is a signature waiting to be chosen.",
+   "voice": "stella"
+  },
+  "fc33399eb5b0777ce58a": {
+   "bytes": 405090,
+   "dur": 9.092834,
+   "engine": "say",
+   "file": "cache/tts/say/fc33399eb5b0777ce58a.aiff",
+   "rate": 155,
+   "source": "migrated 18161f2a idx=074 signature",
+   "text": "To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, and compare the last one with the public key.",
+   "voice": "Daniel"
+  }
+ },
+ "version": 1
+}

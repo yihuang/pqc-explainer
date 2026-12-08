@@ -30,13 +30,47 @@ SLH-DSA (FIPS 205, 2024).
 ## Rebuild
 
 ```bash
-python3 tts.py       # synthesize narration, build out/timing.json + voice.wav
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+python3 tts.py       # narration: synthesize only what is missing → out/timing.json + voice.wav
 python3 audio.py     # ambient pad, ducking, mix, loudness master → out/final.wav
 python3 film.py render --workers 10
 ffmpeg -i out/silent.mp4 -i out/final.wav -c:v copy -c:a aac -b:a 192k \
        -shortest -movflags +faststart out/hash-based-signatures.mp4
 python3 make_web.py  # build web/index.html + copy film.mp4 + poster
 ```
+
+Only the step whose input changed needs re-running: `acts.py`/`eng.py` edits need
+`film.py render` alone (the timeline is unchanged, so the audio is still valid);
+`narration.py` edits need `tts.py` → `audio.py` → render.
+
+## Narration cache
+
+DeepSeek TTS is a paid API, so clips are cached by **content**, not by position:
+`cache/tts/<engine>/<hash>.<ext>`, where the hash covers engine, voice, rate and
+the line's exact text. Editing one line re-synthesizes one line; inserting,
+reordering or reverting lines costs nothing; a clip can never be paired with the
+wrong sentence. `cache/tts/manifest.json` maps each hash to its text, duration
+and provenance (`migrated <rev> idx=NNN` or `synth`), and is meant to be committed
+together with the clips so a fresh clone never pays for audio it already has.
+
+```bash
+python3 tts.py --dry-run          # cache hits / misses and character count; spends nothing
+python3 tts.py --offline          # refuse to call the API; non-zero exit if a clip is missing
+python3 tts.py --redo fors        # re-synthesize the acts you name
+python3 tts.py --force            # re-synthesize everything
+python3 tts.py --gc               # list (and with --dry-run, only list) unused clips
+```
+
+`TTS_ENGINE=deepseek` (default, `stella`, paid, needs `DEEPSEEK_API_KEY`) and
+`TTS_ENGINE=say` (macOS `say`, `Daniel`, free) have separate caches keyed by
+engine, so the free engine can iterate on wording and layout without touching the
+paid one. Durations differ between engines, so the timeline shifts: use `say` for
+pacing and stills, deepseek for the master.
+
+`migrate_cache.py` was the one-time import that carried the old index-named clips
+(`out/tts*/NNN_act.ext`) into the content-addressed cache; it stays as a record of
+how each clip's text was recovered, and is safe to re-run (it skips what is
+already there). Those legacy directories have been deleted.
 
 The web edition is a player around the rendered film (so the pixels are
 identical); subtitles, chapters and transcript are generated from the same
@@ -51,5 +85,6 @@ identical); subtitles, chapters and transcript are generated from the same
   timing driven by the narration audio.
 - All numbers on screen are the FIPS 205 / RFC 8391 values: 7 856 B for
   SLH-DSA-128s = 16 × (1 + 14·13 + 7·(35 + 9)).
-- Narration is system TTS (Daniel). If a human voice track is supplied, replace
-  `out/voice.wav` and re-run `audio.py` and the render.
+- Narration is synthesized per line and cached by content (see above). If a human
+  voice track is supplied, replace `out/voice.wav` and re-run `audio.py` and the
+  render.

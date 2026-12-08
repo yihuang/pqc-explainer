@@ -1,9 +1,12 @@
 build/
 .DS_Store
 __pycache__/
+.venv/
 video/out/seg/
 video/out/silent.mp4
 video/out/*.wav
-video/out/tts/
-video/out/tts_ds/
+# narration clips: the paid deepseek cache is committed, free local engines stay out
+video/cache/tts/say/
+video/cache/tts/manifest.json.tmp
+video/cache/tts/*/*.tmp
 video/web/film.mp4
