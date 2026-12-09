@@ -108,6 +108,7 @@ TEMPLATE = r"""<!doctype html>
     <span><b>__NCHAPTERS__</b> chapters</span>
     <span><b>__NLINES__</b> narrated lines</span>
     <span>1920×1080 · 30 fps</span>
+    <span><a href="zh.html">中文</a></span>
   </div>
 </header>
 <main>

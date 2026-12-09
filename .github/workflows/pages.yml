@@ -25,6 +25,9 @@ jobs:
           cp video/web/index.html _site/index.html
           cp video/web/poster.png _site/poster.png
           cp video/out/hash-based-signatures.mp4 _site/film.mp4
+          cp video/web/zh.html _site/zh.html
+          cp video/web/poster-zh.png _site/poster-zh.png
+          cp video/out/hash-based-signatures-zh.mp4 _site/film-zh.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

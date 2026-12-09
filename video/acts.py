@@ -103,7 +103,7 @@ def act_intro(g, t, L):
         xa, xb = nodes[i][2] + 145, nodes[i + 1][2] - 145
         g.arrow(xa, 540, xb - 6, 540, RED, 2.2, 12, st * 0.9, dash=(9, 6), phase=-t * 40)
         g.text((xa + xb) / 2, 596, fails[i], 20, RED, st * 0.95, "center")
-    g.text(960, 740, "each step exists because the previous one failed", 26, DIM,
+    g.text(960, 740, "each step adds a requirement, and a new shape of commitment", 26, DIM,
            ramp(t, L(2) + 1.4, L(2) + 2.2), "center")
 
 
@@ -201,7 +201,7 @@ def act_onebit(g, t, L):
         g.rect(x - 132, y_sec - 50, 264, 100, mix(BG, ORANGE, 0.15), st, 12)
         g.frame(x - 132, y_sec - 50, 264, 100, ORANGE, 2, st, 12)
         g.text(x, y_sec + 16, "$s_%d$" % i, 42, ORANGE, st, "center")
-        g.text(x, y_sec - 76, "secret for bit %d" % i, 21, ORANGE, st, "center")
+        g.text(x, y_sec - 88, "secret for bit %d" % i, 21, ORANGE, st, "center")
 
     a_hb = ramp(t, L(1) + 1.1, L(1) + 1.7)
     for x in (XL, XR):
@@ -226,7 +226,7 @@ def act_onebit(g, t, L):
     # ---------------- 3. sign a one ---------------------------------------
     a3 = ramp(t, L(3) - 0.1, L(3) + 0.5) * (1 - ramp(t, L(4) - 0.6, L(4) + 0.2))
     if a3 > 0.01:
-        g.frame(XR - 172, y_sec - 68, 344, 236, YELLOW, 2.2, a3 * 0.85, 14)
+        g.frame(XR - 172, y_sec - 52, 344, 220, YELLOW, 2.2, a3 * 0.85, 14)
         g.line(1040, y_msg + 62, XR, y_sec - 70, YELLOW, 2.2, a3 * 0.9,
                dash=(9, 7), phase=-t * 50)
         S.cross(g, XL, y_sec, 24, RED, a3 * 0.5, 5)

@@ -46,8 +46,16 @@ SERIF_I = F + "STIXTwoText-Italic.ttf"
 MATH = F + "STIXTwoMath.otf"
 BLACK = F + "Charter.ttc"
 MENLO = "/System/Library/Fonts/Menlo.ttc"
+CJK = "/System/Library/Fonts/Hiragino Sans GB.ttc"
 
 _cache: dict = {}
+_LANG = "en"
+_text_tr = None
+
+
+def set_lang(lang: str, fn=None) -> None:
+    global _LANG, _text_tr
+    _LANG, _text_tr = lang, fn
 
 
 def font(path: str, size: int, index: int = 0) -> ImageFont.FreeTypeFont:
@@ -178,7 +186,16 @@ def _missing(path: str, ch: str) -> bool:
     return m.tobytes() == t.tobytes()
 
 
+def _is_cjk(ch: str) -> bool:
+    o = ord(ch)
+    return (0x3400 <= o <= 0x4DBF or 0x4E00 <= o <= 0x9FFF
+            or 0x3000 <= o <= 0x303F or 0xFF00 <= o <= 0xFFEF
+            or 0xF900 <= o <= 0xFAFF)
+
+
 def _face_for(ch: str, st: dict) -> tuple[str, int]:
+    if _is_cjk(ch):
+        return (CJK, 1 if st["b"] else 0)
     if st["c"]:
         return (MENLO, 0)
     if st["m"]:
@@ -366,6 +383,8 @@ class G:
              tracking=0.0, line=1.0):
         if alpha <= 0.004 or not s:
             return 0
+        if _text_tr is not None:
+            s = _text_tr(s)
         dev_size = max(6, int(round(size * self.z * SS / 2)) * 2)
         spr, wl = _text_sprite(s, dev_size, color)
         w = wl / (self.z * SS)

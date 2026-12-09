@@ -65,6 +65,17 @@
    "text": "The chain is ordered. That is why it needs a checksum. Lamport's two secrets are not ordered: revealing one tells you nothing about the other, so it needs no checksum.",
    "voice": "stella"
   },
+  "02e7010ee685b8fb6cc0": {
+   "at": "2026-12-09T09:56:18Z",
+   "bytes": 311084,
+   "dur": 6.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/02e7010ee685b8fb6cc0.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u516d\u5341\u56db\u4e2a\u6570\u5b57\uff0c\u603b\u548c\u662f\u4e5d\u767e\u516d\u5341\u3002\u6821\u9a8c\u548c\u5c31\u662f\u8865\u8db3\u5dee\u989d\u7684\u90a3\u4e2a\u6570\u3002",
+   "voice": "stella"
+  },
   "034405bf479fc6a8bb72": {
    "bytes": 231944,
    "dur": 5.166621,
@@ -74,6 +85,28 @@
    "source": "migrated WORKING idx=067 hypertree",
    "text": "So put a second small tree above the first, and let one of its leaves sign the lower root.",
    "voice": "Daniel"
+  },
+  "035844fa0169bd5825c9": {
+   "at": "2026-12-09T09:54:51Z",
+   "bytes": 476204,
+   "dur": 9.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/035844fa0169bd5825c9.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4ece 1979 \u5e74\u5170\u6ce2\u7279\u7684\u60f3\u6cd5\u5f00\u59cb\uff0c\u4e00\u6bd4\u7279\u4e00\u6bd4\u7279\u5730\u8d70\uff0c\u6700\u540e\u5230 S L H D S A\u2014\u2014NIST \u5728 2024 \u5e74\u6807\u51c6\u5316\u7684\u65b9\u6848\u3002",
+   "voice": "stella"
+  },
+  "0502cd98c356f0e1fcdd": {
+   "at": "2026-12-09T09:56:23Z",
+   "bytes": 489644,
+   "dur": 10.2,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/0502cd98c356f0e1fcdd.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6700\u540e\u4e00\u4f4d\u4ece\u96f6\u5347\u5230 F\u3002\u8fd9\u5f88\u5bb9\u6613\uff1a\u591a\u54c8\u5e0c\u51e0\u6b21\u5c31\u884c\u3002\u4f46\u4e2d\u95f4\u90a3\u4f4d\u4ece\u4e09\u964d\u5230\u4e8c\u3002\u90a3\u610f\u5473\u7740\u628a\u94fe\u5f80\u56de\u8d70\u3002",
+   "voice": "stella"
   },
   "0533fdc19ddbd1e9e552": {
    "at": "2026-12-09T02:28:49Z",
@@ -118,6 +151,17 @@
    "text": "A signature is the selective reveal: it opens only the few secrets the message asks for, and the verifier recomputes the commitment from them.",
    "voice": "stella"
   },
+  "0786b27776226224c1bb": {
+   "at": "2026-12-09T09:57:51Z",
+   "bytes": 435884,
+   "dur": 9.08,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/0786b27776226224c1bb.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e00\u767e\u516d\u5341\u516b\u6bd4\u7279\uff1a\u5341\u56db\u4e2a\u5206\u6bb5\uff0c\u6bcf\u6bb5\u5341\u4e8c\u6bd4\u7279\u3002\u6bcf\u6bb5\u6709\u81ea\u5df1\u7684\u6811\uff1b\u5b83\u7684\u6839\u627f\u8bfa\u5168\u90e8\u56db\u5343\u96f6\u4e5d\u5341\u516d\u7247\u53f6\u3002",
+   "voice": "stella"
+  },
   "07a98ee410907011e331": {
    "bytes": 253484,
    "dur": 5.28,
@@ -126,6 +170,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=091 bill",
    "text": "Compare that with lattices: faster, smaller, and resting on a younger assumption.",
+   "voice": "stella"
+  },
+  "07ddb98e3d7c8d7beeef": {
+   "at": "2026-12-09T09:56:56Z",
+   "bytes": 247724,
+   "dur": 5.16,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/07ddb98e3d7c8d7beeef.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u94a5\u5319\u4ee5\u524d\u662f\u4e00\u4e2a\u503c\u3002\u73b0\u5728\u5b83\u662f\u503c\uff0c\u52a0\u4e00\u4e2a\u4f4d\u7f6e\u3002",
    "voice": "stella"
   },
   "0868a2b06a1358a95eb3": {
@@ -138,6 +193,17 @@
    "text": "A signature is not a proof of who you are. It is a set of openings that walk from a message to a public root.",
    "voice": "Daniel"
   },
+  "09befff7468ddc6f6f37": {
+   "at": "2026-12-09T09:55:32Z",
+   "bytes": 261164,
+   "dur": 5.44,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/09befff7468ddc6f6f37.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7b7e\u540d\u65f6\uff0c\u6bcf\u4e00\u5217\u63ed\u793a\u4e00\u4e2a\u79d8\u5bc6\u3002\u4e8c\u767e\u4e94\u5341\u516d\u4e2a\u503c\u3002\u516b KB\u3002",
+   "voice": "stella"
+  },
   "09d25cb237df15f0a9c0": {
    "bytes": 265004,
    "dur": 5.52,
@@ -146,6 +212,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=059 hypertree",
    "text": "Derive every secret from one seed and an address. A few bytes in. A secret out.",
+   "voice": "stella"
+  },
+  "0a2921263a0e0658abf3": {
+   "at": "2026-12-09T09:58:26Z",
+   "bytes": 270764,
+   "dur": 5.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/0a2921263a0e0658abf3.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6362\u6765\u7684\uff0c\u662f\u5047\u8bbe\u7f29\u5230\u51e0\u4e4e\u4e0d\u5b58\u5728\uff1a\u8fd9\u4e2a\u54c8\u5e0c\u6297\u539f\u50cf\u3001\u6297\u78b0\u649e\u3002",
    "voice": "stella"
   },
   "0a8436e400672877ba84": {
@@ -219,6 +296,17 @@
    "text": "This is why X-M-S-S is excellent for firmware, and terrible for a public account. Nothing cryptographic failed. The bookkeeping failed.",
    "voice": "Daniel"
   },
+  "10a03fa99deac0cb325a": {
+   "at": "2026-12-09T09:57:14Z",
+   "bytes": 359084,
+   "dur": 7.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/10a03fa99deac0cb325a.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7528\u4e00\u4e2a\u79cd\u5b50\u548c\u4e00\u4e2a\u5730\u5740\uff0c\u6d3e\u751f\u6bcf\u4e00\u4e2a\u79d8\u5bc6\u3002\u51e0\u4e2a\u5b57\u8282\u8fdb\u53bb\uff0c\u4e00\u4e2a\u79d8\u5bc6\u51fa\u6765\u3002",
+   "voice": "stella"
+  },
   "12a0b0a8cfd3bd4759b7": {
    "bytes": 242274,
    "dur": 5.400862,
@@ -228,6 +316,28 @@
    "source": "migrated WORKING idx=012 onebit",
    "text": "To sign a one, reveal the second secret. To sign a zero, reveal the first.",
    "voice": "Daniel"
+  },
+  "14d9e92d71740f15f4a8": {
+   "at": "2026-12-09T09:56:00Z",
+   "bytes": 313004,
+   "dur": 6.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/14d9e92d71740f15f4a8.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8981\u7b7e\u6570\u5b57\u4e5d\uff0c\u5c31\u63ed\u793a\u4e5d\u53f7\u4f4d\u7f6e\u7684\u503c\u3002\u9a8c\u8bc1\u8005\u518d\u8d70\u5b8c\u5269\u4e0b\u7684\u516d\u6b65\uff0c\u68c0\u67e5\u7ec8\u70b9\u3002",
+   "voice": "stella"
+  },
+  "154d5ab03a376a6888c4": {
+   "at": "2026-12-09T09:55:17Z",
+   "bytes": 161324,
+   "dur": 3.36,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/154d5ab03a376a6888c4.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e24\u4e2a\u54c8\u5e0c\u662f\u516c\u94a5\u3002\u4e24\u4e2a\u79d8\u5bc6\u662f\u79c1\u94a5\u3002",
+   "voice": "stella"
   },
   "167e636defea09380175": {
    "bytes": 387292,
@@ -239,6 +349,17 @@
    "text": "Anyone who sees the value at nine can compute ten, eleven, twelve. A signature at nine is also a signature at every larger digit.",
    "voice": "Daniel"
   },
+  "1783db594a4a6c68638a": {
+   "at": "2026-12-09T09:58:32Z",
+   "bytes": 422444,
+   "dur": 8.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/1783db594a4a6c68638a.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u57fa\u4e8e\u54c8\u5e0c\u7684\u7b7e\u540d\u4e0d\u662f\u6700\u5feb\u7684\uff0c\u4e5f\u4e0d\u662f\u6700\u5c0f\u7684\u3002\u5b83\u4eec\u662f\u5f53\u5176\u4ed6\u4e00\u5207\u90fd\u88ab\u6000\u7591\u65f6\uff0c\u4f60\u4ecd\u7136\u53ef\u4ee5\u76f8\u4fe1\u7684\u90a3\u4e00\u7c7b\u3002",
+   "voice": "stella"
+  },
   "18bd18bc66528a932ca3": {
    "bytes": 444520,
    "dur": 9.986939,
@@ -248,6 +369,17 @@
    "source": "migrated WORKING idx=063 hypertree",
    "text": "But a single tree still has a limit. Two to the sixty-three leaves would give two to the sixty-three signatures, and computing its root would cost two to the sixty-three hashes.",
    "voice": "Daniel"
+  },
+  "1934f732d4f036f8017f": {
+   "at": "2026-12-09T09:57:48Z",
+   "bytes": 347564,
+   "dur": 7.24,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/1934f732d4f036f8017f.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u628a\u6d88\u606f\u54c8\u5e0c\u3002\u524d\u4e00\u767e\u516d\u5341\u516b\u6bd4\u7279\u4ea4\u7ed9 FORS\uff1b\u5269\u4e0b\u7684\u7528\u6765\u9009\u5e95\u5c42\u53f6\u3002",
+   "voice": "stella"
   },
   "19dbdcf74b5dd4c01cf0": {
    "bytes": 247550,
@@ -259,6 +391,17 @@
    "text": "Height ten gives one thousand twenty-four signatures, and a two and a half kilobyte signature.",
    "voice": "Daniel"
   },
+  "1a7c45eec2e9299447bf": {
+   "at": "2026-12-09T09:55:24Z",
+   "bytes": 449324,
+   "dur": 9.36,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/1a7c45eec2e9299447bf.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8981\u4f2a\u9020\u53e6\u4e00\u4e2a\u6bd4\u7279\uff0c\u522b\u4eba\u5f97\u627e\u5230\u4e00\u4e2a\u79d8\u5bc6\uff0c\u5b83\u7684\u54c8\u5e0c\u7b49\u4e8e\u53e6\u4e00\u4e2a\u516c\u94a5\u503c\u3002\u90a3\u662f\u539f\u50cf\u2014\u2014\u54c8\u5e0c\u552f\u4e00\u4e0d\u80af\u7ed9\u4f60\u7684\u4e1c\u897f\u3002",
+   "voice": "stella"
+  },
   "1ccd555cd507bf9442ec": {
    "bytes": 478124,
    "dur": 9.96,
@@ -267,6 +410,28 @@
    "rate": 155,
    "source": "migrated WORKING idx=079 fors",
    "text": "A forged F, ground out from the digest, is useless without the fourteen paths. That is why FORS is here. It is few-time, not one-time: another signature opens more leaves.",
+   "voice": "stella"
+  },
+  "1ddf12859280f5b4f0c1": {
+   "at": "2026-12-09T09:54:54Z",
+   "bytes": 553004,
+   "dur": 11.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/1ddf12859280f5b4f0c1.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6bcf\u4e00\u6b65\u90fd\u589e\u52a0\u4e00\u4e2a\u8981\u6c42\u2014\u2014\u4e00\u6bd4\u7279\u3001\u4e00\u6761\u6d88\u606f\u3001\u5f88\u591a\u6761\u6d88\u606f\uff0c\u6700\u540e\u662f\u5b8c\u5168\u6ca1\u6709\u72b6\u6001\u2014\u2014\u627f\u8bfa\u7684\u5f62\u6001\u4e5f\u968f\u4e4b\u6539\u53d8\u3002\u8fd9\u91cc\u6ca1\u6709\u4efb\u610f\u7684\u8bbe\u8ba1\u3002",
+   "voice": "stella"
+  },
+  "1e2b939b8bdac2d7dd9c": {
+   "at": "2026-12-09T09:55:13Z",
+   "bytes": 167084,
+   "dur": 3.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/1e2b939b8bdac2d7dd9c.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u90a3\u5c31\u4ece\u6700\u5c0f\u5f00\u59cb\u3002\u4f60\u80fd\u7b7e\u4e00\u4e2a\u6bd4\u7279\u5417\uff1f",
    "voice": "stella"
   },
   "1f80bb51aa33f1d2c9f2": {
@@ -288,6 +453,17 @@
    "source": "migrated WORKING idx=044 trees",
    "text": "The verifier never needs the other leaves. Only the ones on the path.",
    "voice": "Daniel"
+  },
+  "1f9312fcdf9aed8d3075": {
+   "at": "2026-12-09T09:58:37Z",
+   "bytes": 324524,
+   "dur": 6.76,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/1f9312fcdf9aed8d3075.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7b7e\u540d\u4e0d\u662f\u201c\u4f60\u662f\u8c01\u201d\u7684\u8bc1\u660e\u3002\u5b83\u662f\u4e00\u7ec4\u5f00\u53e3\uff0c\u4ece\u4e00\u6761\u6d88\u606f\u8d70\u5230\u4e00\u4e2a\u516c\u5f00\u7684\u6839\u3002",
+   "voice": "stella"
   },
   "2035fdf4e59ec1d781f1": {
    "at": "2026-12-09T02:28:39Z",
@@ -339,6 +515,28 @@
    "source": "migrated WORKING idx=016 lamport",
    "text": "Now do it for every bit. Two secrets per bit. Five hundred twelve secrets. Sixteen kilobytes of public key.",
    "voice": "Daniel"
+  },
+  "231750f08854c109df23": {
+   "at": "2026-12-09T09:56:11Z",
+   "bytes": 410924,
+   "dur": 8.56,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/231750f08854c109df23.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u770b\u5230\u4e5d\u53f7\u4f4d\u7f6e\u7684\u4eba\uff0c\u80fd\u7b97\u51fa\u5341\u3001\u5341\u4e00\u3001\u5341\u4e8c\u3002\u4e5d\u53f7\u4f4d\u7f6e\u7684\u7b7e\u540d\uff0c\u5bf9\u6bcf\u4e00\u4e2a\u66f4\u5927\u7684\u6570\u5b57\u4e5f\u6210\u7acb\u3002",
+   "voice": "stella"
+  },
+  "23b93f77524edd301593": {
+   "at": "2026-12-09T09:54:59Z",
+   "bytes": 445484,
+   "dur": 9.28,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/23b93f77524edd301593.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4eca\u5929\u516c\u5e03\u4e00\u4e2a\u79d8\u5bc6\u7684\u54c8\u5e0c\uff1b\u660e\u5929\u63ed\u793a\u8fd9\u4e2a\u79d8\u5bc6\u3002\u4efb\u4f55\u4eba\u90fd\u80fd\u6838\u5bf9\u5b83\u662f\u5426\u5339\u914d\u2014\u2014\u6240\u4ee5\u4f60\u6ca1\u6cd5\u4e2d\u9014\u66f4\u6539\u3002",
+   "voice": "stella"
   },
   "2432419f64dfd343d78e": {
    "bytes": 218218,
@@ -392,6 +590,17 @@
    "text": "Every layer signs the root of the one below it. At the bottom there is no layer below \u2014 only the message. But a WOTS key signs sixteen bytes, once.",
    "voice": "stella"
   },
+  "26edb61816135a04de5a": {
+   "at": "2026-12-09T09:58:15Z",
+   "bytes": 399404,
+   "dur": 8.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/26edb61816135a04de5a.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e00\uff0c\u52a0\u5341\u56db\u4e58\u5341\u4e09\uff0c\u52a0\u4e03\u4e58\u56db\u5341\u56db\uff1a\u56db\u767e\u4e5d\u5341\u4e00\u4e2a\u503c\u3002\u4e58\u5341\u516d\uff1a\u4e03\u5343\u516b\u767e\u4e94\u5341\u516d\u5b57\u8282\u3002",
+   "voice": "stella"
+  },
   "277d9d0ebafe2a89faad": {
    "bytes": 183950,
    "dur": 4.078322,
@@ -412,6 +621,17 @@
    "text": "With all eight secrets, anyone can sign anything. The signature did not fail. It was used twice.",
    "voice": "stella"
   },
+  "2885008dee552c4fa331": {
+   "at": "2026-12-09T09:57:58Z",
+   "bytes": 748844,
+   "dur": 15.6,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/2885008dee552c4fa331.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6bcf\u7b7e\u4e00\u6b21\uff0c\u6bcf\u68f5\u6811\u6253\u5f00\u4e00\u4e2a\u79d8\u5bc6\u3002\u7b7e q \u6b21\u4e4b\u540e\uff0c\u4f2a\u9020\u4ee3\u4ef7\u662f q \u9664\u4ee5\u56db\u5343\u96f6\u4e5d\u5341\u516d\uff0c\u7684\u5341\u56db\u6b21\u65b9\uff1a\u4e00\u6b21\u662f\u4e8c\u7684\u8d1f\u4e00\u767e\u516d\u5341\u516b\u6b21\u65b9\uff0c\u5341\u6b21\u7ea6\u4e8c\u7684\u8d1f\u4e00\u767e\u4e8c\u5341\u4e8c\u3002\u8fd9\u5c31\u662f\u5c11\u6b21\u7b7e\u540d\u3002",
+   "voice": "stella"
+  },
   "29e31f8967fa63196573": {
    "bytes": 281170,
    "dur": 6.282857,
@@ -430,6 +650,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=004 commit",
    "text": "A hash function does more than hide. It lets you commit.",
+   "voice": "stella"
+  },
+  "2a406c81a5e9398c5428": {
+   "at": "2026-12-09T09:55:27Z",
+   "bytes": 332204,
+   "dur": 6.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/2a406c81a5e9398c5428.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e00\u4e2a\u6bd4\u7279\uff0c\u7b7e\u597d\u4e86\u3002\u6d88\u606f\u6ca1\u6709\u643a\u5e26\u4efb\u4f55\u79d8\u5bc6\u3002\u5b83\u53ea\u51b3\u5b9a\u4e86\u4f60\u6253\u5f00\u54ea\u628a\u9501\u3002",
    "voice": "stella"
   },
   "2cb0e55a747b8fcb4171": {
@@ -463,6 +694,28 @@
    "text": "To sign with leaf three, send its one-time signature, and the three sibling hashes on the path up.",
    "voice": "stella"
   },
+  "2d4d8b600021992dac88": {
+   "at": "2026-12-09T09:58:17Z",
+   "bytes": 313004,
+   "dur": 6.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/2d4d8b600021992dac88.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8fd9\u5c31\u662f S L H D S A\uff0c\u5c0f\u7684\u90a3\u4e2a\u53d8\u4f53\u3002\u800c\u4e14\u6574\u6761\u94fe\u4e0a\u6ca1\u6709\u4efb\u4f55\u8ba1\u6570\u5668\u3002",
+   "voice": "stella"
+  },
+  "2e5a97387965d7344b4c": {
+   "at": "2026-12-09T09:56:06Z",
+   "bytes": 180524,
+   "dur": 3.76,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/2e5a97387965d7344b4c.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4f46\u7b7e\u540d\u73b0\u5728\u6cc4\u9732\u4e86\u65b0\u4e1c\u897f\uff1a\u5f80\u524d\u8d70\u7684\u80fd\u529b\u3002",
+   "voice": "stella"
+  },
   "2faf6b6524b14d9098bd": {
    "bytes": 180524,
    "dur": 3.76,
@@ -471,6 +724,28 @@
    "rate": 155,
    "source": "migrated WORKING idx=044 trees",
    "text": "The verifier never needs the other leaves. Only the ones on the path.",
+   "voice": "stella"
+  },
+  "310258367518d5c2efea": {
+   "at": "2026-12-09T09:57:16Z",
+   "bytes": 293804,
+   "dur": 6.12,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/310258367518d5c2efea.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u79cd\u5b50\u4ece\u4e0d\u79bb\u5f00\u7b7e\u540d\u8005\u3002\u5730\u5740\u662f\u516c\u5f00\u7684\uff1a\u4e00\u4e2a\u6811\u4e0b\u6807\uff0c\u4e00\u4e2a\u53f6\u4e0b\u6807\u3002",
+   "voice": "stella"
+  },
+  "3121461a6d2009427127": {
+   "at": "2026-12-09T09:56:58Z",
+   "bytes": 145964,
+   "dur": 3.04,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/3121461a6d2009427127.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u94a5\u5319\u662f\u786e\u5b9a\u7684\u3002\u4e0b\u6807\u4e0d\u662f\u3002",
    "voice": "stella"
   },
   "31be3cd3a85436d068b4": {
@@ -482,6 +757,39 @@
    "rate": 155,
    "source": "synth",
    "text": "So the bottom key cannot sign the message digest. If two messages landed on the same leaf, it would sign two different values \u2014 and WOTS breaks.",
+   "voice": "stella"
+  },
+  "32b15fedf20d2b00b8db": {
+   "at": "2026-12-09T09:58:11Z",
+   "bytes": 485804,
+   "dur": 10.12,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/32b15fedf20d2b00b8db.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6570\u4e00\u4e0b\u5b57\u8282\u3002\u6f14\u793a\u7528\u7684\u662f\u4e09\u5341\u4e8c\u5b57\u8282\u7684\u503c\uff1b\u6807\u51c6\u7528\u5341\u516d\u3002\u4e00\u4e2a W O T S \u7b7e\u540d\u662f\u4e09\u5341\u4e94\u4e2a\u503c\u2014\u2014\u4e94\u767e\u516d\u5341\u5b57\u8282\u3002",
+   "voice": "stella"
+  },
+  "3359351973f570596e5e": {
+   "at": "2026-12-09T09:55:48Z",
+   "bytes": 255404,
+   "dur": 5.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/3359351973f570596e5e.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6240\u4ee5\u4e00\u6b21\u6027\u4e0d\u662f\u5efa\u8bae\uff0c\u662f\u524d\u63d0\u2014\u2014\u540e\u9762\u7684\u4e00\u5207\u90fd\u5728\u7ef4\u62a4\u5b83\u3002",
+   "voice": "stella"
+  },
+  "340fb9942b3ed45956cc": {
+   "at": "2026-12-09T09:55:19Z",
+   "bytes": 259244,
+   "dur": 5.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/340fb9942b3ed45956cc.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8981\u7b7e 1\uff0c\u5c31\u63ed\u793a\u7b2c\u4e8c\u4e2a\u79d8\u5bc6\u3002\u8981\u7b7e 0\uff0c\u5c31\u63ed\u793a\u7b2c\u4e00\u4e2a\u3002",
    "voice": "stella"
   },
   "35f6a4aa9518b570bcb8": {
@@ -514,6 +822,17 @@
    "text": "The key is no longer just data. It is data, plus a position.",
    "voice": "stella"
   },
+  "37f3df3df6720fe76398": {
+   "at": "2026-12-09T09:58:22Z",
+   "bytes": 288044,
+   "dur": 6.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/37f3df3df6720fe76398.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7b7e\u540d\u8981\u51e0\u5341\u4e07\u6b21\u54c8\u5e0c\u3002\u9a8c\u8bc1\u8981\u51e0\u5343\u6b21\u3002\u4e24\u8005\u90fd\u662f\u53ef\u9884\u6d4b\u7684\u3002",
+   "voice": "stella"
+  },
   "380b538b1880d7b0cc82": {
    "bytes": 241964,
    "dur": 5.04,
@@ -532,6 +851,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=043 trees",
    "text": "The root is the public key. It commits to every leaf at once, and it never changes size.",
+   "voice": "stella"
+  },
+  "38630ed9d28b8402f440": {
+   "at": "2026-12-09T09:57:25Z",
+   "bytes": 188204,
+   "dur": 3.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/38630ed9d28b8402f440.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6ca1\u6709\u673a\u5668\u80fd\u7b97\u51fa\u90a3\u4e2a\u6839\u3002\u6240\u4ee5\u6811\u5fc5\u987b\u5c0f\u3002",
    "voice": "stella"
   },
   "386830d157fdb8ee7e07": {
@@ -565,6 +895,17 @@
    "text": "To sign with leaf three, the signer has to remember that leaf three is the next unused one.",
    "voice": "Daniel"
   },
+  "394d8554e89ee327463d": {
+   "at": "2026-12-09T09:55:09Z",
+   "bytes": 274604,
+   "dur": 5.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/394d8554e89ee327463d.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e24\u4e2a\u8981\u6c42\u3002\u53ea\u6709\u4f60\u80fd\u505a\u51fa\u5b83\u3002\u800c\u4e14\u5b83\u53ea\u5bf9\u5e94\u4e00\u6761\u6d88\u606f\u3002",
+   "voice": "stella"
+  },
   "398d210f73abda230c9e": {
    "bytes": 153232,
    "dur": 3.381769,
@@ -574,6 +915,17 @@
    "source": "migrated WORKING idx=004 commit",
    "text": "A hash function does more than hide. It lets you commit.",
    "voice": "Daniel"
+  },
+  "3c5d9d3ed1346a131a07": {
+   "at": "2026-12-09T09:56:14Z",
+   "bytes": 270764,
+   "dur": 5.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/3c5d9d3ed1346a131a07.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4f2a\u9020\u9700\u8981\u5728\u6bcf\u4e00\u4e2a\u4f4d\u7f6e\u90fd\u62ff\u5230\u66f4\u5927\u7684\u6570\u5b57\u3002\u4e8e\u662f\u6211\u4eec\u52a0\u4e00\u4e2a\u6821\u9a8c\u548c\u3002",
+   "voice": "stella"
   },
   "3d1d0aeb4a4730514858": {
    "bytes": 195472,
@@ -626,6 +978,17 @@
    "text": "Hash-based signatures are not the fastest, or the smallest. They are the ones you can still believe when everything else is in question.",
    "voice": "Daniel"
   },
+  "42f4128de8499f4594a8": {
+   "at": "2026-12-09T09:57:53Z",
+   "bytes": 399404,
+   "dur": 8.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/42f4128de8499f4594a8.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u5341\u4e8c\u6bd4\u7279\uff1a\u5341\u4e8c\u6b21\u5de6\u6216\u53f3\u7684\u9009\u62e9\u3002\u8fd9\u6837\u8d70\u5230\u4e00\u7247\u53f6\uff1b\u6253\u5f00\u5b83\uff0c\u518d\u5e26\u4e0a\u6cbf\u9014\u7684\u5341\u4e8c\u4e2a\u5144\u5f1f\u3002",
+   "voice": "stella"
+  },
   "4358467a6a52032fc418": {
    "bytes": 318764,
    "dur": 6.64,
@@ -677,6 +1040,17 @@
    "text": "Hash a value to step forward. Hash it again, and step again.",
    "voice": "stella"
   },
+  "4879f322db4a09e66425": {
+   "at": "2026-12-09T09:56:05Z",
+   "bytes": 286124,
+   "dur": 5.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/4879f322db4a09e66425.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e00\u4e2a\u56db\u6bd4\u7279\u6570\u5b57\u6b63\u597d\u662f\u4e00\u4e2a\u5341\u516d\u8fdb\u5236\u4f4d\uff0c\u5341\u4e94\u6b65\u6b63\u597d\u662f\u5b83\u7684\u8303\u56f4\u3002",
+   "voice": "stella"
+  },
   "497c200de4f4c65d36b1": {
    "bytes": 334124,
    "dur": 6.96,
@@ -685,6 +1059,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=089 bill",
    "text": "In exchange, the assumption shrinks to almost nothing: that this hash resists preimages and collisions.",
+   "voice": "stella"
+  },
+  "4b0c4499426ffbb1ad1e": {
+   "at": "2026-12-09T09:57:31Z",
+   "bytes": 272684,
+   "dur": 5.68,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/4b0c4499426ffbb1ad1e.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e8e\u662f\u5728\u7b2c\u4e00\u68f5\u6811\u4e0a\u9762\u518d\u653e\u4e00\u68f5\u5c0f\u6811\uff0c\u8ba9\u5b83\u7684\u4e00\u7247\u53f6\u53bb\u7b7e\u4e0b\u9762\u7684\u6839\u3002",
    "voice": "stella"
   },
   "4b698ee3ce3ef0de26bd": {
@@ -728,6 +1113,17 @@
    "text": "A forgery would need a larger digit in every position. So we add a checksum.",
    "voice": "stella"
   },
+  "4d815ff84613dab6dfb1": {
+   "at": "2026-12-09T09:56:50Z",
+   "bytes": 276524,
+   "dur": 5.76,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/4d815ff84613dab6dfb1.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u9ad8\u5ea6\u5341\uff0c\u5c31\u662f\u4e00\u5343\u96f6\u4e8c\u5341\u56db\u4e2a\u7b7e\u540d\uff0c\u7b7e\u540d\u5927\u5c0f\u4e24 KB \u534a\u3002",
+   "voice": "stella"
+  },
   "4fcfea685ee6fcdd281c": {
    "bytes": 449324,
    "dur": 9.36,
@@ -767,6 +1163,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=064 hypertree",
    "text": "No machine will ever compute that root. So the tree has to be small.",
+   "voice": "stella"
+  },
+  "51d64a0728dce29860eb": {
+   "at": "2026-12-09T09:55:05Z",
+   "bytes": 280364,
+   "dur": 5.84,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/51d64a0728dce29860eb.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u516c\u94a5\u628a\u540c\u4e00\u4ef6\u4e8b\u653e\u5230\u66f4\u5927\u7684\u5c3a\u5ea6\u4e0a\uff1a\u5b83\u4e00\u6b21\u627f\u8bfa\u96c6\u5408\u91cc\u7684\u6bcf\u4e00\u4e2a\u79d8\u5bc6\u3002",
    "voice": "stella"
   },
   "525f7011ad5c67b46461": {
@@ -811,6 +1218,17 @@
    "text": "The price is size and time. Seven thousand eight hundred fifty-six bytes, against sixty-four.",
    "voice": "stella"
   },
+  "5487f300a61fa9a246f2": {
+   "at": "2026-12-09T09:57:36Z",
+   "bytes": 547244,
+   "dur": 11.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/5487f300a61fa9a246f2.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6bcf\u4e00\u5c42\u7b7e\u4e0b\u9762\u4e00\u5c42\u7684\u6839\u3002\u5230\u6700\u5e95\u5c42\uff0c\u4e0b\u9762\u6ca1\u6709\u5c42\u4e86\u2014\u2014\u53ea\u6709\u6d88\u606f\u3002\u4f46\u4e00\u628a W O T S \u94a5\u5319\u53ea\u80fd\u7b7e\u5341\u516d\u5b57\u8282\uff0c\u800c\u4e14\u53ea\u7b7e\u4e00\u6b21\u3002",
+   "voice": "stella"
+  },
   "5492bd7b7f36438d29a3": {
    "bytes": 553004,
    "dur": 11.52,
@@ -819,6 +1237,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=038 chains",
    "text": "The last digit goes up, from zero to F. That is easy: it only needs more hashing. But the middle digit goes down, from three to two. That means walking a chain backwards.",
+   "voice": "stella"
+  },
+  "57d77210333296c6956b": {
+   "at": "2026-12-09T09:56:46Z",
+   "bytes": 192044,
+   "dur": 4.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/57d77210333296c6956b.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7b7e\u540d\u591a\u4e86\u4e5d\u5341\u516d\u5b57\u8282\uff0c\u800c\u4e0d\u662f\u591a\u4e86\u4e00\u628a\u65b0\u94a5\u5319\u3002",
    "voice": "stella"
   },
   "57fa0027c87173103b54": {
@@ -891,6 +1320,17 @@
    "text": "The verifier hashes each one, and checks its column. Two hundred fifty-six hashes.",
    "voice": "stella"
   },
+  "5ea219dba81237ac5247": {
+   "at": "2026-12-09T09:56:43Z",
+   "bytes": 318764,
+   "dur": 6.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/5ea219dba81237ac5247.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8981\u7528\u7b2c\u4e09\u7247\u53f6\u7b7e\u540d\uff0c\u5c31\u9001\u51fa\u5b83\u7684\u4e00\u6b21\u6027\u7b7e\u540d\uff0c\u518d\u52a0\u4e0a\u8def\u5f84\u4e0a\u7684\u4e09\u4e2a\u5144\u5f1f\u54c8\u5e0c\u3002",
+   "voice": "stella"
+  },
   "6090af6a1d0d0c14fb75": {
    "bytes": 218754,
    "dur": 4.867528,
@@ -951,6 +1391,17 @@
    "text": "But the tree has a cost that has nothing to do with size.",
    "voice": "stella"
   },
+  "65cd3c6da3fc3de41203": {
+   "at": "2026-12-09T09:56:44Z",
+   "bytes": 247724,
+   "dur": 5.16,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/65cd3c6da3fc3de41203.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u9a8c\u8bc1\u8005\u91cd\u5efa\u8fd9\u7247\u53f6\uff0c\u5f80\u4e0a\u54c8\u5e0c\u4e09\u6b21\uff0c\u628a\u7ed3\u679c\u548c\u6839\u6bd4\u5bf9\u3002",
+   "voice": "stella"
+  },
   "676d692b8321d26c9775": {
    "bytes": 313340,
    "dur": 7.012336,
@@ -991,6 +1442,17 @@
    "text": "Layer one signs R zero. Its signature, plus a path, produces R one. And so on, seven times, up to the public key.",
    "voice": "stella"
   },
+  "69f123d6ab6d72d2e68b": {
+   "at": "2026-12-09T09:55:30Z",
+   "bytes": 401324,
+   "dur": 8.36,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/69f123d6ab6d72d2e68b.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u73b0\u5728\u5bf9\u6bcf\u4e00\u4e2a\u6bd4\u7279\u90fd\u8fd9\u4e48\u505a\u3002\u6bcf\u4e2a\u6bd4\u7279\u4e24\u4e2a\u79d8\u5bc6\u3002\u4e94\u767e\u4e00\u5341\u4e8c\u4e2a\u79d8\u5bc6\u3002\u5341\u516d KB \u7684\u516c\u94a5\u3002",
+   "voice": "stella"
+  },
   "6b60878afeba17547138": {
    "bytes": 207404,
    "dur": 4.32,
@@ -999,6 +1461,39 @@
    "rate": 155,
    "source": "migrated WORKING idx=056 state",
    "text": "And you already know what happens when a one-time key signs twice.",
+   "voice": "stella"
+  },
+  "6cd4d447f1c2b9a2e0eb": {
+   "at": "2026-12-09T09:57:05Z",
+   "bytes": 184364,
+   "dur": 3.84,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/6cd4d447f1c2b9a2e0eb.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4f60\u5df2\u7ecf\u77e5\u9053\uff0c\u4e00\u628a\u4e00\u6b21\u6027\u94a5\u5319\u7b7e\u4e24\u6b21\u4f1a\u53d1\u751f\u4ec0\u4e48\u3002",
+   "voice": "stella"
+  },
+  "6da2648d7c848767b39c": {
+   "at": "2026-12-09T09:57:41Z",
+   "bytes": 455084,
+   "dur": 9.48,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/6da2648d7c848767b39c.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6240\u4ee5\u5e95\u5c42\u94a5\u5319\u4e0d\u80fd\u7b7e\u6d88\u606f\u6458\u8981\u3002\u5982\u679c\u4e24\u6761\u6d88\u606f\u843d\u5230\u540c\u4e00\u7247\u53f6\u4e0a\uff0c\u5b83\u5c31\u4f1a\u7b7e\u4e24\u4e2a\u4e0d\u540c\u7684\u503c\u2014\u2014W O T S \u5c31\u7834\u4e86\u3002",
+   "voice": "stella"
+  },
+  "6dbeee55a37c921b2b28": {
+   "at": "2026-12-09T09:55:02Z",
+   "bytes": 351404,
+   "dur": 7.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/6dbeee55a37c921b2b28.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4f60\u88ab\u7ed1\u5b9a\u5728\u8fd9\u4e2a\u79d8\u5bc6\u4e0a\uff0c\u4f46\u5b83\u59cb\u7ec8\u9690\u85cf\u3002\u8fd9\u5c31\u662f\u8fd9\u91cc\u6240\u8bf4\u7684\u627f\u8bfa\uff1a\u7ed1\u5b9a\uff0c\u800c\u4e0d\u66b4\u9732\u3002",
    "voice": "stella"
   },
   "6e4155f11b847297a3d1": {
@@ -1031,6 +1526,17 @@
    "source": "synth",
    "text": "A forged F, ground out from the digest, is useless without the fourteen paths. That is why FORS is here. It is few-time, not one-time: another signature opens more leaves.",
    "voice": "Daniel"
+  },
+  "706e0f6fa09a5ddf562b": {
+   "at": "2026-12-09T09:58:00Z",
+   "bytes": 293804,
+   "dur": 6.12,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/706e0f6fa09a5ddf562b.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u73b0\u5728\u7b2c\u96f6\u5c42\u7b7e F\u3002\u5b83\u7684\u7b7e\u540d\uff0c\u52a0\u4e00\u6761\u4e5d\u4e2a\u8282\u70b9\u7684\u8def\u5f84\uff0c\u5f97\u5230 R \u96f6\u3002",
+   "voice": "stella"
   },
   "717a87a6f802d53125fe": {
    "bytes": 334124,
@@ -1080,6 +1586,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=057 state",
    "text": "This is why X-M-S-S is excellent for firmware, and terrible for a public account. Nothing cryptographic failed. The bookkeeping failed.",
+   "voice": "stella"
+  },
+  "7381cebde9b7716b0079": {
+   "at": "2026-12-09T09:55:53Z",
+   "bytes": 209324,
+   "dur": 4.36,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/7381cebde9b7716b0079.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e8e\u662f\u628a\u6bcf\u4e2a\u6bd4\u7279\u7684\u4e24\u4e2a\u79d8\u5bc6\uff0c\u6362\u6210\u6bcf\u4e2a\u6570\u5b57\u4e00\u6761\u94fe\u3002",
    "voice": "stella"
   },
   "745568be44f760529346": {
@@ -1153,6 +1670,17 @@
    "text": "To escape, remove the memory. The signer must derive any key on demand. The verifier must learn which key was used, without being told.",
    "voice": "stella"
   },
+  "7c2486d0c237a1d523b2": {
+   "at": "2026-12-09T09:55:34Z",
+   "bytes": 274604,
+   "dur": 5.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/7c2486d0c237a1d523b2.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u9a8c\u8bc1\u8005\u9010\u4e2a\u54c8\u5e0c\uff0c\u518d\u5bf9\u7167\u5b83\u6240\u5728\u7684\u5217\u3002\u4e8c\u767e\u4e94\u5341\u516d\u6b21\u54c8\u5e0c\u3002",
+   "voice": "stella"
+  },
   "7c48c413f8080e1c9e51": {
    "bytes": 349484,
    "dur": 7.28,
@@ -1161,6 +1689,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=024 lamport",
    "text": "So one-time is not a suggestion. It is the hypothesis. Everything that follows is a way of honoring it.",
+   "voice": "stella"
+  },
+  "7ce9696516fa50d4b884": {
+   "at": "2026-12-09T09:56:29Z",
+   "bytes": 414764,
+   "dur": 8.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/7ce9696516fa50d4b884.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e8e\u662f\u4f2a\u9020\u610f\u5473\u7740\u539f\u50cf\u3002\u4e0d\u662f\u5f88\u53ef\u80fd\u2014\u2014\u662f\u5fc5\u7136\u3002\u8fd9\u5c31\u662f W O T S\uff1aWinternitz \u4e00\u6b21\u6027\u7b7e\u540d\u3002",
    "voice": "stella"
   },
   "7d536b3e93e3b504fdd4": {
@@ -1193,6 +1732,28 @@
    "rate": 155,
    "source": "synth",
    "text": "One, plus fourteen times thirteen, plus seven times forty-four: four hundred ninety-one values. Times sixteen: seven thousand eight hundred fifty-six bytes.",
+   "voice": "stella"
+  },
+  "7e612ed7327f1ec9d475": {
+   "at": "2026-12-09T09:55:38Z",
+   "bytes": 251564,
+   "dur": 5.24,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/7e612ed7327f1ec9d475.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4f46\u8fd9\u4e2a\u540d\u5b57\u662f\u4e2a\u8b66\u544a\u3002\u7b7e 1 0 1 1\u3002\u56db\u4e2a\u79d8\u5bc6\u51fa\u53bb\u4e86\u3002",
+   "voice": "stella"
+  },
+  "809477fa60de16b5774d": {
+   "at": "2026-12-09T09:56:52Z",
+   "bytes": 259244,
+   "dur": 5.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/809477fa60de16b5774d.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4f46\u6811\u589e\u52a0\u4e86\u4e00\u79cd\u5b57\u8282\u8d26\u770b\u4e0d\u89c1\u7684\u6210\u672c\uff1a\u5f97\u6709\u4eba\u8bb0\u4f4f\u54ea\u4e9b\u53f6\u5b50\u7528\u8fc7\u4e86\u3002",
    "voice": "stella"
   },
   "80d7a6ddaf3f00040ea4": {
@@ -1266,6 +1827,17 @@
    "text": "To forge the other bit, someone would need a secret that hashes to the other public value. That is a preimage \u2014 the one thing a hash will not give you.",
    "voice": "Daniel"
   },
+  "85324aad721dbe3daa84": {
+   "at": "2026-12-09T09:56:41Z",
+   "bytes": 205484,
+   "dur": 4.28,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/85324aad721dbe3daa84.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u9a8c\u8bc1\u8005\u4ece\u4e0d\u9700\u8981\u5176\u4ed6\u53f6\u5b50\u3002\u53ea\u8981\u8def\u5f84\u4e0a\u7684\u90a3\u4e9b\u3002",
+   "voice": "stella"
+  },
   "855d2a571171132431e4": {
    "at": "2026-12-09T03:01:59Z",
    "bytes": 395564,
@@ -1275,6 +1847,17 @@
    "rate": 155,
    "source": "synth",
    "text": "Publish the hash of a secret today; reveal the secret tomorrow. Anyone can check that it matches \u2014 so you could not have changed it in between.",
+   "voice": "stella"
+  },
+  "867ec9a306a4a91c1bf3": {
+   "at": "2026-12-09T09:58:30Z",
+   "bytes": 282284,
+   "dur": 5.88,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/867ec9a306a4a91c1bf3.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u548c\u683c\u76f8\u6bd4\uff1a\u66f4\u5feb\u3001\u66f4\u5c0f\uff0c\u4f46\u5efa\u7acb\u5728\u4e00\u4e2a\u66f4\u5e74\u8f7b\u7684\u5047\u8bbe\u4e0a\u3002",
    "voice": "stella"
   },
   "86a140fa88ac6ad6a7fd": {
@@ -1340,6 +1923,28 @@
    "text": "Nine levels. Five hundred twelve leaves. The top tree takes milliseconds to build.",
    "voice": "stella"
   },
+  "8b0bb18edee2a7a74681": {
+   "at": "2026-12-09T09:57:19Z",
+   "bytes": 278444,
+   "dur": 5.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/8b0bb18edee2a7a74681.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u5730\u5740\u4ece\u6d88\u606f\u672c\u8eab\u6765\u3002\u9a8c\u8bc1\u8005\u80fd\u91cd\u7b97\u5b83\u3002\u4e0d\u9700\u8981\u8bb0\u4f4f\u4efb\u4f55\u4e1c\u897f\u3002",
+   "voice": "stella"
+  },
+  "8bc8d1569bd82e5eea7a": {
+   "at": "2026-12-09T09:57:33Z",
+   "bytes": 288044,
+   "dur": 6.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/8bc8d1569bd82e5eea7a.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u91cd\u590d\u4e03\u6b21\u3002\u6bcf\u4e00\u5c42\u90fd\u4e3a\u4e0b\u9762\u4e00\u5c42\u4f5c\u8bc1\u3002\u6700\u9876\u4e0a\u7684\u6839\u5c31\u662f\u516c\u94a5\u3002",
+   "voice": "stella"
+  },
   "8bd55a9472593ed26f7d": {
    "bytes": 209550,
    "dur": 4.658821,
@@ -1392,6 +1997,17 @@
    "text": "The fixed value is the FORS public key F. It depends only on the seed and the address, not on the message. The bottom WOTS key signs F; signing the same F twice leaks nothing.",
    "voice": "stella"
   },
+  "8ef4054207985cf9f69b": {
+   "at": "2026-12-09T09:55:55Z",
+   "bytes": 247724,
+   "dur": 5.16,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/8ef4054207985cf9f69b.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u628a\u4e00\u4e2a\u503c\u54c8\u5e0c\u4e00\u6b21\uff0c\u5f80\u524d\u8d70\u4e00\u6b65\u3002\u518d\u54c8\u5e0c\uff0c\u518d\u8d70\u4e00\u6b65\u3002",
+   "voice": "stella"
+  },
   "8f50db681f804ee5e68f": {
    "bytes": 163224,
    "dur": 3.608345,
@@ -1401,6 +2017,39 @@
    "source": "migrated 18161f2a idx=088 close",
    "text": "That is hash-based cryptography. Thank you for watching.",
    "voice": "Daniel"
+  },
+  "90c45555ac6345043a00": {
+   "at": "2026-12-09T09:55:58Z",
+   "bytes": 334124,
+   "dur": 6.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/90c45555ac6345043a00.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u94fe\u7684\u8d77\u70b9\u662f\u79d8\u5bc6\u3002\u7ec8\u70b9\u662f\u516c\u94a5\u3002\u4e2d\u95f4\u6bcf\u4e00\u4e2a\u70b9\uff0c\u90fd\u662f\u7b49\u5f85\u88ab\u9009\u4e2d\u7684\u7b7e\u540d\u3002",
+   "voice": "stella"
+  },
+  "91aea211f990df5c55f7": {
+   "at": "2026-12-09T09:58:06Z",
+   "bytes": 389804,
+   "dur": 8.12,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/91aea211f990df5c55f7.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6240\u4ee5\u7b7e\u540d\u6709\u4e24\u7c7b\u90e8\u5206\uff1a\u7b7e\u6d88\u606f\u7684 FORS \u8def\u5f84\uff0c\u548c\u7b7e\u5404\u4e2a\u6839\u7684\u4e03\u4e2a W O T S \u7b7e\u540d\u3002",
+   "voice": "stella"
+  },
+  "92851c0a7f5b04af7896": {
+   "at": "2026-12-09T09:56:32Z",
+   "bytes": 516524,
+   "dur": 10.76,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/92851c0a7f5b04af7896.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4ecd\u7136\u662f\u4e00\u6b21\u6027\u3002\u7b7e\u4e24\u6b21\uff0c\u8981\u4e24\u628a\u94a5\u5319\u3002\u7b7e\u5341\u4ebf\u6b21\uff0c\u8981\u5341\u4ebf\u628a\u94a5\u5319\u3002\u800c\u7b7e\u540d\u65b9\u6848\u4e0d\u80fd\u8981\u6c42\u4f60\u628a\u5b83\u4eec\u5168\u516c\u5e03\u51fa\u6765\u3002",
+   "voice": "stella"
   },
   "93410e4eb0320f02a5ec": {
    "bytes": 251564,
@@ -1431,6 +2080,17 @@
    "source": "migrated WORKING idx=024 lamport",
    "text": "So one-time is not a suggestion. It is the hypothesis. Everything that follows is a way of honoring it.",
    "voice": "Daniel"
+  },
+  "96cf6bca7e75bf939fcc": {
+   "at": "2026-12-09T09:56:26Z",
+   "bytes": 560684,
+   "dur": 11.68,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/96cf6bca7e75bf939fcc.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u94fe\u662f\u6709\u5e8f\u7684\u3002\u6240\u4ee5\u5b83\u9700\u8981\u6821\u9a8c\u548c\u3002\u5170\u6ce2\u7279\u7684\u4e24\u4e2a\u79d8\u5bc6\u6ca1\u6709\u987a\u5e8f\uff1a\u63ed\u793a\u4e00\u4e2a\uff0c\u53e6\u4e00\u4e2a\u4ecd\u7136\u63a8\u4e0d\u51fa\u6765\uff0c\u6240\u4ee5\u5b83\u4e0d\u9700\u8981\u6821\u9a8c\u548c\u3002",
+   "voice": "stella"
   },
   "974e3d45091fa2b4233c": {
    "bytes": 247724,
@@ -1506,6 +2166,17 @@
    "text": "Its root is sixteen bytes, and sixteen bytes is exactly what one one-time key can sign.",
    "voice": "Daniel"
   },
+  "9e97e3d8a47df34516b5": {
+   "at": "2026-12-09T09:56:03Z",
+   "bytes": 364844,
+   "dur": 7.6,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/9e97e3d8a47df34516b5.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e00\u4e2a\u503c\u7b7e\u4e00\u4e2a\u56db\u6bd4\u7279\u6570\u5b57\u3002\u7528\u4e09\u5341\u4e8c\u5b57\u8282\u7684\u503c\uff0c\u5c31\u662f\u516d\u5341\u56db\u6761\u94fe\uff0c\u800c\u4e0d\u662f\u4e94\u767e\u4e00\u5341\u4e8c\u4e2a\u79d8\u5bc6\u3002",
+   "voice": "stella"
+  },
   "9fdc4e79c74d2c191b94": {
    "bytes": 228524,
    "dur": 4.76,
@@ -1514,6 +2185,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=026 chains",
    "text": "So replace two secrets per bit with one chain per digit.",
+   "voice": "stella"
+  },
+  "a0659910cac48c283054": {
+   "at": "2026-12-09T09:58:39Z",
+   "bytes": 266924,
+   "dur": 5.56,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/a0659910cac48c283054.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6ca1\u6709\u65b0\u7684\u6570\u5b66\u3002\u53ea\u6709\u6211\u4eec\u6700\u53e4\u8001\u7684\u5355\u5411\u51fd\u6570\uff0c\u7528\u5f97\u8db3\u591f\u5c0f\u5fc3\u3002",
    "voice": "stella"
   },
   "a3b9473838136f35d4f1": {
@@ -1546,6 +2228,17 @@
    "source": "synth",
    "text": "Compare that with lattices: faster, smaller, and resting on a younger assumption.",
    "voice": "Daniel"
+  },
+  "a5ec2f9d1b9cc0b17069": {
+   "at": "2026-12-09T09:56:39Z",
+   "bytes": 272684,
+   "dur": 5.68,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/a5ec2f9d1b9cc0b17069.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6839\u5c31\u662f\u516c\u94a5\u3002\u5b83\u4e00\u6b21\u627f\u8bfa\u6240\u6709\u53f6\u5b50\uff0c\u800c\u4e14\u5927\u5c0f\u6c38\u8fdc\u4e0d\u53d8\u3002",
+   "voice": "stella"
   },
   "a67ab9bc738970fba3f5": {
    "at": "2026-12-08T09:52:53Z",
@@ -1609,6 +2302,28 @@
    "text": "Each signature opens one secret per tree. After q signatures, forging costs q over four thousand ninety-six, to the fourteenth: two to the minus one sixty-eight for one, two to the minus one twenty-two for ten. That is few-time.",
    "voice": "stella"
   },
+  "abe1fd8b6a41afac1d81": {
+   "at": "2026-12-09T09:56:48Z",
+   "bytes": 207404,
+   "dur": 4.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/abe1fd8b6a41afac1d81.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u518d\u52a0\u4e00\u5c42\uff0c\u7b7e\u540d\u6b21\u6570\u7ffb\u500d\uff0c\u53ea\u591a\u4e09\u5341\u4e8c\u5b57\u8282\u3002",
+   "voice": "stella"
+  },
+  "ac9ba5cf2b2de0458fdb": {
+   "at": "2026-12-09T09:56:16Z",
+   "bytes": 326444,
+   "dur": 6.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/ac9ba5cf2b2de0458fdb.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6bcf\u4e2a\u6570\u5b57\u914d\u4e00\u4e2a\u4fee\u6b63\u503c\uff0c\u4f7f\u6d88\u606f\u6570\u5b57\u52a0\u6821\u9a8c\u548c\u6570\u5b57\uff0c\u6c38\u8fdc\u7b49\u4e8e\u4e5d\u767e\u516d\u5341\u3002",
+   "voice": "stella"
+  },
   "ad2c9c367f3a3400aa7a": {
    "bytes": 278670,
    "dur": 6.226168,
@@ -1670,6 +2385,17 @@
    "text": "The root is the public key. It commits to every leaf at once, and it never changes size.",
    "voice": "Daniel"
   },
+  "b2a282e41496e95f9f7d": {
+   "at": "2026-12-09T09:55:45Z",
+   "bytes": 157484,
+   "dur": 3.28,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/b2a282e41496e95f9f7d.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7528\u4e24\u6b21\uff0c\u4efb\u4f55\u4eba\u90fd\u80fd\u7b7e\u4efb\u4f55\u4e1c\u897f\u3002",
+   "voice": "stella"
+  },
   "b3aa41a993687a625f2a": {
    "bytes": 226604,
    "dur": 4.72,
@@ -1690,6 +2416,17 @@
    "text": "But the signature now leaks something new: the ability to move forward.",
    "voice": "stella"
   },
+  "b5e8f310f9af9d777ff2": {
+   "at": "2026-12-09T09:55:11Z",
+   "bytes": 243884,
+   "dur": 5.08,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/b5e8f310f9af9d777ff2.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8fd9\u90e8\u5f71\u7247\u5269\u4e0b\u7684\u90e8\u5206\uff0c\u5c31\u662f\u53ea\u7528\u54c8\u5e0c\u6765\u6ee1\u8db3\u8fd9\u4e24\u4e2a\u8981\u6c42\u3002",
+   "voice": "stella"
+  },
   "b805a6ed8befb0f5241a": {
    "bytes": 345706,
    "dur": 7.746259,
@@ -1700,6 +2437,17 @@
    "text": "Grover's algorithm halves it, so a two hundred fifty-six bit digest still gives a hundred twenty-eight bits of quantum security.",
    "voice": "Daniel"
   },
+  "b81c2ee75bfb30fb848f": {
+   "at": "2026-12-09T09:58:28Z",
+   "bytes": 355244,
+   "dur": 7.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/b81c2ee75bfb30fb848f.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "Grover \u7b97\u6cd5\u628a\u5b83\u51cf\u534a\uff0c\u6240\u4ee5\u4e8c\u767e\u4e94\u5341\u516d\u6bd4\u7279\u7684\u6458\u8981\uff0c\u4ecd\u7136\u7ed9\u51fa\u4e00\u767e\u4e8c\u5341\u516b\u6bd4\u7279\u7684\u91cf\u5b50\u5b89\u5168\u3002",
+   "voice": "stella"
+  },
   "b88636bef2311c94f6b3": {
    "bytes": 305250,
    "dur": 6.828889,
@@ -1709,6 +2457,28 @@
    "source": "migrated WORKING idx=023 lamport",
    "text": "With all eight secrets, anyone can sign anything. The signature did not fail. It was used twice.",
    "voice": "Daniel"
+  },
+  "b93786dbd873c9dad97d": {
+   "at": "2026-12-09T09:57:27Z",
+   "bytes": 272684,
+   "dur": 5.68,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/b93786dbd873c9dad97d.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e5d\u5c42\u3002\u4e94\u767e\u4e00\u5341\u4e8c\u7247\u53f6\u3002\u9876\u5c42\u6811\u53ea\u8981\u51e0\u6beb\u79d2\u5c31\u80fd\u5efa\u597d\u3002",
+   "voice": "stella"
+  },
+  "b9768e3be0435890afe4": {
+   "at": "2026-12-09T09:58:03Z",
+   "bytes": 382124,
+   "dur": 7.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/b9768e3be0435890afe4.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7b2c\u4e00\u5c42\u7b7e R \u96f6\u3002\u5b83\u7684\u7b7e\u540d\uff0c\u52a0\u4e00\u6761\u8def\u5f84\uff0c\u5f97\u5230 R \u4e00\u3002\u5982\u6b64\u4e03\u6b21\uff0c\u4e00\u76f4\u5230\u516c\u94a5\u3002",
+   "voice": "stella"
   },
   "b9c037ac46f6573aaa3c": {
    "bytes": 291742,
@@ -1752,6 +2522,17 @@
    "text": "So forgery implies a preimage. Not probably \u2014 necessarily. This is WOTS: Winternitz one-time signatures.",
    "voice": "stella"
   },
+  "bb74d1a2b82245aab587": {
+   "at": "2026-12-09T09:55:41Z",
+   "bytes": 238124,
+   "dur": 4.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/bb74d1a2b82245aab587.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u518d\u7b7e 0 1 0 0\u3002\u53c8\u662f\u56db\u4e2a\u3002\u6240\u6709\u79d8\u5bc6\u90fd\u51fa\u53bb\u4e86\u3002",
+   "voice": "stella"
+  },
   "bb9c2456371bbcfd371e": {
    "at": "2026-12-08T09:52:56Z",
    "bytes": 269176,
@@ -1774,6 +2555,28 @@
    "text": "One hundred sixty-eight bits: fourteen chunks of twelve. Each chunk gets its own tree; its root commits to all four thousand ninety-six leaves.",
    "voice": "stella"
   },
+  "bcc5afa8f7ad5e1e56d5": {
+   "at": "2026-12-09T09:54:56Z",
+   "bytes": 288044,
+   "dur": 6.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/bcc5afa8f7ad5e1e56d5.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u54c8\u5e0c\u51fd\u6570\u4e0d\u53ea\u662f\u9690\u85cf\u3002\u5b83\u8ba9\u4f60\u80fd\u5bf9\u4e00\u4e2a\u503c\u505a\u51fa\u627f\u8bfa\uff0c\u5374\u4e0d\u66b4\u9732\u5b83\u3002",
+   "voice": "stella"
+  },
+  "bd92b8a4d0ec4315c2c5": {
+   "at": "2026-12-09T09:55:43Z",
+   "bytes": 295724,
+   "dur": 6.16,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/bd92b8a4d0ec4315c2c5.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6ca1\u6709\u53cd\u8f6c\u4efb\u4f55\u4e1c\u897f\u3002\u6ca1\u6709\u653b\u7834\u4efb\u4f55\u54c8\u5e0c\u3002\u4f60\u53ea\u662f\u628a\u53e6\u4e00\u534a\u4ea4\u4e86\u51fa\u53bb\u3002",
+   "voice": "stella"
+  },
   "bdf180af296bb9b1ebdc": {
    "bytes": 303404,
    "dur": 6.32,
@@ -1782,6 +2585,28 @@
    "rate": 155,
    "source": "migrated WORKING idx=060 hypertree",
    "text": "The seed never leaves the signer. The address is public: a tree index, and a leaf index.",
+   "voice": "stella"
+  },
+  "be859491e14f36b64b56": {
+   "at": "2026-12-09T09:57:23Z",
+   "bytes": 558764,
+   "dur": 11.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/be859491e14f36b64b56.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4f46\u4e00\u68f5\u6811\u4ecd\u7136\u6709\u4e0a\u9650\uff1a\u7b97\u5b83\u7684\u6839\uff0c\u6bcf\u7247\u53f6\u4e00\u6b21\u54c8\u5e0c\u3002\u4e8c\u7684\u516d\u5341\u4e09\u6b21\u65b9\u4e2a\u7b7e\u540d\uff0c\u5c31\u8981\u540c\u6837\u591a\u6b21\u54c8\u5e0c\u2014\u2014\u800c\u4e14\u5728\u7b2c\u4e00\u4e2a\u7b7e\u540d\u4e4b\u524d\u3002",
+   "voice": "stella"
+  },
+  "bf0449dfed5e4246b8f1": {
+   "at": "2026-12-09T09:58:20Z",
+   "bytes": 274604,
+   "dur": 5.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/bf0449dfed5e4246b8f1.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4ee3\u4ef7\u662f\u4f53\u79ef\u548c\u65f6\u95f4\u3002\u4e03\u5343\u516b\u767e\u4e94\u5341\u516d\u5b57\u8282\uff0c\u5bf9\u6bd4\u516d\u5341\u56db\u5b57\u8282\u3002",
    "voice": "stella"
   },
   "bf0f178566e5a38b28ea": {
@@ -1813,6 +2638,17 @@
    "rate": 155,
    "source": "synth",
    "text": "Fourteen paths, fourteen roots, F. And F is the sixteen bytes that layer zero signs.",
+   "voice": "stella"
+  },
+  "c007c98aac72e38bcace": {
+   "at": "2026-12-09T09:56:54Z",
+   "bytes": 282284,
+   "dur": 5.88,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/c007c98aac72e38bcace.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8981\u7528\u7b2c\u4e09\u7247\u53f6\u7b7e\u540d\uff0c\u7b7e\u540d\u8005\u5fc5\u987b\u8bb0\u4f4f\uff1a\u7b2c\u4e09\u7247\u53f6\u662f\u4e0b\u4e00\u7247\u6ca1\u7528\u7684\u3002",
    "voice": "stella"
   },
   "c25b18fbbaccc9cd193a": {
@@ -1929,6 +2765,28 @@
    "text": "Twelve bits is an index from zero to four thousand ninety-five. Read the twelve bits as twelve left-or-right choices: that walks you to one leaf.",
    "voice": "stella"
   },
+  "c65148a71afa1df6ff97": {
+   "at": "2026-12-09T09:57:09Z",
+   "bytes": 447404,
+   "dur": 9.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/c65148a71afa1df6ff97.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8fd9\u5c31\u662f\u4e3a\u4ec0\u4e48 X M S S \u975e\u5e38\u9002\u5408\u56fa\u4ef6\uff0c\u5374\u5b8c\u5168\u4e0d\u9002\u5408\u516c\u5171\u8d26\u6237\u3002\u6ca1\u6709\u5bc6\u7801\u5b66\u5931\u8d25\u3002\u662f\u8bb0\u8d26\u5931\u8d25\u4e86\u3002",
+   "voice": "stella"
+  },
+  "c6d028c4061b821f3744": {
+   "at": "2026-12-09T09:56:36Z",
+   "bytes": 318764,
+   "dur": 6.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/c6d028c4061b821f3744.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6bcf\u4e2a\u7236\u8282\u70b9\u662f\u4e24\u4e2a\u5b69\u5b50\u7684\u54c8\u5e0c\u3002\u5230\u6700\u9876\u4e0a\uff0c\u4e00\u4e2a\u503c\uff1a\u6839\u3002\u4e09\u5341\u4e8c\u5b57\u8282\u3002",
+   "voice": "stella"
+  },
   "c8572e98f2f66c27a6c5": {
    "at": "2026-12-09T03:02:11Z",
    "bytes": 220844,
@@ -1999,6 +2857,17 @@
    "source": "migrated WORKING idx=037 chains",
    "text": "Say a forger wants to change a nine into a ten. The checksum has to drop by one. In hexadecimal, zero one three zero becomes zero one two F.",
    "voice": "Daniel"
+  },
+  "cf6e96fb642e25db3d5e": {
+   "at": "2026-12-09T09:57:12Z",
+   "bytes": 447404,
+   "dur": 9.32,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/cf6e96fb642e25db3d5e.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8981\u9003\u51fa\u53bb\uff0c\u5c31\u5220\u6389\u8bb0\u5fc6\u3002\u7b7e\u540d\u8005\u5fc5\u987b\u6309\u9700\u6d3e\u751f\u4efb\u4f55\u94a5\u5319\u3002\u9a8c\u8bc1\u8005\u5fc5\u987b\u77e5\u9053\u7528\u4e86\u54ea\u628a\uff0c\u5374\u4e0d\u9700\u8981\u88ab\u544a\u77e5\u3002",
+   "voice": "stella"
   },
   "d041b75085c36a78f74a": {
    "bytes": 522284,
@@ -2091,6 +2960,39 @@
    "text": "About four billion tries, and he has a forgery. The value we sign must not be something he can grind and then use directly.",
    "voice": "stella"
   },
+  "d7479850a5d45175048a": {
+   "at": "2026-12-09T09:57:46Z",
+   "bytes": 476204,
+   "dur": 9.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d7479850a5d45175048a.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "FORS \u7b7e\u6d88\u606f\u3002\u8fd9\u662f\u5170\u6ce2\u7279\u653e\u5927\u540e\u7684\u7248\u672c\uff1a\u6bcf\u4e2a\u6bd4\u7279\u4e00\u5bf9\u79d8\u5bc6\uff0c\u53d8\u6210\u6bcf\u4e2a\u5206\u6bb5\u4e00\u68f5\u56db\u5343\u96f6\u4e5d\u5341\u516d\u4e2a\u79d8\u5bc6\u7684\u6811\u3002",
+   "voice": "stella"
+  },
+  "d7b44787badaa0062f53": {
+   "at": "2026-12-09T09:57:21Z",
+   "bytes": 313004,
+   "dur": 6.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d7b44787badaa0062f53.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6811\u73b0\u5728\u53ef\u4ee5\u5de8\u5927\uff0c\u56e0\u4e3a\u4f60\u4ece\u4e0d\u5b58\u4e0b\u6574\u68f5\u6811\u3002\u9700\u8981\u54ea\u7247\u53f6\uff0c\u5c31\u7b97\u54ea\u7247\u53f6\u3002",
+   "voice": "stella"
+  },
+  "d999d168d82721ae6b95": {
+   "at": "2026-12-09T09:57:29Z",
+   "bytes": 288044,
+   "dur": 6.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/d999d168d82721ae6b95.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u5b83\u7684\u6839\u662f\u5341\u516d\u5b57\u8282\uff0c\u800c\u5341\u516d\u5b57\u8282\u6b63\u597d\u662f\u4e00\u628a\u4e00\u6b21\u6027\u94a5\u5319\u80fd\u7b7e\u7684\u957f\u5ea6\u3002",
+   "voice": "stella"
+  },
   "d99dc7969bd7d1481aeb": {
    "bytes": 288044,
    "dur": 6.0,
@@ -2111,6 +3013,28 @@
    "text": "Each digit is paired with a correction, so that the message digits plus the checksum digits always sum to nine hundred sixty.",
    "voice": "stella"
   },
+  "db9bb9eddd06aadfd021": {
+   "at": "2026-12-09T09:55:36Z",
+   "bytes": 240044,
+   "dur": 5.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/db9bb9eddd06aadfd021.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8fd9\u5c31\u662f\u5170\u6ce2\u7279\u7684\u4e00\u6b21\u6027\u7b7e\u540d\u3002\u4ecd\u7136\u662f\u8fd9\u4e2a\u9886\u57df\u91cc\u6700\u5e72\u51c0\u7684\u60f3\u6cd5\u3002",
+   "voice": "stella"
+  },
+  "dc5ba82963459680bc7e": {
+   "at": "2026-12-09T09:57:39Z",
+   "bytes": 387884,
+   "dur": 8.08,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/dc5ba82963459680bc7e.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u6d88\u606f\u6bd4\u8fd9\u957f\u3002\u800c\u4e14\u65b9\u6848\u662f\u65e0\u72b6\u6001\u7684\uff0c\u6240\u4ee5\u540c\u4e00\u7247\u5e95\u5c42\u53f6\uff0c\u53ef\u80fd\u88ab\u4e0d\u6b62\u4e00\u6761\u6d88\u606f\u9009\u4e2d\u3002",
+   "voice": "stella"
+  },
   "dd1fab43a2c31c0a48dd": {
    "at": "2026-12-09T09:37:32Z",
    "bytes": 562604,
@@ -2120,6 +3044,28 @@
    "rate": 155,
    "source": "synth",
    "text": "Every layer signs the root of the one below it. At the bottom there is no layer below \u2014 only the message. But a WOTS key signs sixteen bytes, once.",
+   "voice": "stella"
+  },
+  "dfc1fe2714c1d3ac485d": {
+   "at": "2026-12-09T09:55:07Z",
+   "bytes": 364844,
+   "dur": 7.6,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/dfc1fe2714c1d3ac485d.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7b7e\u540d\u662f\u9009\u62e9\u6027\u63ed\u793a\uff1a\u5b83\u53ea\u6253\u5f00\u6d88\u606f\u70b9\u540d\u7684\u90a3\u51e0\u4e2a\u79d8\u5bc6\uff0c\u9a8c\u8bc1\u8005\u7528\u5b83\u4eec\u91cd\u65b0\u7b97\u51fa\u627f\u8bfa\u3002",
+   "voice": "stella"
+  },
+  "e11d5118cc7684a1a076": {
+   "at": "2026-12-09T09:57:00Z",
+   "bytes": 295724,
+   "dur": 6.16,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e11d5118cc7684a1a076.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u73b0\u5728\u4ece\u5907\u4efd\u6062\u590d\u3002\u514b\u9686\u4e00\u4e2a\u5bb9\u5668\u3002\u5728\u8d1f\u8f7d\u5747\u8861\u540e\u9762\u8dd1\u4e24\u4e2a\u7b7e\u540d\u8005\u3002",
    "voice": "stella"
   },
   "e237e324ce7ea53dadd5": {
@@ -2153,6 +3099,17 @@
    "text": "WOTS can only move forward along a chain. A signature shows one point per chain. So an attacker can grind messages until every digit is at least as large as the one you revealed.",
    "voice": "Daniel"
   },
+  "e31e14082ec1ca2a864f": {
+   "at": "2026-12-09T09:57:03Z",
+   "bytes": 270764,
+   "dur": 5.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e31e14082ec1ca2a864f.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u4e24\u4e2a\u90fd\u4ee5\u4e3a\u4e0b\u4e00\u7247\u53f6\u662f\u4e09\u3002\u4e24\u4e2a\u90fd\u7b7e\u3002\u4e24\u4e2a\u90fd\u7528\u4e86\u7b2c\u4e09\u7247\u53f6\u3002",
+   "voice": "stella"
+  },
   "e3609d59aa6db3d73385": {
    "at": "2026-12-08T09:53:01Z",
    "bytes": 215590,
@@ -2182,6 +3139,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=017 lamport",
    "text": "To sign, reveal one secret per column. Two hundred fifty-six values. Eight kilobytes.",
+   "voice": "stella"
+  },
+  "e62acf7560a14939291d": {
+   "at": "2026-12-09T09:57:43Z",
+   "bytes": 391724,
+   "dur": 8.16,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e62acf7560a14939291d.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u5b83\u7b7e\u7684\u662f\u53e6\u4e00\u628a\u516c\u94a5\uff1aF\uff0c\u6765\u81ea\u4e00\u4e2a\u5c11\u6b21\u7b7e\u540d\u65b9\u6848\u3002F \u7531\u79cd\u5b50\u548c\u5730\u5740\u56fa\u5b9a\uff0c\u548c\u6d88\u606f\u65e0\u5173\u3002",
    "voice": "stella"
   },
   "e8b28dd4ab1360527709": {
@@ -2235,6 +3203,28 @@
    "text": "Take the address from the message itself. The verifier can recompute it. Nothing needs to be remembered.",
    "voice": "Daniel"
   },
+  "ebe70415a31e5d6d9d55": {
+   "at": "2026-12-09T09:55:21Z",
+   "bytes": 197804,
+   "dur": 4.12,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/ebe70415a31e5d6d9d55.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u9a8c\u8bc1\u8005\u628a\u4f60\u9001\u6765\u7684\u4e1c\u897f\u54c8\u5e0c\u4e00\u6b21\uff0c\u518d\u548c\u516c\u94a5\u6bd4\u5bf9\u3002",
+   "voice": "stella"
+  },
+  "ec60e384b9783d9d2345": {
+   "at": "2026-12-09T09:56:21Z",
+   "bytes": 422444,
+   "dur": 8.8,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/ec60e384b9783d9d2345.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u5047\u8bbe\u4f2a\u9020\u8005\u60f3\u628a\u4e5d\u6539\u6210\u5341\u3002\u6821\u9a8c\u548c\u5fc5\u987b\u964d\u4e00\u3002\u5341\u516d\u8fdb\u5236\u91cc\uff0c\u96f6\u5e7a\u4e09\u96f6\u53d8\u6210\u96f6\u5e7a\u4e8c F\u3002",
+   "voice": "stella"
+  },
   "edda77a9bba4a7c5905d": {
    "at": "2026-12-09T02:28:22Z",
    "bytes": 351404,
@@ -2255,6 +3245,17 @@
    "source": "migrated WORKING idx=053 state",
    "text": "The key is deterministic. The index is not.",
    "voice": "Daniel"
+  },
+  "eec239fe95d04bf214c3": {
+   "at": "2026-12-09T09:54:48Z",
+   "bytes": 257324,
+   "dur": 5.36,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/eec239fe95d04bf214c3.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8fd9\u662f\u4e00\u90e8\u5173\u4e8e\u4e00\u4e2a\u6784\u9020\u7684\u5f71\u7247\uff1a\u53ea\u7528\u54c8\u5e0c\u51fd\u6570\uff0c\u9020\u51fa\u4e00\u4e2a\u6570\u5b57\u7b7e\u540d\u3002",
+   "voice": "stella"
   },
   "eee24d53579b4320263f": {
    "bytes": 245890,
@@ -2338,6 +3339,39 @@
    "text": "It signs another public key: F, from a few-time signature scheme. F is fixed by the seed and the address, not by the message.",
    "voice": "stella"
   },
+  "f34d8d1a2a58defd8906": {
+   "at": "2026-12-09T09:57:55Z",
+   "bytes": 309164,
+   "dur": 6.44,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f34d8d1a2a58defd8906.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u5341\u56db\u6761\u8def\u5f84\uff0c\u5341\u56db\u4e2a\u6839\uff0cF\u3002\u800c F \u5c31\u662f\u7b2c\u96f6\u5c42\u8981\u7b7e\u7684\u90a3\u5341\u516d\u5b57\u8282\u3002",
+   "voice": "stella"
+  },
+  "f37e049402d5465891e1": {
+   "at": "2026-12-09T09:56:33Z",
+   "bytes": 222764,
+   "dur": 4.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f37e049402d5465891e1.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u9ed8\u514b\u5c14\u7684\u7b54\u6848\uff1a\u628a\u516c\u94a5\u653e\u5230\u6811\u7684\u53f6\u5b50\u4e0a\uff0c\u7136\u540e\u5f80\u4e0a\u54c8\u5e0c\u3002",
+   "voice": "stella"
+  },
+  "f38245ea89d0617aa3a8": {
+   "at": "2026-12-09T09:55:50Z",
+   "bytes": 318764,
+   "dur": 6.64,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f38245ea89d0617aa3a8.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u7b2c\u4e00\u4e2a\u95ee\u9898\u662f\u4f53\u79ef\u3002\u7b7e\u4e00\u6b21\u8981\u5341\u516d KB\uff0c\u8fd9\u4e1c\u897f\u6ca1\u6cd5\u653e\u5230\u533a\u5757\u94fe\u4e0a\u3002",
+   "voice": "stella"
+  },
   "f401e52f42ffb7d7ec4e": {
    "at": "2026-12-08T09:52:57Z",
    "bytes": 366758,
@@ -2349,6 +3383,17 @@
    "text": "Fourteen chunks, fourteen paths. The fourteen roots hash into sixteen bytes: F. And F is what layer zero signs.",
    "voice": "Daniel"
   },
+  "f4e5d1f3715ff5ee93f3": {
+   "at": "2026-12-09T09:58:35Z",
+   "bytes": 403244,
+   "dur": 8.4,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f4e5d1f3715ff5ee93f3.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u770b\u770b\u6211\u4eec\u9020\u4e86\u4ec0\u4e48\u3002\u4e00\u4e2a\u79d8\u5bc6\uff0c\u54c8\u5e0c\u3002\u8bb8\u591a\u79d8\u5bc6\uff0c\u4e32\u6210\u94fe\u3002\u8bb8\u591a\u94fe\uff0c\u957f\u6210\u6811\u3002\u8bb8\u591a\u6811\uff0c\u53e0\u8d77\u6765\u3002",
+   "voice": "stella"
+  },
   "f74127399bcd16b70d7b": {
    "bytes": 292492,
    "dur": 6.539592,
@@ -2359,6 +3404,17 @@
    "text": "In exchange, the assumption shrinks to almost nothing: that this hash resists preimages and collisions.",
    "voice": "Daniel"
   },
+  "f787d8f075ee57562b64": {
+   "at": "2026-12-09T09:55:15Z",
+   "bytes": 240044,
+   "dur": 5.0,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f787d8f075ee57562b64.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u9009\u4e24\u4e2a\u79d8\u5bc6\u3002\u5404\u505a\u4e00\u6b21\u54c8\u5e0c\u3002\u628a\u4e24\u4e2a\u54c8\u5e0c\u90fd\u516c\u5e03\u3002",
+   "voice": "stella"
+  },
   "f8c2c32498f6b4b5eb31": {
    "bytes": 228524,
    "dur": 4.76,
@@ -2367,6 +3423,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=048 trees",
    "text": "One more level doubles the number of signatures, and adds only thirty-two bytes.",
+   "voice": "stella"
+  },
+  "f8ca157d4a47f87f73c3": {
+   "at": "2026-12-09T09:58:09Z",
+   "bytes": 497324,
+   "dur": 10.36,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f8ca157d4a47f87f73c3.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u9a8c\u8bc1\u65f6\u5f80\u4e0a\u8dd1\uff1a\u4ece FORS \u8def\u5f84\u91cd\u7b97 F\uff0c\u518d\u4ece\u4e0b\u4e00\u5c42\u91cd\u7b97\u6bcf\u4e2a\u6839\uff0c\u6700\u540e\u628a\u6700\u4e0a\u9762\u7684\u6839\u548c\u516c\u94a5\u6bd4\u5bf9\u3002",
    "voice": "stella"
   },
   "f9c9a8e53ad42099f401": {
@@ -2399,6 +3466,28 @@
    "source": "migrated WORKING idx=060 hypertree",
    "text": "The seed never leaves the signer. The address is public: a tree index, and a leaf index.",
    "voice": "Daniel"
+  },
+  "fb179f9903552bf5246e": {
+   "at": "2026-12-09T09:58:41Z",
+   "bytes": 169004,
+   "dur": 3.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/fb179f9903552bf5246e.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u8fd9\u5c31\u662f\u57fa\u4e8e\u54c8\u5e0c\u7684\u5bc6\u7801\u5b66\u3002\u8c22\u8c22\u89c2\u770b\u3002",
+   "voice": "stella"
+  },
+  "fb6c9ade4f3e5c12a3cf": {
+   "at": "2026-12-09T09:58:18Z",
+   "bytes": 236204,
+   "dur": 4.92,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/fb6c9ade4f3e5c12a3cf.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "\u540c\u4e00\u6761\u6d88\u606f\uff0c\u4ece\u4e24\u53f0\u673a\u5668\u5404\u7b7e\u4e00\u6b21\uff0c\u4ec0\u4e48\u90fd\u4e0d\u4f1a\u6cc4\u9732\u3002",
+   "voice": "stella"
   },
   "fbc2907d0cd17ca86d7f": {
    "bytes": 376364,

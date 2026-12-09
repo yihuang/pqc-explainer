@@ -15,6 +15,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "out")
+SFX = "_zh" if os.environ.get("FILM_LANG") == "zh" else ""
 SR = 48000
 
 
@@ -77,7 +78,7 @@ def moving_avg(x, win):
 
 
 def build(total):
-    voice, _ = read_wav(os.path.join(OUT, "voice.wav"))
+    voice, _ = read_wav(os.path.join(OUT, f"voice{SFX}.wav"))
     n = int(total * SR)
     voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
     pad = build_pad(total)[:n]
@@ -101,7 +102,7 @@ def build(total):
         w.setframerate(SR)
         w.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
 
-    final = os.path.join(OUT, "final.wav")
+    final = os.path.join(OUT, f"final{SFX}.wav")
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-i", out,
          "-af", "highpass=f=55,acompressor=threshold=-16dB:ratio=3:attack=8:release=220,"
@@ -112,5 +113,5 @@ def build(total):
 
 
 if __name__ == "__main__":
-    T = json.load(open(os.path.join(OUT, "timing.json")))
+    T = json.load(open(os.path.join(OUT, f"timing{SFX}.json")))
     build(T["duration"])

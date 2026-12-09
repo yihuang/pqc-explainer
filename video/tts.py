@@ -36,7 +36,13 @@ import wave
 
 import numpy as np
 
-from narration import ACTS, TITLE
+LANG = os.environ.get("FILM_LANG", "en")
+if LANG == "zh":
+    from narration_zh import ACTS, TITLE
+    SUFFIX = "_zh"
+else:
+    from narration import ACTS, TITLE
+    SUFFIX = ""
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "out")
@@ -337,14 +343,14 @@ def build(args) -> dict | None:
     peak = float(np.max(np.abs(buf))) or 1.0
     if peak > 0.98:
         buf *= 0.98 / peak
-    with wave.open(os.path.join(OUT, "voice.wav"), "wb") as w:
+    with wave.open(os.path.join(OUT, f"voice{SUFFIX}.wav"), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((np.clip(buf, -1, 1) * 32767).astype("<i2").tobytes())
 
     timing = {"duration": total, "acts": acts, "voice": VOICE, "engine": ENGINE, "rate": RATE}
-    with open(os.path.join(OUT, "timing.json"), "w") as f:
+    with open(os.path.join(OUT, f"timing{SUFFIX}.json"), "w") as f:
         json.dump(timing, f, indent=1)
 
     for a in acts:

@@ -10,3 +10,6 @@ video/cache/tts/say/
 video/cache/tts/manifest.json.tmp
 video/cache/tts/*/*.tmp
 video/web/film.mp4
+video/web/film-zh.mp4
+video/out/silent_zh.mp4
+video/out/zh_samples/

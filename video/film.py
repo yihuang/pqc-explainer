@@ -17,7 +17,12 @@ import acts as A
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
-T = json.load(open(os.path.join(OUT, "timing.json")))
+LANG = os.environ.get("FILM_LANG", "en")
+if LANG == "zh":
+    import zh_text
+    eng.set_lang("zh", zh_text.tr)
+SUFFIX = "_zh" if LANG == "zh" else ""
+T = json.load(open(os.path.join(OUT, f"timing{SUFFIX}.json")))
 ACTS = T["acts"]
 DURATION = T["duration"]
 FPS = 30
@@ -127,7 +132,7 @@ def render(workers=12, out=None):
     with open(lst, "w") as f:
         for p in paths:
             f.write(f"file '{p}'\n")
-    silent = os.path.join(OUT, "silent.mp4")
+    silent = os.path.join(OUT, f"silent{SUFFIX}.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
                     "-i", lst, "-c", "copy", silent], check=True)
     print("silent:", silent)
