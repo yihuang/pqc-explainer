@@ -228,8 +228,8 @@ def act_onebit(g, t, L):
     # ---------------- 3. sign a one ---------------------------------------
     a3 = ramp(t, L(3) - 0.1, L(3) + 0.5) * (1 - ramp(t, L(4) - 0.6, L(4) + 0.2))
     if a3 > 0.01:
-        g.frame(XR - 172, y_sec - 52, 344, 220, YELLOW, 2.2, a3 * 0.85, 14)
-        g.line(1040, y_msg + 62, XR, y_sec - 70, YELLOW, 2.2, a3 * 0.9,
+        g.frame(XR - 172, y_sec - 62, 344, 252, YELLOW, 2.2, a3 * 0.85, 14)
+        g.line(1040, y_msg + 62, XR - 140, y_sec - 62, YELLOW, 2.2, a3 * 0.9,
                dash=(9, 7), phase=-t * 50)
         S.cross(g, XL, y_sec, 24, RED, a3 * 0.5, 5)
         g.glow(XR, y_sec, 130, YELLOW, 0.10 * a3)
