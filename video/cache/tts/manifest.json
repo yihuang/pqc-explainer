@@ -707,6 +707,17 @@
    "text": "The two hashes are the public key. The two secrets are the private key.",
    "voice": "Daniel"
   },
+  "4cf896ad729a0ea7a48a": {
+   "at": "2026-12-09T09:37:38Z",
+   "bytes": 553004,
+   "dur": 11.52,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/4cf896ad729a0ea7a48a.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "FORS signs the message. This is Lamport at a larger scale: a pair of secrets per bit becomes a tree of four thousand ninety-six secrets per chunk.",
+   "voice": "stella"
+  },
   "4d5827942815d6b661df": {
    "bytes": 201644,
    "dur": 4.2,
@@ -1349,6 +1360,17 @@
    "text": "We start with Lamport's idea from 1979, one bit at a time, and end with S-L-H-D-S-A, the scheme NIST standardized in 2024.",
    "voice": "Daniel"
   },
+  "8c7b5b8f456917515d20": {
+   "at": "2026-12-09T09:37:35Z",
+   "bytes": 441644,
+   "dur": 9.2,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/8c7b5b8f456917515d20.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "So the bottom key cannot sign the message digest. If two messages landed on the same leaf, it would sign two different values \u2014 and WOTS breaks.",
+   "voice": "stella"
+  },
   "8d0ec12b02f47b783aa5": {
    "bytes": 195072,
    "dur": 4.330522,
@@ -1439,6 +1461,17 @@
    "rate": 155,
    "source": "synth",
    "text": "But a single tree still has a limit: computing its root costs one hash per leaf. Two to the sixty-three signatures would cost as many hashes \u2014 before the first one.",
+   "voice": "stella"
+  },
+  "986eb4514c1e555ad984": {
+   "at": "2026-12-09T09:37:48Z",
+   "bytes": 526124,
+   "dur": 10.96,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/986eb4514c1e555ad984.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "Count the bytes. The demo used thirty-two-byte values; the standard uses sixteen. A WOTS signature is thirty-five values \u2014 five hundred sixty bytes.",
    "voice": "stella"
   },
   "9b542381805bc49c9d78": {
@@ -1708,6 +1741,17 @@
    "text": "Count the bytes. The demo used thirty-two-byte values; the standard uses sixteen. A WOTS signature is thirty-five values \u2014 five hundred sixty bytes.",
    "voice": "stella"
   },
+  "bb1d43eee7da20607802": {
+   "at": "2026-12-09T09:37:30Z",
+   "bytes": 533804,
+   "dur": 11.12,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/bb1d43eee7da20607802.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "So forgery implies a preimage. Not probably \u2014 necessarily. This is WOTS: Winternitz one-time signatures.",
+   "voice": "stella"
+  },
   "bb9c2456371bbcfd371e": {
    "at": "2026-12-08T09:52:56Z",
    "bytes": 269176,
@@ -1790,6 +1834,17 @@
    "rate": 155,
    "source": "synth",
    "text": "But the tree adds a cost that no byte count shows: someone has to remember which leaves are used.",
+   "voice": "stella"
+  },
+  "c3bcd7531f484581817d": {
+   "at": "2026-12-09T09:37:41Z",
+   "bytes": 395564,
+   "dur": 8.24,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/c3bcd7531f484581817d.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "Hash the message. The first one hundred sixty-eight bits go to FORS; the rest choose the bottom leaf.",
    "voice": "stella"
   },
   "c3fb7533e5357103da4b": {
@@ -2056,6 +2111,17 @@
    "text": "Each digit is paired with a correction, so that the message digits plus the checksum digits always sum to nine hundred sixty.",
    "voice": "stella"
   },
+  "dd1fab43a2c31c0a48dd": {
+   "at": "2026-12-09T09:37:32Z",
+   "bytes": 562604,
+   "dur": 11.72,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/dd1fab43a2c31c0a48dd.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "Every layer signs the root of the one below it. At the bottom there is no layer below \u2014 only the message. But a WOTS key signs sixteen bytes, once.",
+   "voice": "stella"
+  },
   "e237e324ce7ea53dadd5": {
    "bytes": 307244,
    "dur": 6.4,
@@ -2136,6 +2202,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=047 trees",
    "text": "The signature grew by ninety-six bytes, not by a new key.",
+   "voice": "stella"
+  },
+  "e968c7e4bb293bf45adc": {
+   "at": "2026-12-09T09:37:43Z",
+   "bytes": 378284,
+   "dur": 7.88,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/e968c7e4bb293bf45adc.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "So the signature has two kinds of parts: the FORS paths that sign the message, and seven WOTS signatures that sign the roots.",
    "voice": "stella"
   },
   "e97b0f4536bb8161af61": {
@@ -2290,6 +2367,17 @@
    "rate": 155,
    "source": "migrated WORKING idx=048 trees",
    "text": "One more level doubles the number of signatures, and adds only thirty-two bytes.",
+   "voice": "stella"
+  },
+  "f9c9a8e53ad42099f401": {
+   "at": "2026-12-09T09:37:46Z",
+   "bytes": 483884,
+   "dur": 10.08,
+   "engine": "deepseek",
+   "file": "cache/tts/deepseek/f9c9a8e53ad42099f401.wav",
+   "rate": 155,
+   "source": "synth",
+   "text": "To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, and compare the last one with the public key.",
    "voice": "stella"
   },
   "fa33c5426d1ef9d912a7": {

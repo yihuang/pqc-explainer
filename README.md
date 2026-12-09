@@ -1,6 +1,6 @@
 # 后量子签名 · 图文教程
 
-> **English film:** [A Signature From Nothing](https://yihuang.github.io/pqc-explainer/) — 12:34,
+> **English film:** [A Signature From Nothing](https://yihuang.github.io/pqc-explainer/) — 12:37,
 > hash-based signatures from Lamport (1979) to SLH-DSA (2024). Source and build steps in
 > [`video/`](video/README.md); the web edition is published by GitHub Pages from
 > `video/web` on every push to `main`.

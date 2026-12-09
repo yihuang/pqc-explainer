@@ -2,7 +2,7 @@
 
 Hash-based signatures, from first principles — narration script.
 
-Runtime: 12:34.5 · 1920×1080 · 30 fps · voice: stella
+Runtime: 12:37.1 · 1920×1080 · 30 fps · voice: stella
 
 ## I. The Construction — 0:00.0
 
@@ -102,130 +102,130 @@ Runtime: 12:34.5 · 1920×1080 · 30 fps · voice: stella
 
 **5:03.5**  So forgery implies a preimage. Not probably — necessarily. This is WOTS: Winternitz one-time signatures.
 
-## VI. Trees — 5:14.4
+## VI. Trees — 5:16.1
 
-**5:14.4**  Still one-time. To sign twice, you need two keys. To sign a billion times, you would need a billion keys. And a signature scheme cannot ask you to publish them all.
+**5:16.1**  Still one-time. To sign twice, you need two keys. To sign a billion times, you would need a billion keys. And a signature scheme cannot ask you to publish them all.
 
-**5:25.6**  Merkle's answer: put the public keys at the leaves of a tree, and hash upward.
+**5:27.3**  Merkle's answer: put the public keys at the leaves of a tree, and hash upward.
 
-**5:31.1**  Each parent is the hash of its two children. At the top, one value: the root. Thirty-two bytes.
+**5:32.9**  Each parent is the hash of its two children. At the top, one value: the root. Thirty-two bytes.
 
-**5:38.5**  The root is the public key. It commits to every leaf at once, and it never changes size.
+**5:40.3**  The root is the public key. It commits to every leaf at once, and it never changes size.
 
-**5:44.0**  The verifier never needs the other leaves. Only the ones on the path.
+**5:45.8**  The verifier never needs the other leaves. Only the ones on the path.
 
-**5:48.3**  To sign with leaf three, send its one-time signature, and the three sibling hashes on the path up.
+**5:50.0**  To sign with leaf three, send its one-time signature, and the three sibling hashes on the path up.
 
-**5:54.2**  The verifier rebuilds the leaf, hashes upward three times, and compares the result with the root.
+**5:56.0**  The verifier rebuilds the leaf, hashes upward three times, and compares the result with the root.
 
-**6:01.4**  The signature grew by ninety-six bytes, not by a new key.
+**6:03.2**  The signature grew by ninety-six bytes, not by a new key.
 
-**6:05.5**  One more level doubles the number of signatures, and adds only thirty-two bytes.
+**6:07.3**  One more level doubles the number of signatures, and adds only thirty-two bytes.
 
-**6:10.8**  Height ten gives one thousand twenty-four signatures, and a two and a half kilobyte signature.
+**6:12.5**  Height ten gives one thousand twenty-four signatures, and a two and a half kilobyte signature.
 
-## VII. State — 6:17.3
+## VII. State — 6:19.1
 
-**6:17.3**  But the tree adds a cost that no byte count shows: someone has to remember which leaves are used.
+**6:19.1**  But the tree adds a cost that no byte count shows: someone has to remember which leaves are used.
 
-**6:23.3**  To sign with leaf three, the signer has to remember that leaf three is the next unused one.
+**6:25.1**  To sign with leaf three, the signer has to remember that leaf three is the next unused one.
 
-**6:30.0**  A key used to be a value. Now it is a value and a position.
+**6:31.8**  A key used to be a value. Now it is a value and a position.
 
-**6:35.1**  The key is deterministic. The index is not.
+**6:36.9**  The key is deterministic. The index is not.
 
-**6:39.0**  Now restore from a backup. Clone a container. Run two signers behind a load balancer.
+**6:40.8**  Now restore from a backup. Clone a container. Run two signers behind a load balancer.
 
-**6:45.5**  Both think the next leaf is three. Both sign. Both use leaf three.
+**6:47.2**  Both think the next leaf is three. Both sign. Both use leaf three.
 
-**6:50.8**  And you already know what happens when a one-time key signs twice.
+**6:52.6**  And you already know what happens when a one-time key signs twice.
 
-**6:55.7**  This is why X-M-S-S is excellent for firmware, and terrible for a public account. Nothing cryptographic failed. The bookkeeping failed.
+**6:57.4**  This is why X-M-S-S is excellent for firmware, and terrible for a public account. Nothing cryptographic failed. The bookkeeping failed.
 
-## VIII. Hypertree — 7:04.6
+## VIII. Hypertree — 7:06.4
 
-**7:04.6**  To escape, remove the memory. The signer must derive any key on demand. The verifier must learn which key was used, without being told.
+**7:06.4**  To escape, remove the memory. The signer must derive any key on demand. The verifier must learn which key was used, without being told.
 
-**7:14.5**  Derive every secret from one seed and an address. A few bytes in. A secret out.
+**7:16.3**  Derive every secret from one seed and an address. A few bytes in. A secret out.
 
-**7:20.6**  The seed never leaves the signer. The address is public: a tree index, and a leaf index.
+**7:22.3**  The seed never leaves the signer. The address is public: a tree index, and a leaf index.
 
-**7:27.4**  Take the address from the message itself. The verifier can recompute it. Nothing needs to be remembered.
+**7:29.1**  Take the address from the message itself. The verifier can recompute it. Nothing needs to be remembered.
 
-**7:33.9**  The tree can now be enormous, because you never store all of it. You compute each leaf when you need it.
+**7:35.7**  The tree can now be enormous, because you never store all of it. You compute each leaf when you need it.
 
-**7:41.3**  But a single tree still has a limit: computing its root costs one hash per leaf. Two to the sixty-three signatures would cost as many hashes — before the first one.
+**7:43.1**  But a single tree still has a limit: computing its root costs one hash per leaf. Two to the sixty-three signatures would cost as many hashes — before the first one.
 
-**7:52.4**  No machine will ever compute that root. So the tree has to be small.
+**7:54.2**  No machine will ever compute that root. So the tree has to be small.
 
-**7:57.7**  Nine levels. Five hundred twelve leaves. The top tree takes milliseconds to build.
+**7:59.5**  Nine levels. Five hundred twelve leaves. The top tree takes milliseconds to build.
 
-**8:03.7**  Its root is sixteen bytes, and sixteen bytes is exactly what one one-time key can sign.
+**8:05.4**  Its root is sixteen bytes, and sixteen bytes is exactly what one one-time key can sign.
 
-**8:10.2**  So put a second small tree above the first, and let one of its leaves sign the lower root.
+**8:12.0**  So put a second small tree above the first, and let one of its leaves sign the lower root.
 
-**8:16.0**  Repeat that seven times. Each layer certifies the one below it. The top root is the public key.
+**8:17.7**  Repeat that seven times. Each layer certifies the one below it. The top root is the public key.
 
-## IX. Fors — 8:23.9
+## IX. Fors — 8:25.6
 
-**8:23.9**  Every layer signs the root of the one below it. At the bottom there is no layer below — only the message. But a WOTS key signs sixteen bytes, once.
+**8:25.6**  Every layer signs the root of the one below it. At the bottom there is no layer below — only the message. But a WOTS key signs sixteen bytes, once.
 
-**8:36.0**  The message is longer than that. And the scheme is stateless, so the same bottom leaf can be chosen by more than one message.
+**8:37.8**  The message is longer than that. And the scheme is stateless, so the same bottom leaf can be chosen by more than one message.
 
-**8:43.2**  So the bottom key cannot sign the message digest. If two messages landed on the same leaf, it would sign two different values — and WOTS breaks.
+**8:45.0**  So the bottom key cannot sign the message digest. If two messages landed on the same leaf, it would sign two different values — and WOTS breaks.
 
-**8:54.1**  It signs another public key: F, from a few-time signature scheme. F is fixed by the seed and the address, not by the message.
+**8:54.7**  It signs another public key: F, from a few-time signature scheme. F is fixed by the seed and the address, not by the message.
 
-**9:03.5**  FORS signs the message. This is Lamport at a larger scale: a pair of secrets per bit becomes a tree of four thousand ninety-six secrets per chunk.
+**9:04.1**  FORS signs the message. This is Lamport at a larger scale: a pair of secrets per bit becomes a tree of four thousand ninety-six secrets per chunk.
 
-**9:14.4**  Hash the message. The first one hundred sixty-eight bits go to FORS; the rest choose the bottom leaf.
+**9:16.1**  Hash the message. The first one hundred sixty-eight bits go to FORS; the rest choose the bottom leaf.
 
-**9:21.5**  One hundred sixty-eight bits: fourteen chunks of twelve. Each chunk gets its own tree; its root commits to all four thousand ninety-six leaves.
+**9:24.8**  One hundred sixty-eight bits: fourteen chunks of twelve. Each chunk gets its own tree; its root commits to all four thousand ninety-six leaves.
 
-**9:31.2**  Twelve bits: twelve left-or-right choices. That walks you to one leaf; open it, with the twelve siblings on the way up.
+**9:34.6**  Twelve bits: twelve left-or-right choices. That walks you to one leaf; open it, with the twelve siblings on the way up.
 
-**9:41.8**  Fourteen paths, fourteen roots, F. And F is the sixteen bytes that layer zero signs.
+**9:45.1**  Fourteen paths, fourteen roots, F. And F is the sixteen bytes that layer zero signs.
 
-**9:48.8**  Each signature opens one secret per tree. After q signatures, forging costs q over four thousand ninety-six, to the fourteenth: two to the minus one sixty-eight for one, two to the minus one twenty-two for ten. That is few-time.
+**9:52.1**  Each signature opens one secret per tree. After q signatures, forging costs q over four thousand ninety-six, to the fourteenth: two to the minus one sixty-eight for one, two to the minus one twenty-two for ten. That is few-time.
 
-## X. The Signature — 10:05.1
+## X. The Signature — 10:08.5
 
-**10:05.1**  Now layer zero signs F. Its signature, plus a nine-node path, produces R zero.
+**10:08.5**  Now layer zero signs F. Its signature, plus a nine-node path, produces R zero.
 
-**10:12.2**  Layer one signs R zero. Its signature, plus a path, produces R one. And so on, seven times, up to the public key.
+**10:15.6**  Layer one signs R zero. Its signature, plus a path, produces R one. And so on, seven times, up to the public key.
 
-**10:22.8**  So the signature has two kinds of parts: the FORS paths that sign the message, and seven WOTS signatures that sign the roots.
+**10:26.1**  So the signature has two kinds of parts: the FORS paths that sign the message, and seven WOTS signatures that sign the roots.
 
-**10:31.6**  To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, and compare the last one with the public key.
+**10:34.5**  To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, and compare the last one with the public key.
 
-**10:42.6**  Count the bytes. The demo used thirty-two-byte values; the standard uses sixteen. A WOTS signature is thirty-five values — five hundred sixty bytes.
+**10:45.1**  Count the bytes. The demo used thirty-two-byte values; the standard uses sixteen. A WOTS signature is thirty-five values — five hundred sixty bytes.
 
-**10:54.0**  One, plus fourteen times thirteen, plus seven times forty-four: four hundred ninety-one values. Times sixteen: seven thousand eight hundred fifty-six bytes.
+**10:56.6**  One, plus fourteen times thirteen, plus seven times forty-four: four hundred ninety-one values. Times sixteen: seven thousand eight hundred fifty-six bytes.
 
-**11:06.8**  This is S-L-H-D-S-A, the small variant. And there is no counter anywhere.
+**11:09.4**  This is S-L-H-D-S-A, the small variant. And there is no counter anywhere.
 
-**11:12.2**  Sign the same message twice, from two machines, and nothing leaks.
+**11:14.8**  Sign the same message twice, from two machines, and nothing leaks.
 
-## XI. The Bill — 11:18.2
+## XI. The Bill — 11:20.8
 
-**11:18.2**  The price is size and time. Seven thousand eight hundred fifty-six bytes, against sixty-four.
+**11:20.8**  The price is size and time. Seven thousand eight hundred fifty-six bytes, against sixty-four.
 
-**11:24.6**  Signing costs hundreds of thousands of hashes. Verification costs thousands. Both are predictable.
+**11:27.2**  Signing costs hundreds of thousands of hashes. Verification costs thousands. Both are predictable.
 
-**11:31.7**  In exchange, the assumption shrinks to almost nothing: that this hash resists preimages and collisions.
+**11:34.3**  In exchange, the assumption shrinks to almost nothing: that this hash resists preimages and collisions.
 
-**11:39.2**  Grover's algorithm halves it, so a two hundred fifty-six bit digest still gives a hundred twenty-eight bits of quantum security.
+**11:41.8**  Grover's algorithm halves it, so a two hundred fifty-six bit digest still gives a hundred twenty-eight bits of quantum security.
 
-**11:47.5**  Compare that with lattices: faster, smaller, and resting on a younger assumption.
+**11:50.1**  Compare that with lattices: faster, smaller, and resting on a younger assumption.
 
-**11:53.3**  Hash-based signatures are not the fastest, or the smallest. They are the ones you can still believe when everything else is in question.
+**11:55.9**  Hash-based signatures are not the fastest, or the smallest. They are the ones you can still believe when everything else is in question.
 
-## XII. Close — 12:03.1
+## XII. Close — 12:05.7
 
-**12:03.1**  Look at what we built. A secret, hashed. Many secrets, chained. Many chains, treed. Many trees, stacked.
+**12:05.7**  Look at what we built. A secret, hashed. Many secrets, chained. Many chains, treed. Many trees, stacked.
 
-**12:12.4**  A signature is not a proof of who you are. It is a set of openings that walk from a message to a public root.
+**12:15.0**  A signature is not a proof of who you are. It is a set of openings that walk from a message to a public root.
 
-**12:19.8**  No new mathematics. Only the oldest one-way function we have, used with enough care.
+**12:22.4**  No new mathematics. Only the oldest one-way function we have, used with enough care.
 
-**12:26.9**  That is hash-based cryptography. Thank you for watching.
+**12:29.5**  That is hash-based cryptography. Thank you for watching.

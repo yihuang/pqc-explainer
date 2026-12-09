@@ -1,5 +1,5 @@
 {
- "duration": 754.46,
+ "duration": 757.0600000000001,
  "acts": [
   {
    "id": "intro",
@@ -232,7 +232,7 @@
    "num": "V",
    "title": "CHAINS",
    "start": 184.71999999999997,
-   "dur": 129.64,
+   "dur": 131.39999999999998,
    "lines": [
     {
      "text": "The first problem is size. Sixteen kilobytes to sign once is not something you can put on a blockchain.",
@@ -342,9 +342,9 @@
     {
      "text": "So forgery implies a preimage. Not probably \u2014 necessarily. This is WOTS: Winternitz one-time signatures.",
      "start": 118.77999999999997,
-     "dur": 9.36,
+     "dur": 11.12,
      "abs": 303.94999999999993,
-     "key": "4fcfea685ee6fcdd281c"
+     "key": "bb1d43eee7da20607802"
     }
    ]
   },
@@ -352,77 +352,77 @@
    "id": "trees",
    "num": "VI",
    "title": "TREES",
-   "start": 314.35999999999996,
+   "start": 316.11999999999995,
    "dur": 62.960000000000036,
    "lines": [
     {
      "text": "Still one-time. To sign twice, you need two keys. To sign a billion times, you would need a billion keys. And a signature scheme cannot ask you to publish them all.",
      "start": 0.0,
      "dur": 10.72,
-     "abs": 314.80999999999995,
+     "abs": 316.56999999999994,
      "key": "3e944dc4a713d662a871"
     },
     {
      "text": "Merkle's answer: put the public keys at the leaves of a tree, and hash upward.",
      "start": 11.220000000000027,
      "dur": 5.04,
-     "abs": 326.03,
+     "abs": 327.78999999999996,
      "key": "3d44971e55fd7f25106b"
     },
     {
      "text": "Each parent is the hash of its two children. At the top, one value: the root. Thirty-two bytes.",
      "start": 16.760000000000048,
      "dur": 6.88,
-     "abs": 331.57,
+     "abs": 333.33,
      "key": "748a3f955c262fdecd23"
     },
     {
      "text": "The root is the public key. It commits to every leaf at once, and it never changes size.",
      "start": 24.140000000000043,
      "dur": 5.0,
-     "abs": 338.95,
+     "abs": 340.71,
      "key": "3842a87246f5dec6bbf5"
     },
     {
      "text": "The verifier never needs the other leaves. Only the ones on the path.",
      "start": 29.640000000000043,
      "dur": 3.76,
-     "abs": 344.45,
+     "abs": 346.21,
      "key": "2faf6b6524b14d9098bd"
     },
     {
      "text": "To sign with leaf three, send its one-time signature, and the three sibling hashes on the path up.",
      "start": 33.900000000000034,
      "dur": 5.48,
-     "abs": 348.71,
+     "abs": 350.46999999999997,
      "key": "2d35e829a7447965bf46"
     },
     {
      "text": "The verifier rebuilds the leaf, hashes upward three times, and compares the result with the root.",
      "start": 39.88000000000005,
      "dur": 6.68,
-     "abs": 354.69,
+     "abs": 356.45,
      "key": "9761a17be2e642a7a251"
     },
     {
      "text": "The signature grew by ninety-six bytes, not by a new key.",
      "start": 47.06000000000006,
      "dur": 3.6,
-     "abs": 361.87,
+     "abs": 363.63,
      "key": "e8dba4c52f540f5f146f"
     },
     {
      "text": "One more level doubles the number of signatures, and adds only thirty-two bytes.",
      "start": 51.16000000000008,
      "dur": 4.76,
-     "abs": 365.97,
+     "abs": 367.73,
      "key": "f8c2c32498f6b4b5eb31"
     },
     {
      "text": "Height ten gives one thousand twenty-four signatures, and a two and a half kilobyte signature.",
      "start": 56.42000000000007,
      "dur": 5.04,
-     "abs": 371.23,
+     "abs": 372.99,
      "key": "57fa0027c87173103b54"
     }
    ]
@@ -431,63 +431,63 @@
    "id": "state",
    "num": "VII",
    "title": "STATE",
-   "start": 377.32,
+   "start": 379.08,
    "dur": 47.31999999999999,
    "lines": [
     {
      "text": "But the tree adds a cost that no byte count shows: someone has to remember which leaves are used.",
      "start": 0.0,
      "dur": 5.52,
-     "abs": 377.77,
+     "abs": 379.53,
      "key": "c269f037d5164be020ef"
     },
     {
      "text": "To sign with leaf three, the signer has to remember that leaf three is the next unused one.",
      "start": 6.019999999999982,
      "dur": 6.16,
-     "abs": 383.78999999999996,
+     "abs": 385.54999999999995,
      "key": "64a0da1295099ac27c11"
     },
     {
      "text": "A key used to be a value. Now it is a value and a position.",
      "start": 12.680000000000007,
      "dur": 4.6,
-     "abs": 390.45,
+     "abs": 392.21,
      "key": "c8572e98f2f66c27a6c5"
     },
     {
      "text": "The key is deterministic. The index is not.",
      "start": 17.78000000000003,
      "dur": 3.44,
-     "abs": 395.55,
+     "abs": 397.31,
      "key": "ef0a017a769064a6c52b"
     },
     {
      "text": "Now restore from a backup. Clone a container. Run two signers behind a load balancer.",
      "start": 21.720000000000027,
      "dur": 5.92,
-     "abs": 399.49,
+     "abs": 401.25,
      "key": "4b698ee3ce3ef0de26bd"
     },
     {
      "text": "Both think the next leaf is three. Both sign. Both use leaf three.",
      "start": 28.140000000000043,
      "dur": 4.88,
-     "abs": 405.91,
+     "abs": 407.67,
      "key": "0a8436e400672877ba84"
     },
     {
      "text": "And you already know what happens when a one-time key signs twice.",
      "start": 33.52000000000004,
      "dur": 4.32,
-     "abs": 411.29,
+     "abs": 413.05,
      "key": "6b60878afeba17547138"
     },
     {
      "text": "This is why X-M-S-S is excellent for firmware, and terrible for a public account. Nothing cryptographic failed. The bookkeeping failed.",
      "start": 38.34000000000003,
      "dur": 7.48,
-     "abs": 416.11,
+     "abs": 417.87,
      "key": "737011cb00e76bcb988d"
     }
    ]
@@ -496,84 +496,84 @@
    "id": "hypertree",
    "num": "VIII",
    "title": "HYPERTREE",
-   "start": 424.64,
+   "start": 426.4,
    "dur": 79.21999999999997,
    "lines": [
     {
      "text": "To escape, remove the memory. The signer must derive any key on demand. The verifier must learn which key was used, without being told.",
      "start": 0.0,
      "dur": 9.4,
-     "abs": 425.09,
+     "abs": 426.84999999999997,
      "key": "7b090edac3a952d02321"
     },
     {
      "text": "Derive every secret from one seed and an address. A few bytes in. A secret out.",
      "start": 9.899999999999977,
      "dur": 5.52,
-     "abs": 434.98999999999995,
+     "abs": 436.74999999999994,
      "key": "09d25cb237df15f0a9c0"
     },
     {
      "text": "The seed never leaves the signer. The address is public: a tree index, and a leaf index.",
      "start": 15.919999999999959,
      "dur": 6.32,
-     "abs": 441.00999999999993,
+     "abs": 442.7699999999999,
      "key": "bdf180af296bb9b1ebdc"
     },
     {
      "text": "Take the address from the message itself. The verifier can recompute it. Nothing needs to be remembered.",
      "start": 22.739999999999952,
      "dur": 6.04,
-     "abs": 447.8299999999999,
+     "abs": 449.5899999999999,
      "key": "e97b0f4536bb8161af61"
     },
     {
      "text": "The tree can now be enormous, because you never store all of it. You compute each leaf when you need it.",
      "start": 29.279999999999973,
      "dur": 6.92,
-     "abs": 454.36999999999995,
+     "abs": 456.12999999999994,
      "key": "01dcbf98ab7b664a31b8"
     },
     {
      "text": "But a single tree still has a limit: computing its root costs one hash per leaf. Two to the sixty-three signatures would cost as many hashes \u2014 before the first one.",
      "start": 36.69999999999999,
      "dur": 10.56,
-     "abs": 461.78999999999996,
+     "abs": 463.54999999999995,
      "key": "9843172827ba3166b28d"
     },
     {
      "text": "No machine will ever compute that root. So the tree has to be small.",
      "start": 47.75999999999999,
      "dur": 4.84,
-     "abs": 472.84999999999997,
+     "abs": 474.60999999999996,
      "key": "50322e1e9cea45e3e332"
     },
     {
      "text": "Nine levels. Five hundred twelve leaves. The top tree takes milliseconds to build.",
      "start": 53.099999999999966,
      "dur": 5.44,
-     "abs": 478.18999999999994,
+     "abs": 479.94999999999993,
      "key": "8acfe9366b9eee3034dc"
     },
     {
      "text": "Its root is sixteen bytes, and sixteen bytes is exactly what one one-time key can sign.",
      "start": 59.039999999999964,
      "dur": 6.04,
-     "abs": 484.12999999999994,
+     "abs": 485.88999999999993,
      "key": "ca03b1b0fe4590924be8"
     },
     {
      "text": "So put a second small tree above the first, and let one of its leaves sign the lower root.",
      "start": 65.57999999999998,
      "dur": 5.24,
-     "abs": 490.66999999999996,
+     "abs": 492.42999999999995,
      "key": "93410e4eb0320f02a5ec"
     },
     {
      "text": "Repeat that seven times. Each layer certifies the one below it. The top root is the public key.",
      "start": 71.32,
      "dur": 6.4,
-     "abs": 496.40999999999997,
+     "abs": 498.16999999999996,
      "key": "e237e324ce7ea53dadd5"
     }
    ]
@@ -582,77 +582,77 @@
    "id": "fors",
    "num": "IX",
    "title": "FORS",
-   "start": 503.85999999999996,
-   "dur": 101.24000000000007,
+   "start": 505.61999999999995,
+   "dur": 102.84000000000009,
    "lines": [
     {
      "text": "Every layer signs the root of the one below it. At the bottom there is no layer below \u2014 only the message. But a WOTS key signs sixteen bytes, once.",
      "start": 0.0,
-     "dur": 11.68,
-     "abs": 504.30999999999995,
-     "key": "269fe712251e7739e4d9"
+     "dur": 11.72,
+     "abs": 506.06999999999994,
+     "key": "dd1fab43a2c31c0a48dd"
     },
     {
      "text": "The message is longer than that. And the scheme is stateless, so the same bottom leaf can be chosen by more than one message.",
-     "start": 12.17999999999995,
+     "start": 12.220000000000027,
      "dur": 6.64,
-     "abs": 516.4899999999999,
+     "abs": 518.29,
      "key": "7d536b3e93e3b504fdd4"
     },
     {
      "text": "So the bottom key cannot sign the message digest. If two messages landed on the same leaf, it would sign two different values \u2014 and WOTS breaks.",
-     "start": 19.319999999999936,
-     "dur": 10.44,
-     "abs": 523.6299999999999,
-     "key": "31be3cd3a85436d068b4"
+     "start": 19.360000000000014,
+     "dur": 9.2,
+     "abs": 525.43,
+     "key": "8c7b5b8f456917515d20"
     },
     {
      "text": "It signs another public key: F, from a few-time signature scheme. F is fixed by the seed and the address, not by the message.",
-     "start": 30.25999999999999,
+     "start": 29.06000000000006,
      "dur": 8.88,
-     "abs": 534.5699999999999,
+     "abs": 535.13,
      "key": "f31afd38e3c3103300b6"
     },
     {
      "text": "FORS signs the message. This is Lamport at a larger scale: a pair of secrets per bit becomes a tree of four thousand ninety-six secrets per chunk.",
-     "start": 39.639999999999986,
-     "dur": 10.44,
-     "abs": 543.9499999999999,
-     "key": "c45c67976442841fd360"
+     "start": 38.440000000000055,
+     "dur": 11.52,
+     "abs": 544.51,
+     "key": "4cf896ad729a0ea7a48a"
     },
     {
      "text": "Hash the message. The first one hundred sixty-eight bits go to FORS; the rest choose the bottom leaf.",
-     "start": 50.58000000000004,
-     "dur": 6.52,
-     "abs": 554.89,
-     "key": "259b712cbc39cf798696"
+     "start": 50.460000000000036,
+     "dur": 8.24,
+     "abs": 556.53,
+     "key": "c3bcd7531f484581817d"
     },
     {
      "text": "One hundred sixty-eight bits: fourteen chunks of twelve. Each chunk gets its own tree; its root commits to all four thousand ninety-six leaves.",
-     "start": 57.60000000000002,
+     "start": 59.200000000000045,
      "dur": 9.24,
-     "abs": 561.91,
+     "abs": 565.27,
      "key": "bbece97b629c123e986d"
     },
     {
      "text": "Twelve bits: twelve left-or-right choices. That walks you to one leaf; open it, with the twelve siblings on the way up.",
-     "start": 67.34000000000003,
+     "start": 68.94000000000005,
      "dur": 10.08,
-     "abs": 571.65,
+     "abs": 575.01,
      "key": "2cc9136a27560f5aa207"
     },
     {
      "text": "Fourteen paths, fourteen roots, F. And F is the sixteen bytes that layer zero signs.",
-     "start": 77.92000000000007,
+     "start": 79.5200000000001,
      "dur": 6.48,
-     "abs": 582.23,
+     "abs": 585.59,
      "key": "bfcd4fdd24381384a17a"
     },
     {
      "text": "Each signature opens one secret per tree. After q signatures, forging costs q over four thousand ninety-six, to the fourteenth: two to the minus one sixty-eight for one, two to the minus one twenty-two for ten. That is few-time.",
-     "start": 84.90000000000009,
+     "start": 86.50000000000011,
      "dur": 14.84,
-     "abs": 589.21,
+     "abs": 592.57,
      "key": "abd90bd2486b3ad9364c"
     }
    ]
@@ -661,63 +661,63 @@
    "id": "signature",
    "num": "X",
    "title": "THE SIGNATURE",
-   "start": 605.1,
-   "dur": 73.08000000000004,
+   "start": 608.46,
+   "dur": 72.32000000000005,
    "lines": [
     {
      "text": "Now layer zero signs F. Its signature, plus a nine-node path, produces R zero.",
      "start": 0.0,
      "dur": 6.64,
-     "abs": 605.5500000000001,
+     "abs": 608.9100000000001,
      "key": "a3b9473838136f35d4f1"
     },
     {
      "text": "Layer one signs R zero. Its signature, plus a path, produces R one. And so on, seven times, up to the public key.",
      "start": 7.139999999999986,
      "dur": 10.04,
-     "abs": 612.69,
+     "abs": 616.0500000000001,
      "key": "69cf1a1e18cf488a1492"
     },
     {
      "text": "So the signature has two kinds of parts: the FORS paths that sign the message, and seven WOTS signatures that sign the roots.",
      "start": 17.67999999999995,
-     "dur": 8.32,
-     "abs": 623.23,
-     "key": "004f05e3702f3b0c7466"
+     "dur": 7.88,
+     "abs": 626.59,
+     "key": "e968c7e4bb293bf45adc"
     },
     {
      "text": "To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, and compare the last one with the public key.",
-     "start": 26.5,
-     "dur": 10.48,
-     "abs": 632.0500000000001,
-     "key": "cf4afb47bc973a98edec"
+     "start": 26.059999999999945,
+     "dur": 10.08,
+     "abs": 634.97,
+     "key": "f9c9a8e53ad42099f401"
     },
     {
      "text": "Count the bytes. The demo used thirty-two-byte values; the standard uses sixteen. A WOTS signature is thirty-five values \u2014 five hundred sixty bytes.",
-     "start": 37.48000000000002,
-     "dur": 10.88,
-     "abs": 643.0300000000001,
-     "key": "ba65988bf3ab12f455e7"
+     "start": 36.639999999999986,
+     "dur": 10.96,
+     "abs": 645.5500000000001,
+     "key": "986eb4514c1e555ad984"
     },
     {
      "text": "One, plus fourteen times thirteen, plus seven times forty-four: four hundred ninety-one values. Times sixteen: seven thousand eight hundred fifty-six bytes.",
-     "start": 48.860000000000014,
+     "start": 48.10000000000002,
      "dur": 12.32,
-     "abs": 654.4100000000001,
+     "abs": 657.0100000000001,
      "key": "7d73caeef6783c487465"
     },
     {
      "text": "This is S-L-H-D-S-A, the small variant. And there is no counter anywhere.",
-     "start": 61.680000000000064,
+     "start": 60.92000000000007,
      "dur": 4.92,
-     "abs": 667.2300000000001,
+     "abs": 669.8300000000002,
      "key": "1f80bb51aa33f1d2c9f2"
     },
     {
      "text": "Sign the same message twice, from two machines, and nothing leaks.",
-     "start": 67.10000000000002,
+     "start": 66.34000000000003,
      "dur": 4.48,
-     "abs": 672.6500000000001,
+     "abs": 675.2500000000001,
      "key": "d4d471b160d1b8caa03a"
     }
    ]
@@ -726,49 +726,49 @@
    "id": "bill",
    "num": "XI",
    "title": "THE BILL",
-   "start": 678.1800000000001,
+   "start": 680.7800000000001,
    "dur": 44.95999999999992,
    "lines": [
     {
      "text": "The price is size and time. Seven thousand eight hundred fifty-six bytes, against sixty-four.",
      "start": 0.0,
      "dur": 5.92,
-     "abs": 678.6300000000001,
+     "abs": 681.2300000000001,
      "key": "545f19725d9c3f4191ec"
     },
     {
      "text": "Signing costs hundreds of thousands of hashes. Verification costs thousands. Both are predictable.",
      "start": 6.419999999999959,
      "dur": 6.64,
-     "abs": 685.0500000000001,
+     "abs": 687.6500000000001,
      "key": "74fdd8d72df447746004"
     },
     {
      "text": "In exchange, the assumption shrinks to almost nothing: that this hash resists preimages and collisions.",
      "start": 13.559999999999945,
      "dur": 6.96,
-     "abs": 692.19,
+     "abs": 694.7900000000001,
      "key": "497c200de4f4c65d36b1"
     },
     {
      "text": "Grover's algorithm halves it, so a two hundred fifty-six bit digest still gives a hundred twenty-eight bits of quantum security.",
      "start": 21.019999999999982,
      "dur": 7.8,
-     "abs": 699.6500000000001,
+     "abs": 702.2500000000001,
      "key": "b0d7a2b5557120ed10a5"
     },
     {
      "text": "Compare that with lattices: faster, smaller, and resting on a younger assumption.",
      "start": 29.319999999999936,
      "dur": 5.28,
-     "abs": 707.95,
+     "abs": 710.5500000000001,
      "key": "07a98ee410907011e331"
     },
     {
      "text": "Hash-based signatures are not the fastest, or the smallest. They are the ones you can still believe when everything else is in question.",
      "start": 35.09999999999991,
      "dur": 8.36,
-     "abs": 713.73,
+     "abs": 716.33,
      "key": "f2e381a02a312fed9c8a"
     }
    ]
@@ -777,35 +777,35 @@
    "id": "close",
    "num": "XII",
    "title": "CLOSE",
-   "start": 723.14,
+   "start": 725.74,
    "dur": 29.120000000000005,
    "lines": [
     {
      "text": "Look at what we built. A secret, hashed. Many secrets, chained. Many chains, treed. Many trees, stacked.",
      "start": 0.0,
      "dur": 8.72,
-     "abs": 723.59,
+     "abs": 726.19,
      "key": "e8b28dd4ab1360527709"
     },
     {
      "text": "A signature is not a proof of who you are. It is a set of openings that walk from a message to a public root.",
      "start": 9.220000000000027,
      "dur": 6.92,
-     "abs": 732.8100000000001,
+     "abs": 735.4100000000001,
      "key": "0f54601ef69983d8202f"
     },
     {
      "text": "No new mathematics. Only the oldest one-way function we have, used with enough care.",
      "start": 16.639999999999986,
      "dur": 6.64,
-     "abs": 740.23,
+     "abs": 742.83,
      "key": "4358467a6a52032fc418"
     },
     {
      "text": "That is hash-based cryptography. Thank you for watching.",
      "start": 23.779999999999973,
      "dur": 3.84,
-     "abs": 747.37,
+     "abs": 749.97,
      "key": "a504e08bb1286d1fed7b"
     }
    ]

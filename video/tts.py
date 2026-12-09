@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import hashlib
+import re
 import json
 import os
 import subprocess
@@ -67,6 +67,21 @@ def run(cmd: list[str]) -> str:
 # ----------------------------------------------------------------------------
 # content addressing
 # ----------------------------------------------------------------------------
+_SPELL = [
+    (re.compile(r"(?<![A-Za-z])WOTS(?![A-Za-z])"), "W O T S"),
+    (re.compile(r"(?<![A-Za-z])FORS(?![A-Za-z])"), "F O R S"),
+    (re.compile(r"(?<![A-Za-z])XMSS(?![A-Za-z])"), "X M S S"),
+    (re.compile(r"(?<![A-Za-z])LMS(?![A-Za-z])"), "L M S"),
+]
+
+
+def spoken(text: str) -> str:
+    """What the voice says. Display text keeps the abbreviation; the audio spells it."""
+    for rx, rep in _SPELL:
+        text = rx.sub(rep, text)
+    return text
+
+
 def clip_key(engine: str, voice: str, rate: int, text: str) -> str:
     raw = f"{engine}\x00{voice}\x00{int(rate)}\x00{text}".encode("utf-8")
     return hashlib.sha256(raw).hexdigest()[:20]
@@ -174,10 +189,14 @@ def decode(path: str) -> np.ndarray:
 # planning
 # ----------------------------------------------------------------------------
 class Clip:
-    __slots__ = ("text", "key", "path", "dur", "hit")
+    __slots__ = ("text", "say", "key", "path", "dur", "hit")
 
-    def __init__(self, text: str, key: str, path: str, dur: float | None, hit: bool):
-        self.text, self.key, self.path, self.dur, self.hit = text, key, path, dur, hit
+    def __init__(self, text: str, say: str, key: str, path: str, dur: float | None, hit: bool):
+        self.text, self.say, self.key, self.path, self.dur, self.hit = text, say, key, path, dur, hit
+
+
+def _clip(text: str, key: str, path: str, dur: float | None, hit: bool) -> Clip:
+    return Clip(text, spoken(text), key, path, dur, hit)
 
 
 def resolve(man: Manifest, text: str, *, redo: bool, force: bool) -> Clip:
@@ -186,7 +205,7 @@ def resolve(man: Manifest, text: str, *, redo: bool, force: bool) -> Clip:
     A file that exists at this key was written for exactly this text, so a lost
     or stale manifest entry costs an ffprobe, never a re-download.
     """
-    key = clip_key(ENGINE, VOICE, RATE, text)
+    key = clip_key(ENGINE, VOICE, RATE, spoken(text))
     path = cache_path(ENGINE, EXT, key)
     size = os.path.getsize(path) if os.path.exists(path) else 0
     e = man.get(key)
@@ -194,12 +213,12 @@ def resolve(man: Manifest, text: str, *, redo: bool, force: bool) -> Clip:
                 and e.get("voice") == VOICE and int(e.get("rate", 0)) == RATE
                 and e.get("dur") is not None and e.get("bytes") == size)
     if redo or force:
-        return Clip(text, key, path, None, False)
+        return _clip(text, key, path, None, False)
     if entry_ok and size > 1000:
-        return Clip(text, key, path, float(e["dur"]), True)
+        return _clip(text, key, path, float(e["dur"]), True)
     if size > 1000:
-        return Clip(text, key, path, None, True)      # adopt: re-probe, keep audio
-    return Clip(text, key, path, None, False)
+        return _clip(text, key, path, None, True)     # adopt: re-probe, keep audio
+    return _clip(text, key, path, None, False)
 
 
 def script() -> list[dict]:
@@ -261,7 +280,7 @@ def build(args) -> dict | None:
             if synth:
                 done += 1
                 print(f"  [{done}/{s['misses']}] {a['id']}  {c.text[:58]}…")
-                synth_to(c.text, c.path)
+                synth_to(c.say, c.path)
                 c.hit = True
             c.dur = probe_duration(c.path)
             man.put(c.key, {
