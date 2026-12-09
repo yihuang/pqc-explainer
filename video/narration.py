@@ -34,9 +34,10 @@ ACTS = [
             "Announce the hash of a secret today. Reveal the secret tomorrow. "
             "Anyone can check that you did not change your mind.",
             "You are locked in, but you were never exposed.",
-            "A signature is a commitment with two extra demands: only you could have made it, "
-            "and it opens to exactly one message.",
-            "Everything else in this film is a way of meeting those two demands using nothing but hashes.",
+            "A signature is a commitment with a selective reveal. Commit to everything; "
+            "then open only what the message asks for.",
+            "Two demands. Only you could have made it. And it opens to exactly one message.",
+            "Everything else in this film is a way of meeting those demands using nothing but hashes.",
         ],
     },
     {
@@ -99,6 +100,8 @@ ACTS = [
             "In hexadecimal, zero one three zero becomes zero one two F.",
             "The last digit goes up, from zero to F. That is easy: it only needs more hashing. "
             "But the middle digit goes down, from three to two. That means walking a chain backwards.",
+            "The chain is ordered. That is why it needs a checksum. Lamport's two secrets are not ordered: "
+            "revealing one tells you nothing about the other, so it needs no checksum.",
             "So forgery implies a preimage. Not probably — necessarily. "
             "This is WOTS: Winternitz one-time signatures.",
         ],
@@ -165,22 +168,25 @@ ACTS = [
         "lines": [
             "The variant we build is the small one: sixteen-byte values, one hundred twenty-eight bits. "
             "So its one-time keys sign sixteen bytes: thirty-two message chains, plus three checksum chains.",
-            "The obvious thing is to hash the message down to sixteen bytes, and sign that. It does not work.",
-            "WOTS can only move forward along a chain. A signature shows one point per chain. "
-            "So an attacker can grind messages until every digit is at least as large as the one you revealed.",
-            "About four billion tries, and he has a forgery. The value we sign must not be something "
-            "he can grind and then use directly.",
-            "FORS fixes this. Each chunk of the digest gets its own tree of four thousand ninety-six leaves. "
-            "The root commits to all of them; opening one leaf proves which one the chunk chose.",
-            "So hash the message: two hundred fifty-six bits.",
+            "SPHINCS+ is stateless. The bottom of the tree is chosen by the message, so two different messages "
+            "can land on the same bottom leaf.",
+            "So the value the bottom key signs must not change with the message. If it signed the message digest, "
+            "two messages on the same leaf would make it sign two different values — and WOTS breaks. "
+            "The checksum cannot help across two different signatures.",
+            "The fixed value is the FORS public key F. It depends only on the seed and the address, not on the message. "
+            "The bottom WOTS key signs F; signing the same F twice leaks nothing.",
+            "FORS signs the message itself, and it is few-time: each signature opens one secret per tree, "
+            "so a few signatures are safe.",
+            "Lamport had one pair of secrets per bit. FORS gives each chunk its own tree of four thousand ninety-six leaves.",
+            "Hash the message: two hundred fifty-six bits.",
             "Take the first one hundred sixty-eight bits, and cut them into fourteen chunks of twelve.",
-            "Twelve bits is an index from zero to four thousand ninety-five. "
-            "Read the twelve bits as twelve left-or-right choices: that walks you to one leaf.",
-            "Open that leaf, and the twelve sibling hashes on the way up. Thirteen values prove one chunk.",
+            "Twelve bits is twelve left-or-right choices. That walks you to one leaf. "
+            "Open that leaf, and the twelve sibling hashes on the way up.",
             "Fourteen chunks, fourteen paths. The fourteen roots hash into sixteen bytes: F. "
             "And F is what layer zero signs.",
-            "A forged F, ground out from the digest, is useless without the fourteen paths. "
-            "That is why FORS is here. It is few-time, not one-time: another signature opens more leaves.",
+            "After q signatures, an attacker knows q secrets per tree. The chance of forging is q over four thousand ninety-six, "
+            "to the fourteenth. One signature: two to the minus one sixty-eight. Ten signatures: "
+            "about two to the minus one twenty-two. That is what few-time means.",
         ],
     },
     {
@@ -191,6 +197,8 @@ ACTS = [
             "Now layer zero signs F. Its signature, plus a nine-node path, produces R zero.",
             "Layer one signs R zero. Its signature, plus a path, produces R one. "
             "And so on, seven times, up to the public key.",
+            "So the signature has two kinds of parts: the FORS paths that sign the message, "
+            "and seven WOTS signatures that sign the roots.",
             "To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, "
             "and compare the last one with the public key.",
             "Count the bytes: sixteen of randomness, fourteen FORS paths of thirteen nodes, "
