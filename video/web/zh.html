@@ -245,11 +245,11 @@ document.addEventListener('keydown', e => {
   if (/^Digit[0-9]$/.test(e.code)) { const k = +e.code.slice(5); if (CHAPTERS[k]) { v.currentTime = CHAPTERS[k].s + 0.01; v.play(); } }
 });
 
-document.getElementById('复制').onclick = async () => {
+document.getElementById('copy').onclick = async () => {
   const txt = LINES.map(l => '[' + fmt(l.s) + '] ' + l.x).join('\n\n');
-  try { await navigator.clipboard.writeText(txt); document.getElementById('复制').textContent = '已复制'; }
-  catch(e) { document.getElementById('复制').textContent = '请按 Ctrl+C'; }
-  setTimeout(()=>document.getElementById('复制').textContent='复制', 1400);
+  try { await navigator.clipboard.writeText(txt); document.getElementById('copy').textContent = '已复制'; }
+  catch(e) { document.getElementById('copy').textContent = '请按 Ctrl+C'; }
+  setTimeout(()=>document.getElementById('copy').textContent='复制', 1400);
 };
 document.getElementById('vtt').onclick = () => {
   const pad = n => String(n).padStart(2,'0');

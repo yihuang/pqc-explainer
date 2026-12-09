@@ -40,7 +40,7 @@ def main():
             .replace(">copied<", ">已复制<")
             .replace("'copied'", "'已复制'")
             .replace("'ctrl+c'", "'请按 Ctrl+C'")
-            .replace("'copy'", "'复制'")
+            .replace("textContent='copy'", "textContent='复制'")
             .replace('download the film', '下载影片')
             .replace('Source: FIPS 205 (SLH-DSA), RFC 8391 (XMSS), Lamport 1979, Merkle 1979.',
                      '依据：FIPS 205（SLH-DSA）、RFC 8391（XMSS）、Lamport 1979、Merkle 1979。')
