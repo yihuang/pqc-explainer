@@ -127,6 +127,9 @@ TR = {
     "ordered chain  →  needs a checksum": "有序链 → 需要校验和",
     "unordered pair  →  no checksum": "无序对 → 不需要校验和",
     "the 256-bit digest": "256 比特摘要",
+    "security bits": "安全强度（比特）",
+    "q  ·  number of signatures": "q · 签名次数",
+    "same opening, much slower decay": "同一种揭示，退化慢得多",
 
     "THE MESSAGE": "消息",
     "secret": "秘密",

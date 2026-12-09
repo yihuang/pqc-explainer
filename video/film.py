@@ -13,7 +13,10 @@ from PIL import Image
 
 import eng
 import stage as S
-import acts as A
+if os.environ.get("FILM_LANG") == "zh":
+    import acts_zh as A
+else:
+    import acts as A
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
