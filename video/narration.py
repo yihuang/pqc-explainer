@@ -22,7 +22,8 @@ ACTS = [
             "This is a film about one construction: a digital signature built from nothing but a hash function.",
             "We start with Lamport's idea from 1979, one bit at a time, and end with S-L-H-D-S-A, "
             "the scheme NIST standardized in 2024.",
-            "Each step exists because the previous one failed. Nothing here is arbitrary.",
+            "Each step adds a requirement — one bit, one message, many messages, and finally no state at all — "
+            "and changes the shape of the commitment to meet it. Nothing here is arbitrary.",
         ],
     },
     {
@@ -30,14 +31,15 @@ ACTS = [
         "num": "II",
         "title": "THE COMMITMENT",
         "lines": [
-            "A hash function does more than hide. It lets you commit.",
-            "Announce the hash of a secret today. Reveal the secret tomorrow. "
-            "Anyone can check that you did not change your mind.",
-            "You are locked in, but you were never exposed.",
-            "A signature is a commitment with a selective reveal. Commit to everything; "
-            "then open only what the message asks for.",
+            "A hash function does more than hide. It lets you commit to a value without revealing it.",
+            "Publish the hash of a secret today; reveal the secret tomorrow. Anyone can check that it matches — "
+            "so you could not have changed it in between.",
+            "You are bound to the secret, but it stays hidden. That is what commitment means here: binding without exposure.",
+            "A public key does the same thing at a larger scale: it commits to every secret in the set at once.",
+            "A signature is the selective reveal: it opens only the few secrets the message asks for, "
+            "and the verifier recomputes the commitment from them.",
             "Two demands. Only you could have made it. And it opens to exactly one message.",
-            "Everything else in this film is a way of meeting those demands using nothing but hashes.",
+            "Everything else in this film is about meeting those two demands with nothing but hashes.",
         ],
     },
     {
@@ -129,9 +131,9 @@ ACTS = [
         "num": "VII",
         "title": "STATE",
         "lines": [
-            "But the tree has a cost that has nothing to do with size.",
+            "But the tree adds a cost that no byte count shows: someone has to remember which leaves are used.",
             "To sign with leaf three, the signer has to remember that leaf three is the next unused one.",
-            "The key is no longer just data. It is data, plus a position.",
+            "A key used to be a value. Now it is a value and a position.",
             "The key is deterministic. The index is not.",
             "Now restore from a backup. Clone a container. Run two signers behind a load balancer.",
             "Both think the next leaf is three. Both sign. Both use leaf three.",
@@ -151,9 +153,9 @@ ACTS = [
             "The seed never leaves the signer. The address is public: a tree index, and a leaf index.",
             "Take the address from the message itself. The verifier can recompute it. "
             "Nothing needs to be remembered.",
-            "The tree can now be enormous, because you never build all of it. Only the path you use.",
-            "But a single tree still has a limit. Two to the sixty-three leaves would give "
-            "two to the sixty-three signatures, and computing its root would cost two to the sixty-three hashes.",
+            "The tree can now be enormous, because you never store all of it. You compute each leaf when you need it.",
+            "But a single tree still has a limit: computing its root costs one hash per leaf. "
+            "Two to the sixty-three signatures would cost as many hashes — before the first one.",
             "No machine will ever compute that root. So the tree has to be small.",
             "Nine levels. Five hundred twelve leaves. The top tree takes milliseconds to build.",
             "Its root is sixteen bytes, and sixteen bytes is exactly what one one-time key can sign.",
@@ -166,27 +168,20 @@ ACTS = [
         "num": "IX",
         "title": "FORS",
         "lines": [
-            "The variant we build is the small one: sixteen-byte values, one hundred twenty-eight bits. "
-            "So its one-time keys sign sixteen bytes: thirty-two message chains, plus three checksum chains.",
-            "SPHINCS+ is stateless. The bottom of the tree is chosen by the message, so two different messages "
-            "can land on the same bottom leaf.",
-            "So the value the bottom key signs must not change with the message. If it signed the message digest, "
-            "two messages on the same leaf would make it sign two different values — and WOTS breaks. "
-            "The checksum cannot help across two different signatures.",
-            "The fixed value is the FORS public key F. It depends only on the seed and the address, not on the message. "
-            "The bottom WOTS key signs F; signing the same F twice leaks nothing.",
-            "FORS signs the message itself, and it is few-time: each signature opens one secret per tree, "
-            "so a few signatures are safe.",
-            "Lamport had one pair of secrets per bit. FORS gives each chunk its own tree of four thousand ninety-six leaves.",
-            "Hash the message: two hundred fifty-six bits.",
-            "Take the first one hundred sixty-eight bits, and cut them into fourteen chunks of twelve.",
-            "Twelve bits is twelve left-or-right choices. That walks you to one leaf. "
-            "Open that leaf, and the twelve sibling hashes on the way up.",
-            "Fourteen chunks, fourteen paths. The fourteen roots hash into sixteen bytes: F. "
-            "And F is what layer zero signs.",
-            "After q signatures, an attacker knows q secrets per tree. The chance of forging is q over four thousand ninety-six, "
-            "to the fourteenth. One signature: two to the minus one sixty-eight. Ten signatures: "
-            "about two to the minus one twenty-two. That is what few-time means.",
+            "Every layer signs the root of the one below it. At the bottom there is no layer below — only the message. "
+            "But a WOTS key signs sixteen bytes, once.",
+            "The message is longer than that. And the scheme is stateless, so the same bottom leaf can be chosen by more than one message.",
+            "So the bottom key cannot sign the message digest. If two messages landed on the same leaf, it would sign "
+            "two different values — and WOTS breaks.",
+            "It signs another public key: F, from a few-time signature scheme. F is fixed by the seed and the address, not by the message.",
+            "FORS signs the message. This is Lamport at a larger scale: a pair of secrets per bit becomes a tree of "
+            "four thousand ninety-six secrets per chunk.",
+            "Hash the message. The first one hundred sixty-eight bits go to FORS; the rest choose the bottom leaf.",
+            "One hundred sixty-eight bits: fourteen chunks of twelve. Each chunk gets its own tree; its root commits to all four thousand ninety-six leaves.",
+            "Twelve bits: twelve left-or-right choices. That walks you to one leaf; open it, with the twelve siblings on the way up.",
+            "Fourteen paths, fourteen roots, F. And F is the sixteen bytes that layer zero signs.",
+            "Each signature opens one secret per tree. After q signatures, forging costs q over four thousand ninety-six, to the fourteenth: "
+            "two to the minus one sixty-eight for one, two to the minus one twenty-two for ten. That is few-time.",
         ],
     },
     {
@@ -201,10 +196,10 @@ ACTS = [
             "and seven WOTS signatures that sign the roots.",
             "To verify, run it upward: recompute F from the FORS paths, then each root from the layer below, "
             "and compare the last one with the public key.",
-            "Count the bytes: sixteen of randomness, fourteen FORS paths of thirteen nodes, "
-            "and seven layers of a WOTS signature plus a nine-node path.",
-            "Sixteen times one, plus fourteen times thirteen, plus seven times forty-four. "
-            "Seven thousand eight hundred fifty-six bytes.",
+            "Count the bytes. The demo used thirty-two-byte values; the standard uses sixteen. "
+            "A WOTS signature is thirty-five values — five hundred sixty bytes.",
+            "One, plus fourteen times thirteen, plus seven times forty-four: four hundred ninety-one values. "
+            "Times sixteen: seven thousand eight hundred fifty-six bytes.",
             "This is S-L-H-D-S-A, the small variant. And there is no counter anywhere.",
             "Sign the same message twice, from two machines, and nothing leaks.",
         ],
