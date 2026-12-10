@@ -460,7 +460,7 @@ def act_chains(g, t, L):
             g.text(hx, y - 62, "h", 15, mix(PURPLE, YELLOW, active), aChain * (0.8 + 0.2 * active), "center")
             g.line(hx, y - 52, hx, y - cw / 2 + 2, PURPLE, 1.0, aChain * 0.35)
         if 0 < bp < 1:
-            g.text(960, y - 150, "same h, applied again", 22, PURPLE,
+            g.text(960, y - 196, "same h, applied again", 22, PURPLE,
                    aChain * (0.7 + 0.3 * math.sin(t * 6)))
             g.text(960, y - 112, "15 applications  ·  16 values", 18, FAINT, aChain * 0.8)
 
